@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/suan-s/assets/style.css?v=2">
+  <link rel="stylesheet" href="/suan-s/assets/style.css?v=3">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -17,7 +17,7 @@
     <a class="brand" href="#home"><span class="brand-seal">鎏</span><span><b>鎏霜集</b><small>LIU SHUANG JOURNAL</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="打开导航" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
-      <a href="#home">首页 <i>01</i></a><a href="#collection">文字 <i>02</i></a><a href="#about">关于 <i>03</i></a>
+      <a href="#home">首页 <i>01</i></a><a href="#collection">文字 <i>02</i></a><a href="#about">关于 <i>03</i></a><a href="#guestbook">留言 <i>04</i></a>
       <a class="nav-contact" href="#contact">留一封信 ↗</a>
     </nav>
   </header>
@@ -34,6 +34,7 @@
         <p class="hero-subtitle">把寻常日子，<br><em>写成温柔的回声。</em></p>
         <p class="hero-desc">一些关于生活、远方、成长，<br>以及如何好好成为自己的记录。</p>
         <a class="hero-link" href="#collection">翻开这本手记 <span>↓</span></a>
+        <div class="fortune-card" id="dailyFortune"><div class="fortune-top"><span>✳ TODAY’S OMikuji</span><span id="fortuneDate"></span></div><p class="fortune-label">今日一签 · 不问吉凶，只问本心</p><div class="fortune-result" id="fortuneResult" aria-live="polite">抽一支签，给今天一点不一样的注脚。</div><button class="fortune-button" id="drawFortune" type="button">抽取今日一签 <span>↗</span></button><p class="fortune-foot" id="fortuneFoot">一日一签 · 每天都有新的思考</p></div>
       </div>
       <div class="hero-bottom"><span>EST. MMXXVI</span><span>WORDS &amp; MOMENTS, KEPT WITH CARE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
@@ -61,9 +62,11 @@
       <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT THIS PLACE</p><h2>留白的地方，<br><em>也装得下很多故事。</em></h2><p>「鎏」是流动的光，「霜」是安静的留白。这里不急着定义生活，也不急着抵达远方，只想把那些认真感受过的时刻，好好收藏。</p><p class="about-sign">愿每一次记录，都让时间有迹可循。</p><span class="about-number">03 <i>— ABOUT</i></span></div>
     </section>
 
+    <section class="guestbook section-wrap" id="guestbook"><div class="section-heading"><div><p class="eyebrow">A PLACE TO LEAVE A NOTE / 来访者手记</p><h2>留一封信，<em>给偶然相遇的人。</em></h2></div><p class="heading-aside">世界很大，感谢你曾在这里停留。<br>如果有什么想说的，不妨留下一句话。</p></div><div class="guestbook-layout"><form class="guestbook-form" id="guestbookForm"><label for="guestName">你的昵称</label><input id="guestName" name="name" maxlength="24" placeholder="如何称呼你？" required><label for="guestMessage">想说的话</label><textarea id="guestMessage" name="message" maxlength="500" rows="5" placeholder="写下此刻的心情、一个问题，或一句祝福……" required></textarea><input class="guest-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="guestbook-submit-row"><span id="guestStatus" role="status">每一份善意，都值得被认真收下。</span><button class="guestbook-submit" type="submit">留下这句话 ↗</button></div></form><div class="guestbook-notes"><div class="guestbook-notes-head"><span>THE VISITORS’ NOTES</span><span id="guestCount">0 条留言</span></div><div id="guestMessages" class="guest-messages" aria-live="polite"><p class="guest-empty">正在翻开来访者的手记……</p></div><button class="guestbook-more" id="loadMoreGuests" type="button" hidden>查看更多留言 ↓</button></div></div><p class="guestbook-privacy">留言公开展示，请勿填写电话、地址等个人隐私信息。</p></section>
+
     <section class="contact section-wrap" id="contact"><p class="eyebrow">UNTIL WE MEET AGAIN</p><h2>谢谢你，<em>来这里坐坐。</em></h2><p>愿你带着一点温柔离开，也带着自己的故事继续前行。</p><a href="#collection" class="contact-link">回到文字之间 <span>↗</span></a><span class="contact-flower">✳</span></section>
   </main>
   <footer class="site-footer"><a class="footer-brand" href="#home">鎏霜集</a><span>把日子写下来，把温柔留下来。</span><span>© 2026 · LIU SHUANG JOURNAL</span></footer>
-  <script src="/suan-s/assets/app.js?v=2"></script>
+  <script src="/suan-s/assets/app.js?v=3"></script>
 </body>
 </html>
