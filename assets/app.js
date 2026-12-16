@@ -87,8 +87,8 @@ fortuneButton.addEventListener("click",drawDailyFortune);
 if(localStorage.getItem("liuShuangFortune")?.startsWith(localDayKey()+"|"))drawDailyFortune();
 
 // Guestbook powered by Supabase. Configure the public project URL and anon key below.
-const SUPABASE_URL="";
-const SUPABASE_ANON_KEY="";
+const SUPABASE_URL="https://vbkbquybbnzkrlyyodjt.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
 const guestForm=document.getElementById("guestbookForm");
 const guestMessages=document.getElementById("guestMessages");
 const guestStatus=document.getElementById("guestStatus");
