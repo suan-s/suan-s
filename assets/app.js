@@ -120,7 +120,7 @@ guestForm.addEventListener("submit",async event=>{
  if(!supabaseReady()){guestStatus.textContent="留言功能尚未配置完成，暂时无法提交。";return;}
  guestBusy=true;const submit=guestForm.querySelector('button[type="submit"]');submit.disabled=true;guestStatus.textContent="正在送达……";
  try{const response=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/guestbook",{method:"POST",headers:guestHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({name,message})});
- if(!response.ok)throw Error("提交失败");guestForm.reset();guestStatus.textContent="谢谢你，已经把这句话收好了。";await loadGuestNotes(true);
+ if(!response.ok)throw Error("提交失败");guestForm.reset();guestStatus.textContent="谢谢你，已经把这句话收好了。";guestBusy=false;await loadGuestNotes(true);
  }catch(error){guestStatus.textContent="提交没有成功，请稍后再试。";}finally{guestBusy=false;submit.disabled=false;}
 });
 loadMoreGuests.addEventListener("click",()=>loadGuestNotes(false));
