@@ -1,0 +1,11 @@
+[
+  {
+    "_说明": "请将此示例替换为真实公众号文章。每篇文章填写 title、summary、category、date、url；cover 可填写图片网址，也可留空使用柔和的渐变封面。",
+    "title": "在这里写下第一篇文章的标题",
+    "summary": "用两三句话，摘录这篇文章最想与读者分享的内容。建议控制在四十至六十字。",
+    "category": "生活随笔",
+    "date": "2026.12",
+    "url": "https://mp.weixin.qq.com/",
+    "cover": ""
+  }
+]
