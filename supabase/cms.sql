@@ -1,13 +1,6 @@
 -- 鎏霜集 CMS 数据库初始化
--- 使用前：将下面的管理员邮箱替换为你自己的 Supabase Auth 登录邮箱。
--- 建议先在 Supabase Dashboard > Authentication > Users 中创建管理员用户。
-create or replace function public.is_site_admin()
-returns boolean language sql stable security definer set search_path = public
-as $$
-  select coalesce((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com', false);
-$$;
-
-grant execute on function public.is_site_admin() to anon, authenticated;
+-- 管理员邮箱：rushuang3957@gmail.com
+-- 请先在 Supabase Dashboard > Authentication > Users 中创建该邮箱对应的管理员用户。
 
 create table if not exists public.site_settings (
   key text primary key,
@@ -66,28 +59,28 @@ alter table public.guestbook enable row level security;
 drop policy if exists "Public can read site settings" on public.site_settings;
 create policy "Public can read site settings" on public.site_settings for select to anon, authenticated using (true);
 drop policy if exists "Admins manage site settings" on public.site_settings;
-create policy "Admins manage site settings" on public.site_settings for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+create policy "Admins manage site settings" on public.site_settings for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 drop policy if exists "Public can read visible images" on public.site_images;
 create policy "Public can read visible images" on public.site_images for select to anon, authenticated using (is_visible = true);
 drop policy if exists "Admins manage images" on public.site_images;
-create policy "Admins manage images" on public.site_images for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+create policy "Admins manage images" on public.site_images for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 drop policy if exists "Public can read published articles" on public.articles;
 create policy "Public can read published articles" on public.articles for select to anon, authenticated using (is_published = true);
 drop policy if exists "Admins manage articles" on public.articles;
-create policy "Admins manage articles" on public.articles for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+create policy "Admins manage articles" on public.articles for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 drop policy if exists "Public can read published projects" on public.projects;
 create policy "Public can read published projects" on public.projects for select to anon, authenticated using (is_published = true);
 drop policy if exists "Admins manage projects" on public.projects;
-create policy "Admins manage projects" on public.projects for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+create policy "Admins manage projects" on public.projects for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 drop policy if exists "Public can read guestbook" on public.guestbook;
 drop policy if exists "Public can read visible guestbook" on public.guestbook;
 create policy "Public can read visible guestbook" on public.guestbook for select to anon, authenticated using (is_visible = true);
 drop policy if exists "Admins manage guestbook" on public.guestbook;
-create policy "Admins manage guestbook" on public.guestbook for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
+create policy "Admins manage guestbook" on public.guestbook for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 -- 图片桶：公开读取，只有管理员可以上传、覆盖和删除。
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -97,11 +90,11 @@ on conflict (id) do update set public = true, file_size_limit = 8388608, allowed
 drop policy if exists "Public can view site media" on storage.objects;
 create policy "Public can view site media" on storage.objects for select to anon, authenticated using (bucket_id = 'site-media');
 drop policy if exists "Admins upload site media" on storage.objects;
-create policy "Admins upload site media" on storage.objects for insert to authenticated with check (bucket_id = 'site-media' and public.is_site_admin());
+create policy "Admins upload site media" on storage.objects for insert to authenticated with check (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 drop policy if exists "Admins update site media" on storage.objects;
-create policy "Admins update site media" on storage.objects for update to authenticated using (bucket_id = 'site-media' and public.is_site_admin()) with check (bucket_id = 'site-media' and public.is_site_admin());
+create policy "Admins update site media" on storage.objects for update to authenticated using (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 drop policy if exists "Admins delete site media" on storage.objects;
-create policy "Admins delete site media" on storage.objects for delete to authenticated using (bucket_id = 'site-media' and public.is_site_admin());
+create policy "Admins delete site media" on storage.objects for delete to authenticated using (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 -- 文章初始化：将现有 articles.json 中的两篇文章迁移进来。
 insert into public.articles (title, summary, category, url, cover, is_published, sort_order)
