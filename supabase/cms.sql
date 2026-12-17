@@ -52,6 +52,8 @@ create table if not exists public.projects (
   updated_at timestamptz not null default now()
 );
 
+create unique index if not exists articles_url_unique on public.articles (url);
+
 alter table public.guestbook add column if not exists is_visible boolean not null default true;
 alter table public.guestbook add column if not exists is_pinned boolean not null default false;
 
@@ -81,6 +83,7 @@ create policy "Public can read published projects" on public.projects for select
 drop policy if exists "Admins manage projects" on public.projects;
 create policy "Admins manage projects" on public.projects for all to authenticated using (public.is_site_admin()) with check (public.is_site_admin());
 
+drop policy if exists "Public can read guestbook" on public.guestbook;
 drop policy if exists "Public can read visible guestbook" on public.guestbook;
 create policy "Public can read visible guestbook" on public.guestbook for select to anon, authenticated using (is_visible = true);
 drop policy if exists "Admins manage guestbook" on public.guestbook;
@@ -105,7 +108,7 @@ insert into public.articles (title, summary, category, url, cover, is_published,
 values
 ('年终总结｜来自25岁的总结','一篇关于25岁这一年的回望与整理，记录阶段性的经历、感受与成长。','年度总结','https://mp.weixin.qq.com/s/6IcWg0PPO0cMXiKjc9PQxw','',true,1),
 ('回疆记｜Vol 1.倦鸟归巢','以“倦鸟归巢”为起点，记录一次回到新疆的旅程与归乡心情。','旅行记录','https://mp.weixin.qq.com/s/5aErJbWOlcsaouoTRfPhaQ','',true,2)
-on conflict do nothing;
+on conflict (url) do nothing;
 
 insert into public.site_settings (key,value) values
 ('site_title','鎏霜集'),
@@ -115,3 +118,8 @@ insert into public.site_settings (key,value) values
 ('about_text','「鎏」是流动的光，「霜」是安静的留白。这里不急着定义生活，也不急着抵达远方，只想把那些认真感受过的时刻，好好收藏。'),
 ('footer_text','把日子写下来，把温柔留下来。')
 on conflict (key) do nothing;
+
+-- 明确授予 API 角色必要的表权限；实际行级访问仍由上方 RLS 策略控制。
+grant select on public.site_settings, public.site_images, public.articles, public.projects to anon, authenticated;
+grant insert, update, delete on public.site_settings, public.site_images, public.articles, public.projects to authenticated;
+grant update, delete on public.guestbook to authenticated;
