@@ -4,7 +4,7 @@
 create or replace function public.is_site_admin()
 returns boolean language sql stable security definer set search_path = public
 as $$
-  select coalesce((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL@example.com', false);
+  select coalesce((auth.jwt() ->> 'email') = '1825142710@qq.com', false);
 $$;
 
 grant execute on function public.is_site_admin() to anon, authenticated;
