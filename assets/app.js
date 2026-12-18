@@ -89,6 +89,23 @@ if(localStorage.getItem("liuShuangFortune")?.startsWith(localDayKey()+"|"))drawD
 // Guestbook powered by Supabase. Configure the public project URL and anon key below.
 const SUPABASE_URL="https://vbkbquybbnzkrlyyodjt.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
+ 
+// Load homepage image slots managed from the admin media library.
+async function loadHomepageImages(){
+ try{
+  const url=SUPABASE_URL.replace(/\\/$/,"")+"/rest/v1/site_images?select=slot,public_url&is_visible=eq.true&slot=in.(home-cover,home-about)";
+  const response=await fetch(url,{headers:guestHeaders()});
+  if(!response.ok)throw Error("读取首页图片失败："+response.status);
+  const rows=await response.json();
+  const bySlot=Object.fromEntries(rows.map(item=>[item.slot,item.public_url]));
+  const hero=document.querySelector(".hero-photo");
+  const about=document.querySelector(".about-photo");
+  if(hero&&bySlot["home-cover"])hero.style.backgroundImage='url("'+bySlot["home-cover"].replace(/["\\\\]/g,"\\\\const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";")+'")';
+  if(about&&bySlot["home-about"])about.style.backgroundImage='url("'+bySlot["home-about"].replace(/["\\\\]/g,"\\\\const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";")+'")';
+ }catch(error){console.warn("Homepage image sync unavailable:",error);}
+}
+loadHomepageImages();
+
 const guestForm=document.getElementById("guestbookForm");
 const guestMessages=document.getElementById("guestMessages");
 const guestStatus=document.getElementById("guestStatus");
