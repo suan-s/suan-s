@@ -47,8 +47,8 @@ create table if not exists public.projects (
 
 create unique index if not exists articles_url_unique on public.articles (url);
 
-alter table public.guestbook add column is_visible boolean not null default true;
-alter table public.guestbook add column is_pinned boolean not null default false;
+alter table public.guestbook add column if not exists is_visible boolean not null default true;
+alter table public.guestbook add column if not exists is_pinned boolean not null default false;
 
 alter table public.site_settings enable row level security;
 alter table public.site_images enable row level security;
