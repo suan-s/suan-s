@@ -1,20 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" fill="none">
 <g stroke-linecap="round" stroke-linejoin="round">
- <!-- one uninterrupted stem from the flower base to the bottom edge -->
- <path d="M207 258 C198 318 207 367 205 415 C203 474 197 532 201 612" stroke="#789b55" stroke-width="4.2"/>
- <path d="M205 430 C154 382 109 381 84 395 C111 433 160 447 205 430Z" stroke="#83a65d" stroke-width="2.7"/>
- <path d="M205 430 C161 397 118 392 94 399 M205 431 C162 413 132 410 111 411 M205 431 C165 425 141 421 125 420" stroke="#9cba72" stroke-width="1.5"/>
- <path d="M205 505 C253 463 301 458 330 473 C300 514 254 524 205 505Z" stroke="#83a65d" stroke-width="2.7"/>
- <path d="M209 505 C258 477 296 472 320 475 M209 507 C256 494 282 489 303 488" stroke="#9cba72" stroke-width="1.5"/>
- <path d="M277 61 C264 20 279 -2 306 5 C333 12 335 48 280 89 C255 61 244 35 254 18" stroke="#7da65b" stroke-width="3"/>
- <path d="M279 72 C274 40 283 19 303 10 M284 72 C300 43 313 29 323 26" stroke="#a6c477" stroke-width="1.7"/>
+ <!-- A single uninterrupted stem, drawn as one continuous line -->
+ <path d="M207 258 C198 318 207 367 205 415 C203 474 197 532 201 618" stroke="#789b55" stroke-width="4.2"/>
+ <!-- Five loose, colored-pencil lily petals -->
  <path d="M204 255 C167 221 111 207 70 229 C91 272 148 286 204 255Z" stroke="#6e9bc6" stroke-width="2.6"/>
  <path d="M205 255 C241 202 296 184 339 207 C320 252 269 272 205 255Z" stroke="#6e9bc6" stroke-width="2.6"/>
  <path d="M205 255 C185 195 190 141 222 119 C250 157 246 210 205 255Z" stroke="#6e9bc6" stroke-width="2.6"/>
  <path d="M205 255 C153 247 112 265 101 301 C145 326 184 297 205 255Z" stroke="#6e9bc6" stroke-width="2.6"/>
  <path d="M205 255 C255 251 296 278 302 315 C261 334 220 302 205 255Z" stroke="#6e9bc6" stroke-width="2.6"/>
+ <!-- Fine pencil strokes inside the petals -->
  <path d="M204 251 C175 215 139 216 91 231 M207 252 C242 211 287 200 328 211 M207 251 C212 202 218 160 222 127 M205 258 C165 268 134 282 111 299 M209 257 C246 270 277 292 296 311" stroke="#9bc2dc" stroke-width="1.5"/>
  <path d="M205 251 Q190 207 184 184 M208 251 Q221 201 237 179 M205 255 Q160 238 137 242 M207 257 Q258 241 280 250" stroke="#e4c86d" stroke-width="1.8"/>
- <g stroke="#b87853" stroke-width="2.4"><path d="M200 233L189 190M211 232L219 179M221 237L237 194"/><ellipse cx="188" cy="187" rx="3.5" ry="7" fill="#b87853"/><ellipse cx="220" cy="176" rx="3.5" ry="7" fill="#b87853"/><ellipse cx="239" cy="191" rx="3.5" ry="7" fill="#b87853"/></g>
- <g stroke="#a7c4d9" stroke-width="1.1" opacity=".9"><path d="M70 229Q122 209 169 240M340 208Q294 193 244 242M223 119Q197 166 203 217M100 301Q145 318 187 275M302 315Q269 329 224 274"/></g>
+ <g stroke="#b87853" stroke-width="2.4">
+  <path d="M200 233L189 190M211 232L219 179M221 237L237 194"/>
+  <ellipse cx="188" cy="187" rx="3.5" ry="7" fill="#b87853"/>
+  <ellipse cx="220" cy="176" rx="3.5" ry="7" fill="#b87853"/>
+  <ellipse cx="239" cy="191" rx="3.5" ry="7" fill="#b87853"/>
+ </g>
+ <g stroke="#a7c4d9" stroke-width="1.1" opacity=".9">
+  <path d="M70 229Q122 209 169 240M340 208Q294 193 244 242M223 119Q197 166 203 217M100 301Q145 318 187 275M302 315Q269 329 224 274"/>
+ </g>
 </g></svg>
