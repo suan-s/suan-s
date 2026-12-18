@@ -494,3 +494,15 @@ body{background:#f8f5ed}
  .fortune-card{max-width:100%;margin-top:25px}
  .hero-bottom{bottom:15px}
 }
+
+
+/* Remove leftover decorative stems, leaves and scattered botanical marks */
+.hero:before,.hero-doodles,.manifesto:after,.collection:before,
+.about-copy:before,.about-copy:after,.about-section:before,.about-section:after,
+.contact:before,.contact:after,.contact-flower{display:none!important;content:none!important}
+.hero:after{
+ display:block!important;content:""!important;
+ background-image:url("./lily-pencil.svg")!important;
+ background-repeat:no-repeat!important;background-position:center bottom!important;
+ background-size:contain!important;
+}
