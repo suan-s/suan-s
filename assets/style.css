@@ -336,3 +336,32 @@ body{
  .fortune-card{margin-top:22px}
  .manifesto:after{font-size:100px;right:2%;bottom:-25px}
 }
+
+
+/* Colored-pencil botanical illustration, inspired by the supplied journal references */
+.hero{isolation:isolate}
+.hero:after{
+ content:"";position:absolute;z-index:1;left:0;bottom:12px;width:clamp(125px,18vw,245px);height:clamp(175px,25vw,330px);
+ background:url("./lily-pencil.svg") center/contain no-repeat;opacity:.82;pointer-events:none;transform:rotate(-8deg);
+}
+.hero-doodles .doodle-flower{font-size:0;width:76px;height:100px;left:48%;top:12%;
+ background:url("./lily-pencil.svg") center/contain no-repeat;opacity:.62;transform:rotate(19deg)}
+.hero-doodles .doodle-flower:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#d98b83;left:45%;top:39%;opacity:.65}
+.hero-doodles .doodle-spark{color:#d6ad58;font-size:22px}
+.hero-doodles .doodle-butterfly{color:#86a9b5}
+.manifesto{background-image:url("./watercolor-paper.svg");background-size:cover;background-position:center 42%;border-top:1px solid rgba(191,174,153,.28);border-bottom:1px solid rgba(191,174,153,.28)}
+.section-heading h2 em,.about-copy h2 em,.contact h2 em{color:#7e9d78}
+.article-card{border-style:dashed;border-width:1px;box-shadow:2px 4px 13px rgba(102,88,74,.07)}
+.article-card:after{background:rgba(232,197,150,.4)}
+.article-card:nth-child(3n+1){background:rgba(255,246,237,.84)}
+.article-card:nth-child(3n+2){background:rgba(239,245,242,.82)}
+.article-card:nth-child(3n){background:rgba(246,241,249,.82)}
+.article-cover{filter:saturate(.84) contrast(.97)}
+.fortune-card{background-image:url("./watercolor-paper.svg");background-size:cover}
+.about-section{background-image:url("./watercolor-paper.svg");background-size:cover;background-position:center 55%}
+.contact-flower{font-size:0;width:80px;height:95px;margin:32px auto 0;background:url("./lily-pencil.svg") center/contain no-repeat;opacity:.65}
+@media(max-width:760px){
+ .hero:after{width:105px;height:145px;left:-18px;bottom:2px;opacity:.62}
+ .hero-doodles .doodle-flower{width:52px;height:70px;left:auto;right:3%;top:7%}
+ .about-section{background-size:auto 900px}
+}
