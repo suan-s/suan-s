@@ -143,3 +143,24 @@ guestForm.addEventListener("submit",async event=>{
 });
 loadMoreGuests.addEventListener("click",()=>loadGuestNotes(false));
 loadGuestNotes(true);
+
+
+// Gentle diary-like entrance as the reader moves through the page.
+(function initJournalMotion(){
+ const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const revealTargets=()=>document.querySelectorAll(".manifesto-inner,.section-heading,.article-card,.about-photo,.about-copy,.guestbook-form,.guestbook-notes,.contact");
+ if(reduceMotion||!("IntersectionObserver" in window)){revealTargets().forEach(el=>el.classList.add("is-visible"));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
+ }),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+ const observe=()=>revealTargets().forEach((el,index)=>{
+  if(el.classList.contains("reveal-on-scroll"))return;
+  el.classList.add("reveal-on-scroll");
+  if(el.classList.contains("article-card"))el.style.setProperty("--card-tilt",index%2===0?"-.65deg":"1deg");
+  observer.observe(el);
+ });
+ observe();
+ const articleObserver=new MutationObserver(()=>observe());
+ const articleGrid=document.getElementById("articleGrid");
+ if(articleGrid)articleObserver.observe(articleGrid,{childList:true});
+})();
