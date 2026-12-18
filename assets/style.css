@@ -136,3 +136,83 @@ body{background-color:var(--paper);background-image:radial-gradient(ellipse at 1
  .doodle-flower,.doodle-spark,.doodle-note,.doodle-butterfly,.contact:before,.contact:after,.contact-flower{animation:none!important}
  .reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+
+/* Colorful illustrated diary — watercolor accents */
+:root{
+ --paper:#fbf5e9;--paper2:#f3e9d9;--ink:#393b3b;--muted:#898477;
+ --green:#718b78;--line:#e5d8c8;--wash:#e6eee4;
+ --coral:#d98270;--butter:#e9c96f;--lavender:#b8a8cc;--sky:#a8c9d2;--mint:#b8cbb4;
+}
+body{
+ background-color:#fbf5e9;
+ background-image:
+ radial-gradient(ellipse at 8% 12%,rgba(238,174,151,.22),transparent 27%),
+ radial-gradient(ellipse at 92% 24%,rgba(183,169,211,.2),transparent 29%),
+ radial-gradient(ellipse at 78% 78%,rgba(160,199,207,.22),transparent 31%),
+ radial-gradient(ellipse at 22% 88%,rgba(232,204,126,.18),transparent 28%);
+}
+.site-header{background:rgba(251,245,233,.88);border-bottom:1px dashed #d9c9b7}
+.brand-seal{border-color:var(--coral);color:#b96f60;background:#fff3e9}
+.brand b{color:#56544d}
+.main-nav a:hover,.hero-link:hover,.read-more:hover{color:var(--coral)}
+.main-nav .nav-contact{border-color:#d99b89;background:#fff4ec;color:#a9685a}
+.hero:before{border-color:rgba(217,130,112,.35);background:rgba(242,208,188,.12)}
+.hero-photo{outline-color:#dfc8b7;box-shadow:8px 12px 28px rgba(112,83,72,.15)}
+.hero-photo:before{background:rgba(235,207,125,.78)}
+.hero-content .eyebrow span{background:var(--coral)}
+.hero h1 .title-dot{color:var(--coral)}
+.hero-subtitle em{color:#718b78}
+.hero-subtitle em:after{border-color:#d98c79}
+.hero-link{color:#718b78;border-color:#d99a87}
+.fortune-card{background:rgba(255,249,229,.82);border-color:#e5cfa5;box-shadow:3px 6px 15px rgba(145,117,72,.09)}
+.fortune-card:before{background:rgba(235,201,111,.72)}
+.fortune-top{color:#a77c52}
+.fortune-label{color:#a18a6d}
+.fortune-result{color:#665b4c}
+.fortune-button,.guestbook-submit{background:#d47f6d}
+.fortune-button:hover,.guestbook-submit:hover{background:#b9685a}
+.doodle-flower{color:#d98270}
+.doodle-spark{color:#c3a24f}
+.doodle-note{color:#8a79a5}
+.doodle-butterfly{color:#7c9fa8}
+.manifesto{background:linear-gradient(115deg,#f5dfd2 0%,#f4e9c9 48%,#e4e8d9 100%)}
+.manifesto:after{color:rgba(201,126,107,.2)}
+.manifesto p em{color:#b56f60}
+.manifesto-mark{color:#d58c78}
+.collection:before{color:#d9a5a0}
+.section-heading h2 em,.about-copy h2 em,.contact h2 em{color:#b87970}
+.filter-tabs .filter.active{background:#e9d9cf;border-color:#d8a18e;color:#9d6257}
+.filter-tabs .filter:hover{border-color:#d99b89}
+.search-box:focus-within{border-color:#d99b89}
+.article-card{background:rgba(255,252,244,.8);border-color:#e8d6c8}
+.article-card:nth-child(3n+1){background:rgba(255,241,230,.84)}
+.article-card:nth-child(3n+2){background:rgba(244,239,250,.82)}
+.article-card:nth-child(3n){background:rgba(238,246,239,.86)}
+.article-card:hover{box-shadow:5px 12px 24px rgba(128,91,80,.13)}
+.article-meta{color:#a87868}
+.read-more{color:#b87568;border-color:#d9a294}
+.about-section{background:linear-gradient(120deg,#e7edf0 0%,#e8eadd 54%,#f4e4d9 100%)}
+.about-photo{outline-color:#c9d6d2;box-shadow:6px 10px 22px rgba(76,102,103,.12)}
+.about-photo:before{background:rgba(185,205,196,.8)}
+.about-copy .eyebrow{color:#718c88}
+.about-number{color:#b87970}
+.guestbook{background:rgba(255,250,240,.45)}
+.guestbook-form input:not(.guest-website),.guestbook-form textarea{background:rgba(255,255,255,.55);border-color:#e3d2c4}
+.guestbook-form input:focus,.guestbook-form textarea:focus{border-color:#d68e7d}
+.guestbook-form label{color:#b87568}
+.guest-note{background:rgba(255,242,232,.8);border-color:#efd6c8}
+.guest-note:nth-child(3n+2){background:rgba(243,238,250,.82);border-color:#ddd2e9}
+.guest-note:nth-child(3n){background:rgba(237,246,237,.85);border-color:#d2e0d0}
+.guestbook-more{color:#b87568;border-color:#d9a294}
+.contact{background:linear-gradient(120deg,#f5e3d9,#f2edda 52%,#e5edf0)}
+.contact:before{color:#d98270}
+.contact:after{color:#b8a8cc}
+.contact-link{color:#b87568;border-color:#d9a294}
+.contact-flower{color:#d0a64f}
+.site-footer{background:#f4eadf;border-color:#d9c9b7}
+.footer-brand{color:#b87568}
+@media(max-width:760px){
+ .manifesto{background:linear-gradient(145deg,#f5dfd2,#f4e9c9 55%,#e4e8d9)}
+ .about-section{background:linear-gradient(160deg,#e7edf0,#e8eadd 60%,#f4e4d9)}
+}
