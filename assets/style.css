@@ -216,3 +216,22 @@ body{
  .manifesto{background:linear-gradient(145deg,#f5dfd2,#f4e9c9 55%,#e4e8d9)}
  .about-section{background:linear-gradient(160deg,#e7edf0,#e8eadd 60%,#f4e4d9)}
 }
+
+/* Watercolor journal paper + illustrated margins */
+body{background-color:#fbf5e9;background-image:url("./watercolor-paper.svg");background-position:center top;background-size:100% auto;background-repeat:repeat-y;background-attachment:fixed}
+.site-header{background:rgba(255,250,240,.72);backdrop-filter:blur(7px);border-bottom:1px dashed rgba(176,151,130,.45)}
+.hero-doodles{pointer-events:none}
+.doodle-flower,.doodle-spark,.doodle-note,.doodle-butterfly{filter:drop-shadow(1px 2px 1px rgba(130,105,91,.12))}
+.doodle-flower{animation:flower-sway 5.5s ease-in-out infinite;transform-origin:center bottom}
+.doodle-butterfly{animation:butterfly-drift 8s ease-in-out infinite}
+.doodle-spark{animation:soft-twinkle 3.8s ease-in-out infinite}
+.hero-photo{box-shadow:7px 12px 30px rgba(104,91,79,.18);transform:rotate(1deg)}
+.fortune-card,.article-card,.guest-note{box-shadow:2px 5px 16px rgba(112,91,78,.08)}
+.fortune-card{background-image:linear-gradient(135deg,rgba(255,251,231,.86),rgba(255,244,226,.72))}
+.article-card{position:relative}
+.article-card:after{content:"";position:absolute;top:-7px;left:22px;width:54px;height:15px;background:rgba(226,194,143,.45);transform:rotate(-4deg);border:1px solid rgba(190,157,112,.15)}
+@keyframes flower-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes butterfly-drift{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(9px,-12px) rotate(5deg)}}
+@keyframes soft-twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.doodle-flower,.doodle-butterfly,.doodle-spark{animation:none!important}}
+@media(max-width:760px){body{background-size:auto 1000px}}
