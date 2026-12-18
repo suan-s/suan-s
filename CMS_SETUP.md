@@ -17,7 +17,7 @@
 ## 安全说明
 - 前端只使用 Supabase publishable key，不包含 service_role/secret key。
 - 数据库写操作由 RLS 与管理员邮箱校验保护。
-- Storage 的 site-media 桶公开读取，上传/更新/删除仅管理员可执行。
+- Storage 的 site-images 桶公开读取，上传/更新/删除仅管理员可执行。
 - 不要把管理员密码、service_role key 或其他私钥提交到 GitHub。
 
 ## 当前阶段范围
