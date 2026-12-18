@@ -84,17 +84,17 @@ create policy "Admins manage guestbook" on public.guestbook for all to authentic
 
 -- 图片桶：公开读取，只有管理员可以上传、覆盖和删除。
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('site-media', 'site-media', true, 8388608, array['image/jpeg','image/png','image/webp','image/gif'])
-on conflict (id) do update set public = true, file_size_limit = 8388608, allowed_mime_types = excluded.allowed_mime_types;
+values ('site-images', 'site-images', true, 52428800, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public = true, file_size_limit = 52428800, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "Public can view site media" on storage.objects;
-create policy "Public can view site media" on storage.objects for select to anon, authenticated using (bucket_id = 'site-media');
+create policy "Public can view site media" on storage.objects for select to anon, authenticated using (bucket_id = 'site-images');
 drop policy if exists "Admins upload site media" on storage.objects;
-create policy "Admins upload site media" on storage.objects for insert to authenticated with check (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
+create policy "Admins upload site media" on storage.objects for insert to authenticated with check (bucket_id = 'site-images' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 drop policy if exists "Admins update site media" on storage.objects;
-create policy "Admins update site media" on storage.objects for update to authenticated using (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
+create policy "Admins update site media" on storage.objects for update to authenticated using (bucket_id = 'site-images' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check (bucket_id = 'site-images' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 drop policy if exists "Admins delete site media" on storage.objects;
-create policy "Admins delete site media" on storage.objects for delete to authenticated using (bucket_id = 'site-media' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
+create policy "Admins delete site media" on storage.objects for delete to authenticated using (bucket_id = 'site-images' and (auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
 -- 文章初始化：将现有 articles.json 中的两篇文章迁移进来。
 insert into public.articles (title, summary, category, url, cover, is_published, sort_order)
