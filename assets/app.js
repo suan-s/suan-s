@@ -93,7 +93,7 @@ const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
 // Load homepage image slots managed from the admin media library.
 async function loadHomepageImages(){
  try{
-  const url=SUPABASE_URL.replace(/\\/$/,"")+"/rest/v1/site_images?select=slot,public_url&is_visible=eq.true&slot=in.(home-cover,home-about)";
+  const url=SUPABASE_URL+"/rest/v1/site_images?select=slot,public_url&is_visible=eq.true&slot=in.(home-cover,home-about)";
   const response=await fetch(url,{headers:guestHeaders()});
   if(!response.ok)throw Error("读取首页图片失败："+response.status);
   const rows=await response.json();
