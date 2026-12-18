@@ -100,8 +100,8 @@ async function loadHomepageImages(){
   const bySlot=Object.fromEntries(rows.map(item=>[item.slot,item.public_url]));
   const hero=document.querySelector(".hero-photo");
   const about=document.querySelector(".about-photo");
-  if(hero&&bySlot["home-cover"])hero.style.backgroundImage='url("'+bySlot["home-cover"].replace(/["\\\\]/g,"\\\\const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";")+'")';
-  if(about&&bySlot["home-about"])about.style.backgroundImage='url("'+bySlot["home-about"].replace(/["\\\\]/g,"\\\\const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";")+'")';
+    if(hero&&bySlot["home-cover"])hero.style.backgroundImage="url("+JSON.stringify(bySlot["home-cover"])+")";
+    if(about&&bySlot["home-about"])about.style.backgroundImage="url("+JSON.stringify(bySlot["home-about"])+")";
  }catch(error){console.warn("Homepage image sync unavailable:",error);}
 }
 loadHomepageImages();
