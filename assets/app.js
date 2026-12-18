@@ -93,16 +93,17 @@ const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
 // Load homepage image slots managed from the admin media library.
 async function loadHomepageImages(){
  try{
-  const url=SUPABASE_URL+"/rest/v1/site_images?select=slot,public_url&is_visible=eq.true&slot=in.(home-cover,home-about)";
-  const response=await fetch(url,{headers:{"apikey":SUPABASE_ANON_KEY},cache:"no-store"});
-  if(!response.ok)throw Error("读取首页图片失败："+response.status+" "+(await response.text()));
-  const rows=await response.json();
-  const bySlot=Object.fromEntries(rows.map(item=>[item.slot,item.public_url]));
+  // Use the official Supabase client so publishable-key authentication and PostgREST encoding are handled consistently.
+  const publicClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  const {data:rows,error}=await publicClient.from("site_images").select("slot,public_url").eq("is_visible",true).in("slot",["home-cover","home-about"]);
+  if(error)throw error;
+  const bySlot=Object.fromEntries((rows||[]).map(item=>[item.slot,item.public_url]));
   const hero=document.querySelector(".hero-photo");
   const about=document.querySelector(".about-photo");
-    if(hero&&bySlot["home-cover"])hero.style.backgroundImage="url("+JSON.stringify(bySlot["home-cover"])+")";
-    if(about&&bySlot["home-about"])about.style.backgroundImage="url("+JSON.stringify(bySlot["home-about"])+")";
- }catch(error){console.warn("Homepage image sync unavailable:",error);}
+  if(hero&&bySlot["home-cover"])hero.style.backgroundImage="url("+JSON.stringify(bySlot["home-cover"])+")";
+  if(about&&bySlot["home-about"])about.style.backgroundImage="url("+JSON.stringify(bySlot["home-about"])+")";
+  if(!bySlot["home-cover"]&&!bySlot["home-about"])console.warn("Supabase returned no visible homepage image slots. Found rows:",rows);
+ }catch(error){console.error("Homepage image sync unavailable:",error);}
 }
 loadHomepageImages();
 
