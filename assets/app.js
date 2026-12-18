@@ -94,8 +94,8 @@ const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
 async function loadHomepageImages(){
  try{
   const url=SUPABASE_URL+"/rest/v1/site_images?select=slot,public_url&is_visible=eq.true&slot=in.(home-cover,home-about)";
-  const response=await fetch(url,{headers:guestHeaders()});
-  if(!response.ok)throw Error("读取首页图片失败："+response.status);
+  const response=await fetch(url,{headers:{"apikey":SUPABASE_ANON_KEY},cache:"no-store"});
+  if(!response.ok)throw Error("读取首页图片失败："+response.status+" "+(await response.text()));
   const rows=await response.json();
   const bySlot=Object.fromEntries(rows.map(item=>[item.slot,item.public_url]));
   const hero=document.querySelector(".hero-photo");
