@@ -465,3 +465,32 @@ body{background:#f8f5ed}
  .reveal-on-scroll{opacity:1;transform:none;transition:none}
  .fortune-reveal{animation:none}
 }
+
+
+/* Calm hero composition: keep the lily in its own right-hand visual lane */
+.hero{overflow:hidden;isolation:isolate}
+.hero:before{display:none!important}
+.hero:after{
+ position:absolute;z-index:2;right:max(46px,calc((100% - 1240px)/2 + 8px));left:auto;
+ bottom:24px;width:clamp(170px,18vw,245px);height:clamp(245px,28vw,365px);
+ background:url("./lily-pencil.svg") center bottom/contain no-repeat;
+ opacity:.96;transform:none;pointer-events:none;
+}
+.hero-content{position:relative;z-index:3;max-width:530px}
+.fortune-card{position:relative;z-index:4;isolation:isolate;margin-top:30px;max-width:390px;transform:none}
+.fortune-card:before{z-index:-1}
+.hero-photo{position:relative;z-index:1}
+.hero-bottom{z-index:5}
+.hero-doodles{display:none!important}
+.manifesto:after,.collection:before,.contact:before,.contact:after{display:none!important}
+.contact-flower{display:none!important}
+@media(min-width:761px){
+ .hero{grid-template-columns:minmax(390px,.92fr) minmax(440px,1.08fr);column-gap:clamp(30px,5vw,82px)}
+ .hero:after{right:max(48px,calc((100% - 1240px)/2 + 18px));bottom:20px}
+}
+@media(max-width:760px){
+ .hero{padding-bottom:255px}
+ .hero:after{right:22px;bottom:42px;left:auto;width:150px;height:205px;opacity:.95}
+ .fortune-card{max-width:100%;margin-top:25px}
+ .hero-bottom{bottom:15px}
+}
