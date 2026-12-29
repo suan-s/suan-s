@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/suan-s/assets/exchange.css?v=2">
   <link rel="stylesheet" href="/suan-s/assets/pencil-type.css?v=1">
   <link rel="stylesheet" href="/suan-s/assets/book-pages.css?v=1">
+  <link rel="stylesheet" href="/suan-s/assets/leaf-reading.css?v=1">
   <script>document.documentElement.dataset.bookPage=/^#(home|collection|guestbook|contact)$/.test(location.hash)?location.hash.slice(1):"home";</script>
 </head>
 <body class="ginkgo-edition leaf-journey-edition exchange-edition picturebook-edition">
@@ -83,15 +84,18 @@
             <figcaption class="mail-caption"><button id="pickLeafText" class="exchange-read" type="button">拾一片叶子</button><button id="writeLeafText" class="exchange-read" type="button" aria-expanded="false" aria-controls="writeArea">在空白叶子上写字 ↗</button></figcaption>
           </figure>
           <div class="mail-receipt" id="mailReceipt" role="status" hidden><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""><span id="mailReceiptText"></span></div>
-          <section class="fortune-card mail-fortune" id="dailyFortune" aria-label="今日叶语" hidden>
-            <div class="fortune-top"><span>今日叶语</span><span id="fortuneDate"></span></div>
+          <dialog class="leaf-reading-dialog" id="leafReadingDialog" aria-labelledby="fortuneTheme">
+          <section class="fortune-card mail-fortune leaf-reading" id="dailyFortune" aria-label="今日叶语" hidden>
+            <div class="fortune-top"><span id="fortuneTheme">今日叶语</span><span id="fortuneDate"></span></div>
             <div class="mail-fortune-leaf" id="fortuneLeafReceiver">
               <img src="/suan-s/assets/crayon-fortune-leaf.webp" alt="">
               <div class="fortune-result" id="fortuneResult" aria-live="polite">轻点落叶堆</div>
             </div>
-            <button class="fortune-button" id="drawFortune" type="button">拾起一片银杏叶 <span>↗</span></button>
+            <button class="fortune-button" id="drawFortune" type="button" hidden>拾起一片银杏叶</button>
             <p class="fortune-foot" id="fortuneFoot"></p>
+            <button type="button" id="closeFortune" class="close-leaf-reading" autofocus>收起这片叶子 ×</button>
           </section>
+          </dialog>
         </div>
         <div class="mail-write-area" id="writeArea" hidden>
           <button class="fold-paper" id="closeWrite" type="button" aria-label="收起留言纸">收起 ×</button>
@@ -131,9 +135,9 @@
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>© 2026 · 鎏霜集</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/suan-s/assets/app.js?v=16"></script>
+  <script src="/suan-s/assets/app.js?v=17"></script>
   <script src="/suan-s/assets/ginkgo.js?v=4" defer></script>
-  <script src="/suan-s/assets/exchange.js?v=2" defer></script>
+  <script src="/suan-s/assets/exchange.js?v=3" defer></script>
   <script src="/suan-s/assets/book-pages.js?v=1" defer></script>
 </body>
 </html>

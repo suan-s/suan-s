@@ -82,8 +82,10 @@ function drawDailyFortune(){
  try{if(!sameDay)localStorage.setItem("liuShuangFortune",day+"|"+pick);}catch{}
  const [title,words]=fortuneTexts[pick];fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
  const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语 · "+title;
- fortuneResult.replaceChildren(label,document.createTextNode(words));
- fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent=exchangeMode?"再拾一片叶子":"再接一片叶子";fortuneButton.disabled=false;fortuneFoot.textContent="今天的叶语不会改变，愿它陪你度过今天。";
+ const outsideTheme=document.getElementById("fortuneTheme");
+ if(outsideTheme){outsideTheme.textContent="今日叶语 · "+title;fortuneResult.replaceChildren(document.createTextNode(words));}
+ else fortuneResult.replaceChildren(label,document.createTextNode(words));
+ fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent=exchangeMode?"再拾一片叶子":"再接一片叶子";fortuneButton.disabled=false;fortuneFoot.textContent=outsideTheme?"今天，只拾这一片。":"今天的叶语不会改变，愿它陪你度过今天。";
  document.getElementById("dailyFortune")?.classList.add("has-fortune");
  window.dispatchEvent(new CustomEvent("journal:fortune-revealed"));
 }

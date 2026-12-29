@@ -1,0 +1,53 @@
+/* A focused reading leaf, in the same paper-and-crayon vocabulary. */
+.picturebook-edition .leaf-reading-dialog{
+ border:0;background:transparent;padding:0 3px;margin:auto;
+ width:min(94vw,430px);max-width:calc(100vw - 12px);max-height:96svh;
+ color:var(--ink);overflow:visible;text-align:center;
+}
+.picturebook-edition .leaf-reading-dialog::backdrop{background:rgba(253,252,249,.94)}
+.picturebook-edition .leaf-reading-dialog:not([open]){display:none}
+.picturebook-edition .leaf-reading-dialog[open]{display:block}
+.picturebook-edition .leaf-reading{
+ width:100%;max-width:none;margin:0 auto;padding:8px 0 10px;gap:0;
+}
+.picturebook-edition .leaf-reading .fortune-top{
+ justify-content:center;align-items:center;gap:13px;
+ font:16px/1.5 var(--notebook-font);letter-spacing:.015em;color:#725b3d;
+ margin:0 0 7px;
+}
+.picturebook-edition .leaf-reading .fortune-top #fortuneDate{font-size:13px;color:#8b7961}
+.picturebook-edition .leaf-reading .mail-fortune-leaf{
+ /* Match the actual 507 x 485 source aspect ratio, not a letterboxed 4:3 box. */
+ width:min(100%,384px);aspect-ratio:507/485;container-type:inline-size;
+ position:relative;isolation:isolate;
+}
+.picturebook-edition .leaf-reading .mail-fortune-leaf>img{
+ width:100%;height:100%;inset:0;object-fit:fill;
+}
+.picturebook-edition .leaf-reading .fortune-result{
+ /* The alpha-verified broad fan area lies within x=23-77%, y=19-47%. */
+ inset:19% 23% 53%;min-height:0;max-height:none;padding:0;margin:0;
+ display:flex;align-items:center;justify-content:center;
+ color:#3c2c1d;font:400 clamp(16px,5.05cqw,19.5px)/1.43 var(--notebook-font);
+ letter-spacing:0;text-align:center;line-break:strict;overflow-wrap:normal;
+ text-wrap:balance;text-shadow:none;
+}
+.picturebook-edition .leaf-reading.is-picking .mail-fortune-leaf>img,
+.picturebook-edition .leaf-reading.is-picking .fortune-top,
+.picturebook-edition .leaf-reading.is-picking .fortune-foot{visibility:hidden}
+.picturebook-edition .leaf-reading .fortune-reveal{animation:leaf-words-appear .52s ease-out both}
+@keyframes leaf-words-appear {from{opacity:0}to{opacity:1}}
+.picturebook-edition .leaf-reading .fortune-foot{font:14px/1.5 var(--notebook-font);color:#7d6a50;margin:2px 0 8px}
+.picturebook-edition .close-leaf-reading{padding:9px 6px;min-height:44px;background:transparent;border:0;border-radius:0;color:#806137;font:16px/1.4 var(--notebook-font);cursor:pointer;touch-action:manipulation}
+.picturebook-edition .close-leaf-reading:hover,.picturebook-edition .close-leaf-reading:focus-visible{text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+.picturebook-edition .close-leaf-reading:focus-visible{outline:1px dashed #a3875c}
+.picturebook-edition:has(.leaf-reading-dialog[open]){overflow:hidden}
+@media(max-width:370px){
+ .picturebook-edition .leaf-reading-dialog{width:min(96vw,430px)}
+ .picturebook-edition .leaf-reading .fortune-result{font-size:clamp(14px,5.05cqw,18px)}
+}
+@media(max-height:540px){
+ .picturebook-edition .leaf-reading-dialog{overflow:auto;max-height:96svh}
+ .picturebook-edition .leaf-reading .mail-fortune-leaf{width:min(100%,max(238px,66svh))}
+}
+@media(prefers-reduced-motion:reduce){.picturebook-edition .leaf-reading .fortune-reveal{animation:none}}
