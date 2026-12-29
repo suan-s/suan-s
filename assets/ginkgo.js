@@ -101,6 +101,7 @@
   });
   let resize;
   window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(seed,200);},{passive:true});
+  window.addEventListener('journal:page-changed',e=>{if(e.detail.page==='home')requestAnimationFrame(()=>{if(!leaves.length)seed();});});
   seed();
   if(!motion.matches){
     setTimeout(()=>{if(!quiet&&visible&&!document.hidden&&Date.now()-lastThrow>5000)all();},450);

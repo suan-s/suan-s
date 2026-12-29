@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="/suan-s/assets/leaf-journey.css?v=3">
   <link rel="stylesheet" href="/suan-s/assets/exchange.css?v=2">
   <link rel="stylesheet" href="/suan-s/assets/pencil-type.css?v=1">
+  <link rel="stylesheet" href="/suan-s/assets/book-pages.css?v=1">
+  <script>document.documentElement.dataset.bookPage=/^#(home|collection|guestbook|contact)$/.test(location.hash)?location.hash.slice(1):"home";</script>
 </head>
 <body class="ginkgo-edition leaf-journey-edition exchange-edition picturebook-edition">
   <div class="grain" aria-hidden="true"></div>
@@ -25,7 +27,7 @@
     </nav>
   </header>
   <main>
-    <section class="ginkgo-hero" id="home" aria-labelledby="journal-title">
+    <section class="ginkgo-hero book-page" id="home" aria-labelledby="journal-title">
       <div class="ginkgo-intro">
         <h1 id="journal-title"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></h1>
         <p>把寻常日子，写成温柔的回声。</p>
@@ -40,26 +42,29 @@
       </div>
       <div class="ginkgo-caption">
         <button id="throwLeaves" class="ginkgo-play" type="button">一起撒一把银杏叶 <span aria-hidden="true">↗</span></button>
-        <a class="journey-next" href="#collection" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>拾叶成集</span><span class="journey-arrow" aria-hidden="true">↘</span></a>
+        <a class="journey-next book-next" href="#collection" data-leaf-journey aria-label="翻到下一页，拾叶成集"><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>拾叶成集</span><span class="journey-arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
 
-    <section class="collection section-wrap journey-collection" id="collection" aria-labelledby="collectionTitle">
+    <section class="collection section-wrap journey-collection book-page" id="collection" aria-labelledby="collectionTitle">
       <div class="section-heading journey-section-heading">
-        <div><h2 class="journey-title" id="collectionTitle"><span class="pencil-letter">拾</span><span class="pencil-letter">叶</span><span class="pencil-letter">成</span><span class="pencil-letter">集</span><span class="pencil-dot">。</span></h2></div>
+        <div><h2 class="journey-title" id="collectionTitle" aria-label="拾叶成集。"><span class="pencil-letter">拾</span><span class="pencil-letter">叶</span><span class="pencil-letter">成</span><span class="pencil-letter">集</span><span class="pencil-dot">。</span></h2></div>
         <p class="heading-aside">有些故事，值得夹在书里。</p>
       </div>
       <div class="collection-toolbar"><div class="filter-tabs" id="categoryFilters"><button class="filter active" data-category="全部">全部篇章</button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索一段记忆" aria-label="搜索文章"></label></div>
       <div class="article-grid" id="articleGrid"><div class="empty-state"><h3>故事正在整理中</h3><p>很快，这里就会有新的篇章。</p></div></div>
       <div class="collection-foot" hidden><b id="articleCount">02</b></div>
-      <div class="journey-section-next"><a class="journey-next" href="#guestbook" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>去交换一片叶子</span><span class="journey-arrow" aria-hidden="true">↘</span></a></div>
+      <div class="book-turn-row" aria-label="翻阅">
+        <a class="book-prev" href="#home" data-leaf-journey><span aria-hidden="true">←</span> 上一页</a>
+        <a class="journey-next book-next" href="#guestbook" data-leaf-journey aria-label="翻到下一页，银杏交换所"><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>去交换一片叶子</span><span class="journey-arrow" aria-hidden="true">→</span></a>
+      </div>
     </section>
 
 
-    <section class="guestbook section-wrap autumn-post" id="guestbook" aria-labelledby="mailHeading">
+    <section class="guestbook section-wrap autumn-post book-page" id="guestbook" aria-labelledby="mailHeading">
       <header class="mail-heading">
-        <h2 class="journey-title" id="mailHeading"><span class="pencil-letter">银</span><span class="pencil-letter">杏</span><span class="pencil-letter">交</span><span class="pencil-letter">换</span><span class="pencil-letter">所</span><span class="pencil-dot">。</span></h2>
+        <h2 class="journey-title" id="mailHeading" aria-label="银杏交换所。"><span class="pencil-letter">银</span><span class="pencil-letter">杏</span><span class="pencil-letter">交</span><span class="pencil-letter">换</span><span class="pencil-letter">所</span><span class="pencil-dot">。</span></h2>
         <p>捡一片叶子，也留一片给后来的人。</p>
       </header>
       <div class="mail-layout">
@@ -116,15 +121,19 @@
         <div id="guestMessages" class="guest-messages" aria-live="polite"><p class="guest-empty">正在拾取来访者留下的叶子……</p></div>
         <button class="guestbook-more" id="loadMoreGuests" type="button" hidden>拾取更多叶子 ↓</button>
       </details>
+      <div class="book-turn-row" aria-label="翻阅">
+        <a class="book-prev" href="#collection" data-leaf-journey><span aria-hidden="true">←</span> 上一页</a>
+        <a class="journey-next book-next" href="#contact" data-leaf-journey aria-label="翻到最后一页"><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>翻到最后一页</span><span class="journey-arrow" aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section class="contact section-wrap" id="contact"><h2>谢谢你，<em>来这里坐坐。</em></h2><p>愿你带着一点温柔离开，也带着自己的故事继续前行。</p><a class="journey-next" href="#home" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>让这片叶子重新出发</span><span class="journey-arrow" aria-hidden="true">↖</span></a><img class="journey-farewell-leaf" src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"></section>
+    <section class="contact section-wrap book-page" id="contact" aria-labelledby="farewellTitle"><h2 id="farewellTitle">谢谢你，<em>来这里坐坐。</em></h2><p>愿你带着一点温柔离开，也带着自己的故事继续前行。</p><a class="journey-next" href="#home" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>让这片叶子重新出发</span><span class="journey-arrow" aria-hidden="true">↖</span></a><a class="book-prev farewell-back" href="#guestbook" data-leaf-journey>← 上一页</a><img class="journey-farewell-leaf" src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"></section>
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>© 2026 · 鎏霜集</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/suan-s/assets/app.js?v=16"></script>
-  <script src="/suan-s/assets/ginkgo.js?v=3" defer></script>
+  <script src="/suan-s/assets/ginkgo.js?v=4" defer></script>
   <script src="/suan-s/assets/exchange.js?v=2" defer></script>
-  <script src="/suan-s/assets/leaf-journey.js?v=2" defer></script>
+  <script src="/suan-s/assets/book-pages.js?v=1" defer></script>
 </body>
 </html>
