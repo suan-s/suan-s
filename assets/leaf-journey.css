@@ -151,3 +151,8 @@
 @media(max-width:760px){.placing-hand{top:-80px;right:-17px}}
 .writing-hand-trigger{width:clamp(91px,12vw,144px)}
 @media(max-width:760px){.writing-hand-trigger{width:96px}}
+
+/* The two remaining stops follow the children without an empty interlude. */
+.leaf-journey-edition .journey-collection{border-top:1px dashed #ded3c2;padding-top:62px;padding-bottom:65px}
+.leaf-journey-edition .wish-tree-guestbook{border-top:1px dashed #ded3c2;padding-top:73px}
+@media(max-width:760px){.leaf-journey-edition .journey-collection{padding-top:40px;padding-bottom:45px}.leaf-journey-edition .wish-tree-guestbook{padding-top:48px}}

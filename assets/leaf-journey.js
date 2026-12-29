@@ -1,24 +1,10 @@
 /* The same leaf guides readers from the children to the tree, with no scroll hijacking. */
 (() => {
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
- const photo=document.getElementById("journeyPhoto"), place=document.getElementById("photoPlace");
- const author=document.getElementById("journeyAuthor"), hand=document.getElementById("writingHand");
  const restart=(el,name)=>{
   if(!el||reduce.matches)return;
   el.classList.remove(name);void el.offsetWidth;el.classList.add(name);
  };
- const playPhoto=()=>restart(photo,"is-placing");
- const playWriting=()=>restart(author,"is-writing");
- place?.addEventListener("click",playPhoto);
- hand?.addEventListener("click",playWriting);
- if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(!entry.isIntersecting)return;
-   if(entry.target===photo)playPhoto();if(entry.target===author)playWriting();
-   observer.unobserve(entry.target);
-  }),{threshold:.28});
-  if(photo)observer.observe(photo);if(author)observer.observe(author);
- }
  let flight=null,serial=0;
  function follow(event,link){
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;

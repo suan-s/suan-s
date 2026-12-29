@@ -98,23 +98,6 @@ if(readFortune()?.startsWith(localDayKey()+"|"))drawDailyFortune();
 const SUPABASE_URL="https://vbkbquybbnzkrlyyodjt.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_PnSycGnUS8IjXkPkwYvwUA_ynyByu38";
  
-// Load homepage image slots managed from the admin media library.
-async function loadHomepageImages(){
- try{
-  // Use the official Supabase client so publishable-key authentication and PostgREST encoding are handled consistently.
-  const publicClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-  const {data:rows,error}=await publicClient.from("site_images").select("slot,public_url").eq("is_visible",true).in("slot",["home-cover","home-about"]);
-  if(error)throw error;
-  const bySlot=Object.fromEntries((rows||[]).map(item=>[item.slot,item.public_url]));
-  const hero=document.querySelector(".hero-photo");
-  const about=document.querySelector(".about-photo");
-  if(hero&&bySlot["home-cover"])hero.style.backgroundImage="url("+JSON.stringify(bySlot["home-cover"])+")";
-  if(about&&bySlot["home-about"])about.style.backgroundImage="url("+JSON.stringify(bySlot["home-about"])+")";
-  if(!bySlot["home-cover"]&&!bySlot["home-about"])console.warn("Supabase returned no visible homepage image slots. Found rows:",rows);
- }catch(error){console.error("Homepage image sync unavailable:",error);}
-}
-loadHomepageImages();
-
 const guestForm=document.getElementById("guestbookForm");
 const guestMessages=document.getElementById("guestMessages");
 const guestStatus=document.getElementById("guestStatus");
@@ -158,7 +141,7 @@ loadGuestNotes(true);
 // Gentle diary-like entrance as the reader moves through the page.
 (function initJournalMotion(){
  const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const revealTargets=()=>document.querySelectorAll(".manifesto-inner,.section-heading,.article-card,.about-photo,.about-copy,.guestbook-form,.guestbook-notes,.contact");
+ const revealTargets=()=>document.querySelectorAll(".section-heading,.article-card,.guestbook-form,.guestbook-notes,.contact");
  if(reduceMotion||!("IntersectionObserver" in window)){revealTargets().forEach(el=>el.classList.add("is-visible"));return;}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}
