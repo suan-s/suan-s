@@ -1,0 +1,29 @@
+/* The second edition: a quiet exchange of leaf-shaped keepsakes. */
+.exchange-edition .mail-heading {margin-bottom:24px}
+.exchange-edition .mail-layout {grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:clamp(26px,5vw,66px);align-items:start}
+.exchange-edition .mail-stage {max-width:680px}
+.exchange-edition .exchange-left {left:1%;top:22%;width:31%;height:64%}
+.exchange-edition .exchange-middle {left:32%;top:5%;width:32%;height:62%}
+.exchange-edition .exchange-right {left:67%;top:18%;width:32%;height:65%}
+.exchange-edition .exchange-pile {left:25%;top:70%;width:51%;height:26%;border-radius:40%}
+.exchange-edition .mail-hit:hover {outline:1px dashed #d3a75d80;outline-offset:2px}
+.exchange-edition #mailSlot {left:51%;top:82%}
+.exchange-edition .mail-caption {align-items:center;margin:8px 0 12px;flex-wrap:wrap}
+.exchange-read {border:0;border-bottom:1px dashed #d3b67c;border-radius:0;background:none;color:#92723e;font:inherit;padding:0 2px 3px;cursor:pointer}
+.exchange-edition .mail-write-area {margin-top:25px}
+.exchange-edition .mail-submit {background:#9c712c;border-color:#956925}
+.exchange-edition .mail-submit:hover {background:#79521e}
+.exchange-edition .mail-submit>img {width:24px;height:24px}
+.exchange-edition .mail-receipt img {width:29px;height:29px}
+.exchange-edition .mail-notes summary img {width:27px;height:27px}
+.exchange-edition .exchange-placed-leaf {width:6%;position:absolute;object-fit:contain;pointer-events:none;z-index:1;transform:translate(-50%,-50%) rotate(var(--turn,0deg));animation:exchange-settle .45s ease-out both}
+@keyframes exchange-settle {0% {opacity:0;transform:translate(-50%,-90%) rotate(var(--turn,0deg))} 100% {opacity:1;transform:translate(-50%,-50%) rotate(var(--turn,0deg))}}
+.exchange-edition .mail-notes .guest-note {position:relative;padding-left:54px}
+.exchange-edition .mail-notes .guest-note::before {content:'';position:absolute;top:16px;left:12px;width:32px;height:32px;background:url('/suan-s/assets/ginkgo-leaf.webp') center/contain no-repeat;transform:rotate(-19deg)}
+@media(max-width:850px){
+ .exchange-edition .mail-layout {grid-template-columns:1fr;gap:22px}
+ .exchange-edition .mail-write-area{margin-top:0}
+ .exchange-edition .mail-caption{gap:8px}
+ .exchange-edition .mail-heading{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.exchange-edition .exchange-placed-leaf{animation:none}}
