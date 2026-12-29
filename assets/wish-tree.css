@@ -9,7 +9,7 @@
 .wish-tree-stage{position:relative;width:100%;isolation:isolate}
 .wish-tree-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .wish-tree-tags{position:absolute;inset:0;pointer-events:none;z-index:2}
-.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-plaque-v2.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
+.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-paper.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
 .wish-tag:hover,.wish-tag:focus-visible{filter:drop-shadow(1px 4px 2px rgba(90,53,17,.22));outline:1px dashed #aa7930;outline-offset:2px}
 .wish-tag-content{position:absolute;inset:32% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;gap:3px;line-height:1.25}
 .wish-tag-summary{font:500 clamp(9px,.85vw,13px)/1.45 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;max-width:100%}
@@ -134,3 +134,40 @@
  .wish-tag-content{inset:39% 11% 8%}
 }
 @media(max-width:365px){.wish-writing{inset:35% 9% 6%}.wish-tag-content{inset:39% 9% 7%}}
+
+/* Sunlit gouache tree, ribbon-tied paper, and a leaf that itself holds today's words. */
+.wish-tree-layout{align-items:start}
+.wish-write-area{align-self:start;margin-top:clamp(60px,8.5vw,120px)}
+.wish-tree-stage{cursor:pointer}
+.wish-pick-area{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:pointer;touch-action:manipulation;border-radius:34% 39% 28% 28%}
+.wish-pick-area:focus-visible{outline:1px dashed #aa7930;outline-offset:3px}
+.wish-tree-tags{z-index:3}
+.wish-tag{filter:drop-shadow(1px 2px 2px rgba(106,81,50,.14))}
+.wish-tag .wish-tag-summary{color:#5b4c36}
+.wish-tag-signer{color:#90705c}
+.wish-tag-preview .wish-tag-signer{color:#aa4c42}
+.wish-writing{inset:30% 11% 8%}
+.wish-tag-content{inset:34% 12% 9%}
+.wish-write-kicker,.ginkgo-edition .wish-plaque-form label{color:#715843}
+.ginkgo-edition .wish-plaque-form input:not(.guest-website),.ginkgo-edition .wish-plaque-form textarea{color:#554637;border-bottom-color:#bcaa92}
+.ginkgo-edition .wish-plaque-form input::placeholder,.ginkgo-edition .wish-plaque-form textarea::placeholder{color:#a08d76}
+.ginkgo-edition .wish-submit{background:#b6574a;border-color:#aa4e44}
+.ginkgo-edition .wish-submit:hover{background:#9c463e}
+.wish-note-reader{background:#faf5ed;border-color:#e1d8c9;border-radius:4px 6px 3px 7px}
+.ginkgo-edition .wish-all-notes .guest-note,.ginkgo-edition .wish-all-notes .guest-note:nth-child(3n+2),.ginkgo-edition .wish-all-notes .guest-note:nth-child(3n){background:#fbf5ea;border-color:#e1d6c6}
+.ginkgo-edition .watercolor-fortune{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:450px;width:100%;padding:0 12px;margin:5px auto 11px;background:transparent!important;border:0;box-shadow:none;text-align:center;transform:none}
+.ginkgo-edition .watercolor-fortune .fortune-top{width:auto;justify-content:center;gap:14px;margin:0 0 8px;font-size:10px;color:#a28b69}
+.fortune-leaf-note{position:relative;width:min(320px,75vw);aspect-ratio:4/3;display:grid;place-items:center;margin:0 auto;isolation:isolate}
+.fortune-leaf-note>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;pointer-events:none}
+.ginkgo-edition .watercolor-fortune .fortune-result{position:absolute;inset:17% 16% 38%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#594319;font:500 clamp(13px,1.25vw,17px)/1.48 var(--serif);letter-spacing:.015em;margin:0;padding:0;overflow-wrap:anywhere}
+.ginkgo-edition .watercolor-fortune .fortune-title{color:#896321;font-size:10px;margin-bottom:5px}
+.ginkgo-edition .watercolor-fortune .fortune-button{border-bottom:1px dashed #b18c4a;color:#8f7137}
+.ginkgo-edition .watercolor-fortune .fortune-foot{margin-top:5px;font-size:10px;color:#928168}
+.wish-fortune-flying-leaf{filter:drop-shadow(0 2px 1px #91733c35)}
+@media(max-width:900px){
+ .wish-write-area{margin-top:0}
+ .wish-writing{inset:29% 11% 7%}
+ .wish-tag-content{inset:34% 11% 8%}
+ .ginkgo-edition .watercolor-fortune .fortune-result{font-size:15px}
+}
+@media(max-width:365px){.wish-writing{inset:28% 9% 6%}.ginkgo-edition .watercolor-fortune .fortune-result{font-size:13px}}

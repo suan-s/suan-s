@@ -7,7 +7,7 @@
   if(!stage||!layer||!form||!messages)return;
   /* The coordinates follow actual illustrated branch forks, not arbitrary points. */
   const anchors=[
-    [72,66,-5],[20,59,7],[33,38,-6],[55,52,4],[72,38,-4],[88,64,6]
+    [65,61,-5],[28,61,7],[29,47,-6],[54,43,4],[76,33,-4],[79,62,6]
   ];
   let transient=null, flying=false, queuedRefresh=false, activeFlight=null, motionToken=0;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,10 +28,10 @@
     const [x,y,tilt]=anchors[position];
     const tag=document.createElement('button');tag.type='button';tag.className='wish-tag wish-tag-'+note.mode;
     tag.style.setProperty('--x',x+'%');tag.style.setProperty('--y',y+'%');tag.style.setProperty('--tilt',tilt+'deg');
-    tag.setAttribute('aria-label',note.mode==='invite'?'写一张木牌':note.mode==='preview'?'查看未发布的试挂木牌':'阅读'+note.name+'的留言');
+    tag.setAttribute('aria-label',note.mode==='invite'?'写一张纸笺':note.mode==='preview'?'查看未发布的试挂纸笺':'阅读'+note.name+'的留言');
     const body=document.createElement('span');body.className='wish-tag-content';
     const text=document.createElement('span');text.className='wish-tag-summary';
-    text.textContent=note.mode==='invite'?'写一张\n木牌':excerpt(note.message,26);
+    text.textContent=note.mode==='invite'?'写一张\n纸笺':excerpt(note.message,26);
     const signer=document.createElement('span');signer.className='wish-tag-signer';
     signer.textContent=note.mode==='preview'?'预览 · 未发布':note.mode==='invite'?'↗':excerpt(note.name,10);
     body.append(text,signer);tag.append(body);tag.addEventListener('click',()=>showNote(note));
@@ -94,7 +94,7 @@
     if(!form.reportValidity())return;
     const name=nameInput.value.trim(),message=textInput.value.trim();
     if(!name||!message){status.textContent='请先写下昵称和想留下的话。';return;}
-    status.textContent='这只是试挂预览，不会公开发布。你的文字仍留在木牌上。';
+    status.textContent='这只是试挂预览，不会公开发布。你的文字仍留在纸笺上。';
     flyFromBoard({name,message,mode:'preview',date:''});
   });
   clear.addEventListener('click',()=>{
@@ -102,7 +102,7 @@
     ++motionToken;flying=false;queuedRefresh=false;
     if(activeFlight){activeFlight.getAnimations?.().forEach(a=>a.cancel());activeFlight.remove();activeFlight=null;}
     transient=null;reader.hidden=true;render();
-    status.textContent='已取下试挂木牌，原来的文字仍在这里。';
+    status.textContent='已取下试挂纸笺，原来的文字仍在这里。';
   });
   close.addEventListener('click',()=>{reader.hidden=true;});
   textInput.addEventListener('input',updateCount);form.addEventListener('reset',()=>setTimeout(updateCount,0));
@@ -113,67 +113,60 @@
   render();updateCount();
 })();
 
-/* A real-looking leaf, picked from the same tree that holds the guest notes. */
+/* Touch any arbitrary point of the painted tree; every touch releases a leaf. */
 (() => {
- const stage=document.getElementById("wishTreeStage"), layer=stage?.querySelector(".wish-tree-fortune-leaves");
- const panel=document.getElementById("dailyFortune"), receiver=document.getElementById("fortuneLeafReceiver");
- const button=document.getElementById("drawFortune"), result=document.getElementById("fortuneResult");
- if(!layer||!panel||!receiver||!button||!result)return;
- const leaves=Array.from(layer.querySelectorAll(".wish-fortune-leaf"));
- if(!leaves.length)return;
+ const stage=document.getElementById("wishTreeStage"),pickArea=document.getElementById("wishPickArea");
+ const panel=document.getElementById("dailyFortune"),receiver=document.getElementById("fortuneLeafReceiver");
+ const button=document.getElementById("drawFortune"),result=document.getElementById("fortuneResult");
+ if(!stage||!pickArea||!panel||!receiver||!button||!result)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- let taking=false;
- function sync(){
-   if(!panel.classList.contains("has-fortune"))return;
-   layer.classList.add("has-drawn");
-   leaves.forEach(leaf=>{leaf.disabled=true;leaf.setAttribute("aria-label","今日的银杏叶已经摘取");});
- }
- function choose(leaf){
-   if(taking||button.disabled||panel.classList.contains("has-fortune"))return;
-   taking=true;button.disabled=true;leaves.forEach(b=>{b.disabled=true;});
-   const from=leaf.getBoundingClientRect();const to=receiver.getBoundingClientRect();
-   leaf.classList.add("is-plucked");
-   result.textContent="一片金色的叶子，正飘向你……";
-   let flyingLeaf=null,finished=false;
+ const flights=new Set();
+ const random=(a,b)=>a+Math.random()*(b-a);
+ const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+ let newest=0;
+ function pick(x,y){
+   const serial=++newest;
+   if(!panel.classList.contains("has-fortune"))result.textContent="一片叶子正在飘向你……";
+   const to=receiver.getBoundingClientRect();
+   let leaf=null,done=false;
    const finish=()=>{
-     if(finished)return;finished=true;
-     flyingLeaf?.remove();
+     if(done)return;done=true;
+     if(leaf){flights.delete(leaf);leaf.remove();}
+     if(serial!==newest)return;
      window.dispatchEvent(new CustomEvent("journal:fortune-picked"));
-     sync();taking=false;
      const rect=panel.getBoundingClientRect();
-     if(rect.top<20||rect.bottom>window.innerHeight-16){
-       panel.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"nearest"});
-     }
+     if(rect.top<16||rect.bottom>window.innerHeight-14)panel.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"nearest"});
    };
    if(reduced.matches){finish();return;}
-   const img=leaf.querySelector("img");flyingLeaf=document.createElement("img");
-   flyingLeaf.src=img.src;flyingLeaf.alt="";flyingLeaf.className="wish-fortune-flying-leaf";flyingLeaf.setAttribute("aria-hidden","true");
-   const size=Math.max(42,Math.min(62,from.width));flyingLeaf.style.width=size+"px";flyingLeaf.style.height=size+"px";
-   const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
-   const x1=clamp(from.left+from.width/2-size/2,0,window.innerWidth-size);
-   const y1=clamp(from.top+from.height/2-size/2,8,window.innerHeight-size-8);
-   const x2=clamp(to.left+to.width/2-size/2,0,window.innerWidth-size);
-   const y2=clamp(to.top+to.height/2-size/2,8,window.innerHeight-size-8);
-   flyingLeaf.style.left=x1+"px";flyingLeaf.style.top=y1+"px";document.body.append(flyingLeaf);
-   if(!flyingLeaf.animate){finish();return;}
-   const dx=x2-x1,dy=y2-y1;
+   leaf=document.createElement("img");leaf.src="/suan-s/assets/wish-leaf-watercolor.webp";leaf.alt="";leaf.className="wish-fortune-flying-leaf";leaf.setAttribute("aria-hidden","true");
+   const size=54;leaf.style.width=size+"px";leaf.style.height=size+"px";
+   const fromX=clamp(x-size/2,0,window.innerWidth-size),fromY=clamp(y-size/2,8,window.innerHeight-size-8);
+   const endX=clamp(to.left+to.width/2-size/2,0,window.innerWidth-size),endY=clamp(to.top+to.height*.34-size/2,8,window.innerHeight-size-8);
+   leaf.style.left=fromX+"px";leaf.style.top=fromY+"px";document.body.append(leaf);flights.add(leaf);
+   while(flights.size>5){const old=flights.values().next().value;flights.delete(old);old.getAnimations?.().forEach(a=>a.cancel());old.remove();}
+   if(!leaf.animate){finish();return;}
+   const dx=endX-fromX,dy=endY-fromY,turn=Math.random()<.5?-1:1;
+   const spin=random(190,320)*turn,sway=random(24,52)*turn;
    const pose=(x,y,r,s)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";
    try{
-     const a=flyingLeaf.animate([
-      {transform:pose(0,0,-15,1)},
-      {transform:pose(dx*.2-32,dy*.17-18,34,1.08),offset:.23},
-      {transform:pose(dx*.5+32,dy*.55,112,.95),offset:.57},
-      {transform:pose(dx*.83-16,dy*.84,185,.86),offset:.8},
-      {transform:pose(dx,dy,350,.82)}
-     ],{duration:1300,easing:"cubic-bezier(.24,.7,.4,1)",fill:"forwards"});
-     a.onfinish=finish;a.oncancel=finish;
+    const a=leaf.animate([
+     {transform:pose(0,0,turn*12,.8),opacity:.96},
+     {transform:pose(dx*.19+sway,dy*.17-15,spin*.19,1),offset:.23},
+     {transform:pose(dx*.49-sway,dy*.48,spin*.49,1.2),offset:.53},
+     {transform:pose(dx*.79+sway*.5,dy*.79,spin*.8,1.5),offset:.8},
+     {transform:pose(dx,dy,spin,2.1),opacity:.25}
+    ],{duration:1350,easing:"cubic-bezier(.23,.65,.35,1)",fill:"forwards"});
+    a.onfinish=finish;a.oncancel=finish;
    }catch{finish();}
  }
- leaves.forEach(leaf=>leaf.addEventListener("click",()=>choose(leaf)));
+ function randomPoint(){
+  const r=stage.getBoundingClientRect();return [r.left+r.width*random(.19,.81),r.top+r.height*random(.13,.42)];
+ }
+ pickArea.addEventListener("click",event=>{
+  const point=(event.clientX||event.clientY)?[event.clientX,event.clientY]:randomPoint();pick(...point);
+ });
  button.dataset.treeReady="true";
- window.addEventListener("journal:fortune-request",()=>choose(leaves[Math.floor(Math.random()*leaves.length)]));
- window.addEventListener("journal:fortune-revealed",sync);
- sync();
+ window.addEventListener("journal:fortune-request",()=>pick(...randomPoint()));
 })();
 
 /* A few individual crayon leaves fall naturally whenever the tree is in view. */
@@ -197,7 +190,7 @@
    const endX=clamp(x+random(-.21,.21)*w,5,w-size-5),endY=h-random(15,45)-size*.4;
    const dx=endX-x,dy=endY-y,spin=random(180,420)*(Math.random()<.5?-1:1);
    const r=random(-75,75),sway=random(13,33)*(Math.random()<.5?-1:1);
-   const el=document.createElement("img");el.className="wish-drifting-leaf";el.alt="";el.src="/suan-s/assets/wish-leaf-v2.webp";el.style.width=size+"px";el.style.height=size+"px";el.style.left=x+"px";el.style.top=y+"px";el.style.opacity="0";
+   const el=document.createElement("img");el.className="wish-drifting-leaf";el.alt="";el.src="/suan-s/assets/wish-leaf-watercolor.webp";el.style.width=size+"px";el.style.height=size+"px";el.style.left=x+"px";el.style.top=y+"px";el.style.opacity="0";
    el.style.filter="hue-rotate("+random(-13,12)+"deg) saturate("+random(.78,1.14)+") drop-shadow(0 1px 1px #a7772f30)";
    layer.append(el);particles.add(el);
    const pose=(x,y,r,s)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/suan-s/assets/style.css?v=12">
   <link rel="stylesheet" href="/suan-s/assets/ginkgo.css?v=2">
   <link rel="icon" type="image/png" href="/suan-s/assets/ginkgo-icon.png?v=1">
-  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=3">
+  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=4">
 </head>
 <body class="ginkgo-edition">
   <div class="grain" aria-hidden="true"></div>
@@ -78,47 +78,43 @@
       <header class="wish-tree-heading">
         <p class="ginkgo-kicker">THE GINKGO WISH TREE · 今日叶语与来访者手记</p>
         <h2 id="wishTreeHeading">从树上摘走一句话，<span>留下一个故事。</span></h2>
-        <p>每日摘一片银杏叶，收下一句给自己的话；也可以写一块木牌，把此刻的心情留在枝头。</p>
+        <p>轻点银杏树上的任意一处，收下一句给自己的话；也可以写一张纸笺，用丝带把此刻的心情留在枝头。</p>
       </header>
       <div class="wish-tree-layout">
         <div class="wish-tree-view">
           <div class="wish-tree-stage" id="wishTreeStage">
-            <img class="wish-tree-art" src="/suan-s/assets/wish-tree-v2.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1250" height="938">
+            <img class="wish-tree-art" src="/suan-s/assets/wish-tree-watercolor.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1250" height="938">
             <div class="wish-drifting-leaves" id="wishDriftingLeaves" aria-hidden="true"></div>
-            <div class="wish-tree-fortune-leaves" aria-label="今天可以摘取的银杏叶">
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:21%;--leaf-y:24%;--leaf-turn:-21deg" aria-label="摘取左侧银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:52%;--leaf-y:15%;--leaf-turn:9deg" aria-label="摘取树冠上的银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:85%;--leaf-y:37%;--leaf-turn:32deg" aria-label="摘取右侧银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
-            </div>
-            <div class="wish-tree-tags" id="wishTreeTags" aria-label="树枝上挂着的留言木牌"></div>
+            <button class="wish-pick-area" id="wishPickArea" type="button" aria-label="点击银杏树任意位置，摘下一片叶语" title="轻点树上的任何一处"></button>
+            <div class="wish-tree-tags" id="wishTreeTags" aria-label="树枝上挂着的留言纸笺"></div>
           </div>
-          <section class="fortune-card tree-fortune" id="dailyFortune" aria-label="今日一片叶">
-            <div class="fortune-leaf-receiver" id="fortuneLeafReceiver" aria-hidden="true"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></div>
-            <div class="fortune-slip-copy">
-              <div class="fortune-top"><span>今日一片叶 · 不问吉凶，只问本心</span><span id="fortuneDate"></span></div>
-              <div class="fortune-result" id="fortuneResult" aria-live="polite">在树上轻轻摘一片金色银杏叶，它会送你一句话。</div>
-              <button class="fortune-button" id="drawFortune" type="button">摘一片今日银杏叶 <span>↗</span></button>
-              <p class="fortune-foot" id="fortuneFoot">一日一叶 · 今日的叶语只属于今天。</p>
+          <section class="fortune-card tree-fortune watercolor-fortune" id="dailyFortune" aria-label="今日叶语">
+            <div class="fortune-top"><span>今日一片叶 · 不问吉凶，只问本心</span><span id="fortuneDate"></span></div>
+            <div class="fortune-leaf-note" id="fortuneLeafReceiver">
+              <img src="/suan-s/assets/wish-leaf-watercolor.webp" alt="">
+              <div class="fortune-result" id="fortuneResult" aria-live="polite">轻点树上的任意一处</div>
             </div>
+            <button class="fortune-button" id="drawFortune" type="button">摘一片银杏叶 <span>↗</span></button>
+            <p class="fortune-foot" id="fortuneFoot">一日一语 · 每次轻点，都会有一片叶子飘来。</p>
           </section>
           <p class="wish-tree-status" id="wishTreeStatus" role="status">正在寻找树上的故事……</p>
           <div class="wish-note-reader" id="wishNoteReader" hidden>
-            <button class="wish-note-close" id="wishNoteClose" type="button" aria-label="收起木牌">×</button>
-            <p id="wishNoteText"></p><small id="wishNoteMeta"></small><button class="wish-preview-remove" id="wishClearPreview" type="button" hidden>取下这块试挂木牌</button>
+            <button class="wish-note-close" id="wishNoteClose" type="button" aria-label="收起纸笺">×</button>
+            <p id="wishNoteText"></p><small id="wishNoteMeta"></small><button class="wish-preview-remove" id="wishClearPreview" type="button" hidden>取下这张试挂纸笺</button>
           </div>
         </div>
         <div class="wish-write-area">
           <form class="guestbook-form wish-plaque-form" id="guestbookForm">
-            <img class="wish-plaque-art" src="/suan-s/assets/wish-plaque-v2.webp" alt="" loading="lazy" width="700" height="875">
+            <img class="wish-plaque-art" src="/suan-s/assets/wish-paper.webp" alt="" loading="lazy" width="700" height="875">
             <div class="wish-writing">
-              <p class="wish-write-kicker">一块留给你的木牌</p>
+              <p class="wish-write-kicker">一张留给你的纸笺</p>
               <label for="guestName">你的昵称</label>
               <input id="guestName" name="name" maxlength="24" placeholder="如何称呼你？" required>
               <label for="guestMessage">想留给这里的话</label>
               <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="写下一句话，或是一段小小的故事……" required></textarea>
               <span class="wish-character-count" id="wishCharacterCount">0 / 500</span>
               <input class="guest-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button class="guestbook-submit wish-submit" type="submit">把木牌挂上树枝 ↗</button>
+              <button class="guestbook-submit wish-submit" type="submit">把纸笺系上树枝 ↗</button>
             </div>
           </form>
           <div class="wish-form-foot">
@@ -139,8 +135,8 @@
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>把日子写下来，把温柔留下来。</span><span>© 2026 · LIU SHUANG JOURNAL</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/suan-s/assets/app.js?v=10"></script>
+  <script src="/suan-s/assets/app.js?v=11"></script>
   <script src="/suan-s/assets/ginkgo.js?v=1" defer></script>
-  <script src="/suan-s/assets/wish-tree.js?v=3" defer></script>
+  <script src="/suan-s/assets/wish-tree.js?v=4" defer></script>
 </body>
 </html>
