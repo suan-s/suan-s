@@ -8,6 +8,7 @@
   const anchors=[[.21,.17],[.55,.35],[.83,.22]];
   const random=(min,max)=>min+Math.random()*(max-min);
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  const quiet=document.body.classList.contains('picturebook-edition');
   const leaves=[];
   let visible=true, lastThrow=0, autoTimer=null;
   function trim(){
@@ -67,18 +68,18 @@
       leaf({x:x+random(-11,11),y:y+random(-8,8)},end);
     }
   }
-  function all(manual=false){children.forEach((_,i)=>burst(i,manual?7:4,manual));}
+  function all(manual=false){children.forEach((_,i)=>burst(i,quiet?(manual?3:1):(manual?7:4),manual));}
   function seed(){
     layer.replaceChildren();leaves.length=0;
     const w=stage.clientWidth,h=stage.clientHeight;
     if(w<60||h<60)return;
-    for(let i=0;i<10;i++){
+    for(let i=0;i<(quiet?5:10);i++){
       const end=landing(w,h);
       leaf(end,end,true);
     }
   }
   children.forEach((kid,i)=>{
-    kid.addEventListener('click',()=>{lastThrow=Date.now();burst(i,9,true);});
+    kid.addEventListener('click',()=>{lastThrow=Date.now();burst(i,quiet?4:9,true);});
     kid.addEventListener('animationend',()=>kid.classList.remove('is-throwing'));
   });
   button?.addEventListener('click',()=>{lastThrow=Date.now();all(true);});
@@ -87,8 +88,8 @@
     stopAuto();
     if(motion.matches)return;
     autoTimer=setInterval(()=>{
-      if(visible&&!document.hidden&&Date.now()-lastThrow>6500)burst(Math.floor(random(0,3)),4);
-    },5600);
+      if(visible&&!document.hidden&&Date.now()-lastThrow>6500)burst(Math.floor(random(0,3)),quiet?1:4);
+    },quiet?12000:5600);
   }
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;},{threshold:.15});
@@ -102,7 +103,7 @@
   window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(seed,200);},{passive:true});
   seed();
   if(!motion.matches){
-    setTimeout(()=>{if(visible&&!document.hidden&&Date.now()-lastThrow>5000)all();},450);
+    setTimeout(()=>{if(!quiet&&visible&&!document.hidden&&Date.now()-lastThrow>5000)all();},450);
     startAuto();
   }
 })();

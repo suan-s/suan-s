@@ -27,3 +27,73 @@
  .exchange-edition .mail-heading{margin-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.exchange-edition .exchange-placed-leaf{animation:none}}
+
+/* Picturebook pass: no persistent forms, loose compositions, no interface chrome. */
+.picturebook-edition [hidden]{display:none!important}
+.picturebook-edition .journey-next {grid-template-rows:auto;grid-template-columns:25px auto 13px;gap:7px}
+.picturebook-edition .journey-next>img {grid-row:1;width:24px;height:24px}
+.picturebook-edition .journey-next>span:not(.journey-arrow) {border-bottom:0;color:#6f604c;font-size:14px}
+.picturebook-edition .ginkgo-caption .ginkgo-play {font-size:14px;letter-spacing:.02em}
+.picturebook-edition .ginkgo-caption .journey-next {margin-top:3px}
+.picturebook-edition .journey-collection .article-card,
+.picturebook-edition .journey-collection .article-card:hover,
+.picturebook-edition .journey-collection .article-card:focus-visible{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:5px 9px 18px!important;transform:none
+}
+.picturebook-edition .journey-collection .article-cover {background:transparent!important;height:clamp(175px,23vw,270px)!important}
+.picturebook-edition .journey-collection .article-card:nth-child(even){margin-top:20px!important}
+.picturebook-edition .journey-collection .cover-label,.picturebook-edition .article-leaf-bookmark>span {display:none}
+.picturebook-edition .article-leaf-bookmark{width:32px;height:32px;right:10px;top:0}
+.picturebook-edition .article-leaf-bookmark>img{width:32px;height:32px}
+.picturebook-edition .journey-collection .article-meta>span:first-child{background:transparent;padding:0;transform:none;font:12px var(--serif)}
+.picturebook-edition .journey-collection .collection-toolbar{margin-top:12px}
+.picturebook-edition .journey-collection .article-grid{gap:34px 55px}
+.picturebook-edition .journey-collection .article-card h3{margin-top:9px}
+.picturebook-edition .journey-collection .read-more{font-size:13px;color:#8c6835}
+.picturebook-edition .mail-layout{display:flex;flex-direction:column;gap:0;align-items:center}
+.picturebook-edition .mail-scene-column{max-width:760px}
+.picturebook-edition .mail-heading{margin:0 auto 10px}
+.picturebook-edition .mail-heading>p:last-child{font-size:14px;color:#6e6253}
+.picturebook-edition .mail-stage{max-width:710px}
+.picturebook-edition .exchange-left {left:2%;top:11%;width:32%;height:70%}
+.picturebook-edition .exchange-middle {left:36%;top:4%;width:32%;height:69%}
+.picturebook-edition .exchange-right {left:69%;top:25%;width:30%;height:55%}
+.picturebook-edition .exchange-pile {left:27%;top:73%;width:50%;height:25%}
+.picturebook-edition #mailSlot {left:52%;top:87%}
+.picturebook-edition .mail-hit:hover{outline:0}
+.picturebook-edition .mail-hit:focus-visible{outline:1px dashed #aa7930}
+.picturebook-edition .write-leaf{position:absolute;z-index:4;left:84%;top:87%;width:clamp(44px,8%,67px);height:clamp(44px,12%,67px);padding:2px;border:0;background:none;cursor:pointer;transform:rotate(-12deg);transition:transform .2s;touch-action:manipulation}
+.picturebook-edition .write-leaf img{width:100%;height:100%;object-fit:contain;opacity:.61;filter:saturate(.63)}
+.picturebook-edition .write-leaf:hover,.picturebook-edition .write-leaf:focus-visible{transform:rotate(3deg) translateY(-3px)}
+.picturebook-edition .write-leaf:focus-visible{outline:1px dashed #a08350}
+.picturebook-edition .mail-caption{max-width:420px;margin:8px auto 6px;justify-content:space-between;padding:0 24px}
+.picturebook-edition .exchange-read{font:18px/1.45 "Ma Shan Zheng",var(--serif);border:0;color:#806438}
+.picturebook-edition .exchange-read:hover,.picturebook-edition .exchange-read:focus-visible{text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+.picturebook-edition .mail-fortune{margin:12px auto 0}
+.picturebook-edition .mail-fortune .fortune-result{color:#493623;font-size:16px;line-height:1.5}
+.picturebook-edition .mail-fortune .fortune-top{font-size:12px}
+.picturebook-edition .mail-fortune .fortune-button{font-size:12px;color:#725a35}
+.picturebook-edition .mail-fortune .fortune-foot{font-size:11px;margin-bottom:12px}
+.picturebook-edition .mail-write-area{position:relative;margin:32px auto 18px;max-width:395px}
+.picturebook-edition .fold-paper{display:block;margin:0 6px 5px auto;border:0;background:none;color:#776651;cursor:pointer;font:13px var(--serif)}
+.picturebook-edition .postal-salutation{font-size:25px;letter-spacing:0}
+.picturebook-edition .mail-form-foot #guestStatus:empty{display:none}
+.picturebook-edition .mail-notes{max-width:680px;margin:25px auto 0;border-top:0}
+.picturebook-edition .mail-notes summary{border-bottom:0;padding:12px 5px;justify-content:center;font-size:14px}
+.picturebook-edition .mail-notes summary>span:last-child{font-size:11px}
+.picturebook-edition .mail-notes[open]{border-bottom:1px dashed #d6c7ae}
+.picturebook-edition .mail-receipt{font-size:13px}
+@media(max-width:760px){
+ .picturebook-edition .journey-collection .article-grid{gap:22px}
+ .picturebook-edition .journey-collection .article-card:nth-child(even){margin-top:0!important}
+ .picturebook-edition .journey-collection .article-cover{height:clamp(165px,54vw,245px)!important}
+ .picturebook-edition .journey-section-heading{align-items:flex-start!important}
+ .picturebook-edition .mail-heading>p:last-child{font-size:13px}
+ .picturebook-edition .mail-caption{padding:0 8px;gap:10px}
+ .picturebook-edition .exchange-read{font-size:17px}
+ .picturebook-edition .mail-write-area{margin:24px auto 10px}
+ .picturebook-edition .mail-fortune .fortune-result{font-size:15px}
+ .picturebook-edition .write-leaf{top:84%;left:84%}
+}
+@media(prefers-reduced-motion:reduce){.picturebook-edition .write-leaf{transition:none}}
+.picturebook-edition .mail-fortune.is-picking .fortune-result {visibility:hidden}

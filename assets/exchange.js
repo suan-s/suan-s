@@ -2,6 +2,7 @@
 (() => {
  const $=id=>document.getElementById(id);
  const stage=$('mailStage'),pile=$('mailReceive'),slot=$('mailSlot'),placed=$('exchangePlaced'),
+  writeArea=$('writeArea'),writeLeaf=$('writeLeaf'),writeLeafText=$('writeLeafText'),closeWrite=$('closeWrite'),
   panel=$('dailyFortune'),receiver=$('fortuneLeafReceiver'),result=$('fortuneResult'),
   fortuneButton=$('drawFortune'),form=$('guestbookForm'),preview=$('wishPreview'),
   name=$('guestName'),message=$('guestMessage'),count=$('wishCharacterCount'),
@@ -19,26 +20,33 @@
  const pose=(x,y,r,s)=>'translate3d('+x+'px,'+y+'px,0) rotate('+r+'deg) scale('+s+')';
  let picking=false,returning=false,leafCount=0;
  function pick(origin){
-  if(picking)return;picking=true;
-  const finish=()=>{picking=false;dispatchEvent(new CustomEvent('journal:fortune-picked'));const r=panel.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-8)panel.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});};
+  if(picking)return;picking=true;panel.hidden=false;panel.classList.add('is-picking');
+  const finish=()=>{picking=false;panel.classList.remove('is-picking');dispatchEvent(new CustomEvent('journal:fortune-picked'));const r=panel.getBoundingClientRect();if(r.top<8||r.bottom>innerHeight-8)panel.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});};
   if(reduced.matches){finish();return}
   if(!panel.classList.contains('has-fortune'))result.textContent='一片叶子飘起来了……';
   const el=flyer('ginkgo-leaf.webp',origin||center(slot),52,52),a=center(el),b=center(receiver);
   const dx=clamp(b.x,26,innerWidth-26)-a.x,dy=clamp(b.y,26,innerHeight-26)-a.y;
-  const anim=el.animate([{transform:pose(0,0,-28,.9),opacity:1},{transform:pose(dx*.22+22,dy*.22-55,90,1.05),offset:.30},{transform:pose(dx*.62-21,dy*.64,220,1.3),offset:.73},{transform:pose(dx,dy,345,1.8),opacity:.08}],{duration:1050,easing:'cubic-bezier(.23,.66,.31,1)',fill:'forwards'});
-  anim.onfinish=()=>{el.remove();finish()};anim.oncancel=()=>{el.remove();picking=false;};
+  const anim=el.animate([{transform:pose(0,0,-20,.9),opacity:1},{transform:pose(dx*.22+10,dy*.22-26,25,1.05),offset:.30},{transform:pose(dx*.62-15,dy*.64,-15,1.1),offset:.73},{transform:pose(dx,dy,10,1.4),opacity:.08}],{duration:1350,easing:'cubic-bezier(.23,.66,.31,1)',fill:'forwards'});
+  anim.onfinish=()=>{el.remove();finish()};anim.oncancel=()=>{el.remove();picking=false;panel.classList.remove('is-picking');};
  }
  fortuneButton.dataset.mailReady='true';
  window.addEventListener('journal:fortune-request',()=>pick(center(slot)));
  [pile,...stage.querySelectorAll('.exchange-kid')].forEach(el=>el.addEventListener('click',event=>pick(event.detail?{x:event.clientX,y:event.clientY}:center(el))));
- $('mailInbox').addEventListener('click',()=>{notes.open=true;notes.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});notes.querySelector('summary').focus({preventScroll:true});});
+ $('pickLeafText').addEventListener('click',()=>pick(center(slot)));
+ function toggleWrite(open){
+  writeArea.hidden=!open;[writeLeaf,writeLeafText].forEach(b=>b.setAttribute('aria-expanded',String(open)));
+  if(open){writeArea.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});name.focus({preventScroll:true});}
+  else writeLeafText.focus({preventScroll:true});
+ }
+ [writeLeaf,writeLeafText].forEach(b=>b.addEventListener('click',()=>toggleWrite(true)));
+ closeWrite.addEventListener('click',()=>toggleWrite(false));
  function placeLeaf(isPreview){
   if(returning)return;returning=true;receipt.hidden=true;
   const finish=()=>{
    const leaf=document.createElement('img');leaf.src=src+'ginkgo-leaf.webp';leaf.alt='';leaf.className='exchange-placed-leaf';
-   const n=leafCount++%6;leaf.style.left=(44+n*3)+'%';leaf.style.top=(79+(n%3)*2)+'%';leaf.style.setProperty('--turn',(-46+n*16)+'deg');
+   const n=leafCount++%6;leaf.style.left=(44+n*3)+'%';leaf.style.top=(84+(n%3)*2)+'%';leaf.style.setProperty('--turn',(-46+n*16)+'deg');
    if(placed.children.length>=6)placed.firstElementChild.remove();placed.append(leaf);
-   receipt.hidden=false;receiptText.textContent=isPreview?'试放成功 · 这片叶子没有公开发布。':'你的叶子已经回到大家中间。';returning=false;
+   receipt.hidden=false;receiptText.textContent=isPreview?'试放成功 · 这片叶子没有公开发布。':'你的叶子已经回到大家中间。';returning=false;if(!isPreview)toggleWrite(false);
   };
   if(reduced.matches){finish();return;}
   const original=center(form);
@@ -50,7 +58,7 @@
    fold.onfinish=()=>{
     paper.remove();
     const el=flyer('ginkgo-leaf.webp',origin,74,74),a=center(el),dx=target.x-a.x,dy=target.y-a.y;
-    const flight=el.animate([{transform:pose(0,0,-30,.3),opacity:1},{transform:pose(dx*.22+28,dy*.2-78,95,.91),offset:.32},{transform:pose(dx*.65-30,dy*.62-35,200,.8),offset:.7},{transform:pose(dx,dy,345,.44),opacity:.8}],{duration:1250,easing:'cubic-bezier(.24,.67,.30,1)',fill:'forwards'});
+    const flight=el.animate([{transform:pose(0,0,-30,.3),opacity:1},{transform:pose(dx*.22+12,dy*.2-40,35,.91),offset:.32},{transform:pose(dx*.65-17,dy*.62-15,-25,.8),offset:.7},{transform:pose(dx,dy,15,.44),opacity:.8}],{duration:1600,easing:'cubic-bezier(.24,.67,.30,1)',fill:'forwards'});
     flight.onfinish=()=>{el.remove();finish()};flight.oncancel=()=>{el.remove();finish()};
    };fold.oncancel=()=>{paper.remove();finish()};
   }
