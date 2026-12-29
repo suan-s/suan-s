@@ -112,6 +112,8 @@ const guestMessages=document.getElementById("guestMessages");
 const guestStatus=document.getElementById("guestStatus");
 const guestCount=document.getElementById("guestCount");
 const loadMoreGuests=document.getElementById("loadMoreGuests");
+const wishTreeStatus=document.getElementById("wishTreeStatus");
+function setTreeStatus(text){if(wishTreeStatus)wishTreeStatus.textContent=text;}
 let guestOffset=0;const guestPageSize=6;let guestTotal=0;let guestBusy=false;
 function supabaseReady(){return /^https:\/\//.test(SUPABASE_URL)&&SUPABASE_ANON_KEY.length>20;}
 function guestHeaders(extra={}){return {"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,...extra};}
@@ -119,16 +121,16 @@ function guestDate(value){const d=new Date(value);return Number.isNaN(d.getTime(
 function renderGuestNotes(rows,append=false){
  if(!append)guestMessages.innerHTML="";
  if(!rows.length&&!append){guestMessages.innerHTML='<p class="guest-empty">还没有留言。愿你成为第一个留下故事的人。</p>';return;}
- rows.forEach(item=>{const article=document.createElement("article");article.className="guest-note";const p=document.createElement("p");p.textContent=item.message;const footer=document.createElement("footer");const name=document.createElement("span");name.textContent=item.name;const date=document.createElement("time");date.textContent=guestDate(item.created_at);footer.append(name,date);article.append(p,footer);guestMessages.append(article);});
+ rows.forEach(item=>{const article=document.createElement("article");article.className="guest-note";article.dataset.guestId=String(item.id??"");const p=document.createElement("p");p.textContent=item.message;const footer=document.createElement("footer");const name=document.createElement("span");name.textContent=item.name;const date=document.createElement("time");date.textContent=guestDate(item.created_at);footer.append(name,date);article.append(p,footer);guestMessages.append(article);});
 }
 async function loadGuestNotes(reset=false){
- if(!supabaseReady()){guestMessages.innerHTML='<p class="guest-empty">留言板即将开放。站点管理员完成数据库配置后，就可以在这里留下话语。</p>';guestStatus.textContent="留言功能待完成数据库配置。";return;}
+ if(!supabaseReady()){guestMessages.innerHTML='<p class="guest-empty">留言板即将开放。站点管理员完成数据库配置后，就可以在这里留下话语。</p>';setTreeStatus("留言功能待配置。你仍可以试挂木牌。");return;}
  if(guestBusy)return;guestBusy=true;if(reset)guestOffset=0;
  try{const url=SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/guestbook?select=id,name,message,created_at&order=created_at.desc&limit="+guestPageSize+"&offset="+guestOffset;
  const response=await fetch(url,{headers:guestHeaders({"Prefer":"count=exact","Range-Unit":"items","Range":guestOffset+"-"+(guestOffset+guestPageSize-1)})});
  if(!response.ok)throw Error("读取留言失败");const rows=await response.json();const range=response.headers.get("content-range");const match=range&&range.match(/\/(\d+)$/);if(match)guestTotal=Number(match[1]);
- renderGuestNotes(rows,!reset);guestOffset+=rows.length;guestCount.textContent=(guestTotal||guestOffset)+" 条留言";loadMoreGuests.hidden=guestOffset>=guestTotal||rows.length<guestPageSize;
- }catch(error){guestStatus.textContent="暂时无法读取留言，请稍后再试。";if(reset)guestMessages.innerHTML='<p class="guest-empty">留言暂时没有加载成功，请稍后刷新。</p>';}finally{guestBusy=false;}
+ renderGuestNotes(rows,!reset);guestOffset+=rows.length;guestCount.textContent=(guestTotal||guestOffset)+" 条留言";loadMoreGuests.hidden=guestOffset>=guestTotal||rows.length<guestPageSize;setTreeStatus(guestOffset?"点击树枝上的木牌，阅读偶然相遇的故事。":"树枝还空着，等你留下第一份故事。");
+ }catch(error){setTreeStatus("暂时无法读取树上的留言，可以先体验试挂。");if(reset)guestMessages.innerHTML='<p class="guest-empty">留言暂时没有加载成功，请稍后刷新。</p>';}finally{guestBusy=false;}
 }
 guestForm.addEventListener("submit",async event=>{
  event.preventDefault();if(guestBusy)return;
@@ -138,8 +140,8 @@ guestForm.addEventListener("submit",async event=>{
  if(!supabaseReady()){guestStatus.textContent="留言功能尚未配置完成，暂时无法提交。";return;}
  guestBusy=true;const submit=guestForm.querySelector('button[type="submit"]');submit.disabled=true;guestStatus.textContent="正在送达……";
  try{const response=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/guestbook",{method:"POST",headers:guestHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({name,message})});
- if(!response.ok)throw Error("提交失败");guestForm.reset();guestStatus.textContent="谢谢你，已经把这句话收好了。";guestBusy=false;await loadGuestNotes(true);
- }catch(error){guestStatus.textContent="提交没有成功，请稍后再试。";}finally{guestBusy=false;submit.disabled=false;}
+ if(!response.ok)throw Error("提交失败");window.dispatchEvent(new CustomEvent("journal:guest-posted",{detail:{name,message}}));guestForm.reset();guestStatus.textContent="谢谢你，木牌已经挂上树枝。";guestBusy=false;await loadGuestNotes(true);
+ }catch(error){guestStatus.textContent="留言未保存，内容已保留。可以试挂预览，稍后再发布。";}finally{guestBusy=false;submit.disabled=false;}
 });
 loadMoreGuests.addEventListener("click",()=>loadGuestNotes(false));
 loadGuestNotes(true);

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/suan-s/assets/style.css?v=12">
   <link rel="stylesheet" href="/suan-s/assets/ginkgo.css?v=2">
   <link rel="icon" type="image/png" href="/suan-s/assets/ginkgo-icon.png?v=1">
+  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=1">
 </head>
 <body class="ginkgo-edition">
   <div class="grain" aria-hidden="true"></div>
@@ -74,13 +75,58 @@
       <div class="about-copy"><p class="eyebrow">A LITTLE ABOUT THIS PLACE</p><h2>留白的地方，<br><em>也装得下很多故事。</em></h2><p>「鎏」是流动的光，「霜」是安静的留白。这里不急着定义生活，也不急着抵达远方，只想把那些认真感受过的时刻，好好收藏。</p><p class="about-sign">愿每一次记录，都让时间有迹可循。</p><span class="about-number">03 <i>— ABOUT</i></span></div>
     </section>
 
-    <section class="guestbook section-wrap" id="guestbook"><div class="section-heading"><div><p class="eyebrow">A PLACE TO LEAVE A NOTE / 来访者手记</p><h2>留一封信，<em>给偶然相遇的人。</em></h2></div><p class="heading-aside">世界很大，感谢你曾在这里停留。<br>如果有什么想说的，不妨留下一句话。</p></div><div class="guestbook-layout"><form class="guestbook-form" id="guestbookForm"><label for="guestName">你的昵称</label><input id="guestName" name="name" maxlength="24" placeholder="如何称呼你？" required><label for="guestMessage">想说的话</label><textarea id="guestMessage" name="message" maxlength="500" rows="5" placeholder="写下此刻的心情、一个问题，或一句祝福……" required></textarea><input class="guest-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="guestbook-submit-row"><span id="guestStatus" role="status">每一份善意，都值得被认真收下。</span><button class="guestbook-submit" type="submit">留下这句话 ↗</button></div></form><div class="guestbook-notes"><div class="guestbook-notes-head"><span>THE VISITORS’ NOTES</span><span id="guestCount">0 条留言</span></div><div id="guestMessages" class="guest-messages" aria-live="polite"><p class="guest-empty">正在翻开来访者的手记……</p></div><button class="guestbook-more" id="loadMoreGuests" type="button" hidden>查看更多留言 ↓</button></div></div><p class="guestbook-privacy">留言公开展示，请勿填写电话、地址等个人隐私信息。</p></section>
+    <section class="guestbook section-wrap wish-tree-guestbook" id="guestbook" aria-labelledby="wishTreeHeading">
+      <header class="wish-tree-heading">
+        <p class="ginkgo-kicker">THE GINKGO WISH TREE · 来访者手记</p>
+        <h2 id="wishTreeHeading">把一段故事，挂在<span>银杏树上。</span></h2>
+        <p>如果你偶然来到这里，不妨写下一句话。愿所有相遇，都能在秋风里轻轻摇晃。</p>
+      </header>
+      <div class="wish-tree-layout">
+        <div class="wish-tree-view">
+          <div class="wish-tree-stage" id="wishTreeStage">
+            <img class="wish-tree-art" src="/suan-s/assets/wish-tree.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1250" height="938">
+            <div class="wish-tree-tags" id="wishTreeTags" aria-label="树枝上挂着的留言木牌"></div>
+          </div>
+          <p class="wish-tree-status" id="wishTreeStatus" role="status">正在寻找树上的故事……</p>
+          <div class="wish-note-reader" id="wishNoteReader" hidden>
+            <button class="wish-note-close" id="wishNoteClose" type="button" aria-label="收起木牌">×</button>
+            <p id="wishNoteText"></p><small id="wishNoteMeta"></small><button class="wish-preview-remove" id="wishClearPreview" type="button" hidden>取下这块试挂木牌</button>
+          </div>
+        </div>
+        <div class="wish-write-area">
+          <form class="guestbook-form wish-plaque-form" id="guestbookForm">
+            <img class="wish-plaque-art" src="/suan-s/assets/wish-plaque.webp" alt="" loading="lazy" width="700" height="875">
+            <div class="wish-writing">
+              <p class="wish-write-kicker">一块留给你的木牌</p>
+              <label for="guestName">你的昵称</label>
+              <input id="guestName" name="name" maxlength="24" placeholder="如何称呼你？" required>
+              <label for="guestMessage">想留给这里的话</label>
+              <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="写下一句话，或是一段小小的故事……" required></textarea>
+              <span class="wish-character-count" id="wishCharacterCount">0 / 500</span>
+              <input class="guest-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="guestbook-submit wish-submit" type="submit">把木牌挂上树枝 ↗</button>
+            </div>
+          </form>
+          <div class="wish-form-foot">
+            <span id="guestStatus" role="status">每一份善意，都值得被认真收下。</span>
+            <button id="wishPreview" class="wish-preview-button" type="button">试挂一下（不发布）</button>
+            <p class="guestbook-privacy">留言公开展示，请勿填写电话、地址等个人隐私信息。</p>
+          </div>
+        </div>
+      </div>
+      <details class="guestbook-notes wish-all-notes" id="wishAllNotes">
+        <summary><span>翻看树上的故事</span><span id="guestCount">— 条留言</span></summary>
+        <div id="guestMessages" class="guest-messages" aria-live="polite"><p class="guest-empty">正在翻开来访者的手记……</p></div>
+        <button class="guestbook-more" id="loadMoreGuests" type="button" hidden>查看更多留言 ↓</button>
+      </details>
+    </section>
 
     <section class="contact section-wrap" id="contact"><p class="eyebrow">UNTIL WE MEET AGAIN</p><h2>谢谢你，<em>来这里坐坐。</em></h2><p>愿你带着一点温柔离开，也带着自己的故事继续前行。</p><a href="#collection" class="contact-link">回到文字之间 <span>↗</span></a><span class="contact-flower">✳</span></section>
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>把日子写下来，把温柔留下来。</span><span>© 2026 · LIU SHUANG JOURNAL</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/suan-s/assets/app.js?v=8"></script>
+  <script src="/suan-s/assets/app.js?v=9"></script>
   <script src="/suan-s/assets/ginkgo.js?v=1" defer></script>
+  <script src="/suan-s/assets/wish-tree.js?v=1" defer></script>
 </body>
 </html>

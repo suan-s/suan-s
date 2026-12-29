@@ -1,0 +1,77 @@
+/* The ginkgo wish tree: blank wooden plaque, red cord, handwritten notes. */
+.ginkgo-edition .wish-tree-guestbook{width:min(1370px,calc(100% - 72px));padding:96px 0 42px;position:relative}
+.wish-tree-heading{text-align:center;margin:0 auto 25px;max-width:680px;padding:0 12px}
+.wish-tree-heading h2{font-weight:400;font-size:clamp(26px,3vw,39px);line-height:1.6;letter-spacing:.08em;color:#3c332a;margin:9px 0}
+.wish-tree-heading h2 span{color:#aa7930;white-space:nowrap}
+.wish-tree-heading>p:last-child{font-size:13px;line-height:2;color:#827461;margin:7px 0 0}
+.wish-tree-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,.82fr);gap:clamp(12px,3vw,45px);align-items:center;isolation:isolate}
+.wish-tree-view{min-width:0;align-self:start}
+.wish-tree-stage{position:relative;width:100%;isolation:isolate}
+.wish-tree-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.wish-tree-tags{position:absolute;inset:0;pointer-events:none;z-index:2}
+.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-plaque.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
+.wish-tag:hover,.wish-tag:focus-visible{filter:drop-shadow(1px 4px 2px rgba(90,53,17,.22));outline:1px dashed #aa7930;outline-offset:2px}
+.wish-tag-content{position:absolute;inset:32% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;gap:3px;line-height:1.25}
+.wish-tag-summary{font:500 clamp(9px,.85vw,13px)/1.45 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;max-width:100%}
+.wish-tag-signer{font:9px/1.25 var(--sans);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#765038}
+.wish-tag-preview .wish-tag-signer{color:#9b322a;font-weight:650}
+.wish-tag-invite .wish-tag-summary{color:#74492b;font-size:clamp(10px,1vw,14px);font-weight:600;white-space:pre-line}
+.wish-tag.is-landing{animation:wish-tag-swing .88s cubic-bezier(.18,.67,.25,1) both}
+@keyframes wish-tag-swing{0%{transform:translateX(-50%) rotate(calc(var(--tilt) + 20deg))}36%{transform:translateX(-50%) rotate(calc(var(--tilt) - 11deg))}63%{transform:translateX(-50%) rotate(calc(var(--tilt) + 5deg))}100%{transform:translateX(-50%) rotate(var(--tilt))}}
+.wish-tag-flight{position:fixed!important;z-index:1000;pointer-events:none!important;left:0;top:0;transform:none;filter:drop-shadow(0 7px 7px rgba(85,53,29,.15));will-change:transform}
+.wish-tree-status{text-align:center;margin:10px 12px 0;color:#82745f;font:12px/1.75 var(--serif)}
+.wish-note-reader{position:relative;max-width:590px;margin:16px auto 0;padding:18px 35px 17px 21px;border:1px solid #e2ceb0;background:#fbf1dd;border-radius:3px 7px 4px 5px;color:#544334}
+.wish-note-reader[hidden]{display:none}
+.wish-note-reader p{font:14px/1.9 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}
+.wish-note-reader small{font-size:11px;color:#8d6a46}
+.wish-note-close{position:absolute;right:7px;top:4px;border:0;background:none;font:22px var(--sans);color:#8c6a49;cursor:pointer;padding:5px 8px}
+.wish-preview-remove{display:block;border:0;border-bottom:1px dashed #b08c60;background:none;color:#8d633d;margin:10px 0 0;padding:2px 0;font-size:11px;cursor:pointer}
+.wish-preview-remove[hidden]{display:none}
+.wish-write-area{width:100%;max-width:390px;justify-self:center;min-width:0;margin:0 auto}
+.ginkgo-edition .wish-plaque-form{display:block;position:relative;width:100%;margin:0;padding:0;aspect-ratio:4/5;background:none;border:0;box-shadow:none;transform:none;isolation:isolate}
+.ginkgo-edition .wish-plaque-form.reveal-on-scroll{opacity:1;transform:none}
+.wish-plaque-art{display:block;width:100%;height:100%;object-fit:fill;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.wish-writing{position:absolute;inset:30% 10% 8%;display:flex;flex-direction:column;text-align:left;min-height:0}
+.wish-write-kicker{font:600 clamp(12px,1.2vw,16px)/1.35 var(--serif);color:#714c32;text-align:center;letter-spacing:.06em;margin:0 0 10px}
+.ginkgo-edition .wish-plaque-form label{font:500 12px/1.4 var(--serif);margin:0 0 2px;color:#714c32}
+.ginkgo-edition .wish-plaque-form input:not(.guest-website),.ginkgo-edition .wish-plaque-form textarea{color:#4f3826;font:14px/1.5 var(--serif);border:0;border-bottom:1px dashed rgba(129,85,39,.5);border-radius:0;background:transparent !important;box-shadow:none;padding:3px 1px;margin:0 0 9px;outline:none;resize:none;min-height:0}
+.ginkgo-edition .wish-plaque-form input::placeholder,.ginkgo-edition .wish-plaque-form textarea::placeholder{color:#936c40;opacity:.8}
+.ginkgo-edition .wish-plaque-form input:focus,.ginkgo-edition .wish-plaque-form textarea:focus{border-bottom-color:#9d432f;outline:none}
+.ginkgo-edition .wish-plaque-form textarea{flex:1;min-height:38px;line-height:1.55;margin-bottom:2px}
+.wish-character-count{font:9px/1.2 var(--sans);align-self:flex-end;color:#90683d;margin:1px 0 7px}
+.ginkgo-edition .wish-submit{align-self:center;font-size:12px;padding:8px 13px;background:#a74434;color:#fffaf0;border:1px solid #93402f;border-radius:3px 6px 3px 4px;cursor:pointer;white-space:nowrap}
+.ginkgo-edition .wish-submit:hover{background:#923629}
+.ginkgo-edition .wish-submit:disabled{opacity:.55;cursor:wait}
+.wish-form-foot{text-align:center;padding:9px 10px 0}
+#guestStatus{display:block;margin:0 0 7px;color:#796447;font:12px/1.65 var(--serif);overflow-wrap:anywhere}
+.wish-preview-button{display:inline-block;background:none;color:#946c37;font:12px var(--serif);padding:4px 1px;border:0;border-bottom:1px dashed #b19771;cursor:pointer}
+.wish-form-foot .guestbook-privacy{font-size:10px;line-height:1.8;margin:13px 0;color:#91816e}
+.wish-all-notes{max-width:920px;margin:34px auto 0;border-top:1px solid #e5ded1;box-shadow:none}
+.wish-all-notes summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;color:#7b674d;font:13px/1.6 var(--serif);padding:14px 4px;border-bottom:1px solid #e5ded1}
+.wish-all-notes summary::-webkit-details-marker{display:none}
+.wish-all-notes summary>span:first-child::before{content:"▸ ";color:#b17b39}
+.wish-all-notes[open] summary>span:first-child::before{content:"▾ "}
+.wish-all-notes #guestCount{font-size:11px;color:#9b8c77}
+.wish-all-notes .guest-messages{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.ginkgo-edition .wish-all-notes .guest-note,.ginkgo-edition .wish-all-notes .guest-note:nth-child(3n+2),.ginkgo-edition .wish-all-notes .guest-note:nth-child(3n){background:#fcf2dd;border:1px solid #e0c9a3;border-radius:3px 7px 3px 5px;box-shadow:none;transform:none}
+.wish-all-notes .guest-note p{font-size:13px;color:#624b37;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .ginkgo-edition .wish-tree-guestbook{width:calc(100% - 32px);padding-top:64px}
+ .wish-tree-layout{grid-template-columns:1fr;gap:24px}
+ .wish-write-area{width:min(92%,375px)}
+ .wish-tree-heading{margin-bottom:17px}
+ .wish-tree-heading>p:last-child{font-size:12px}
+ .wish-tag{width:max(13.4%,48px)}
+ .wish-tag-summary{font-size:clamp(8px,1.9vw,12px);-webkit-line-clamp:2}
+ .wish-tag-signer{font-size:8px}
+ .wish-tag-content{gap:1px;inset:31% 10% 8%}
+ .wish-all-notes .guest-messages{grid-template-columns:1fr}
+ .ginkgo-edition .wish-plaque-form label{font-size:11px}
+ .wish-writing{inset:28% 10% 7%}
+ .wish-write-kicker{margin-bottom:8px}
+ .ginkgo-edition .wish-plaque-form input:not(.guest-website),.ginkgo-edition .wish-plaque-form textarea{font-size:16px;margin-bottom:5px}
+ .wish-character-count{margin-bottom:4px}
+ .ginkgo-edition .wish-submit{padding:6px 11px;font-size:11px}
+}
+@media(max-width:365px){.wish-writing{inset:27% 9% 6%}.wish-write-kicker{font-size:11px;margin-bottom:4px}.ginkgo-edition .wish-plaque-form label{font-size:10px}.ginkgo-edition .wish-plaque-form input:not(.guest-website),.ginkgo-edition .wish-plaque-form textarea{padding:1px 0;margin-bottom:3px}.ginkgo-edition .wish-submit{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.wish-tag,.wish-tag.is-landing{animation:none!important;transition:none!important}}
