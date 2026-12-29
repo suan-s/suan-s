@@ -112,3 +112,66 @@
   new MutationObserver(render).observe(messages,{childList:true,subtree:true});
   render();updateCount();
 })();
+
+/* A real-looking leaf, picked from the same tree that holds the guest notes. */
+(() => {
+ const stage=document.getElementById("wishTreeStage"), layer=stage?.querySelector(".wish-tree-fortune-leaves");
+ const panel=document.getElementById("dailyFortune"), receiver=document.getElementById("fortuneLeafReceiver");
+ const button=document.getElementById("drawFortune"), result=document.getElementById("fortuneResult");
+ if(!layer||!panel||!receiver||!button||!result)return;
+ const leaves=Array.from(layer.querySelectorAll(".wish-fortune-leaf"));
+ if(!leaves.length)return;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let taking=false;
+ function sync(){
+   if(!panel.classList.contains("has-fortune"))return;
+   layer.classList.add("has-drawn");
+   leaves.forEach(leaf=>{leaf.disabled=true;leaf.setAttribute("aria-label","今日的银杏叶已经摘取");});
+ }
+ function choose(leaf){
+   if(taking||button.disabled||panel.classList.contains("has-fortune"))return;
+   taking=true;button.disabled=true;leaves.forEach(b=>{b.disabled=true;});
+   const from=leaf.getBoundingClientRect();const to=receiver.getBoundingClientRect();
+   leaf.classList.add("is-plucked");
+   result.textContent="一片金色的叶子，正飘向你……";
+   let flyingLeaf=null,finished=false;
+   const finish=()=>{
+     if(finished)return;finished=true;
+     flyingLeaf?.remove();
+     window.dispatchEvent(new CustomEvent("journal:fortune-picked"));
+     sync();taking=false;
+     const rect=panel.getBoundingClientRect();
+     if(rect.top<20||rect.bottom>window.innerHeight-16){
+       panel.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"nearest"});
+     }
+   };
+   if(reduced.matches){finish();return;}
+   const img=leaf.querySelector("img");flyingLeaf=document.createElement("img");
+   flyingLeaf.src=img.src;flyingLeaf.alt="";flyingLeaf.className="wish-fortune-flying-leaf";flyingLeaf.setAttribute("aria-hidden","true");
+   const size=Math.max(42,Math.min(62,from.width));flyingLeaf.style.width=size+"px";flyingLeaf.style.height=size+"px";
+   const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+   const x1=clamp(from.left+from.width/2-size/2,0,window.innerWidth-size);
+   const y1=clamp(from.top+from.height/2-size/2,8,window.innerHeight-size-8);
+   const x2=clamp(to.left+to.width/2-size/2,0,window.innerWidth-size);
+   const y2=clamp(to.top+to.height/2-size/2,8,window.innerHeight-size-8);
+   flyingLeaf.style.left=x1+"px";flyingLeaf.style.top=y1+"px";document.body.append(flyingLeaf);
+   if(!flyingLeaf.animate){finish();return;}
+   const dx=x2-x1,dy=y2-y1;
+   const pose=(x,y,r,s)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";
+   try{
+     const a=flyingLeaf.animate([
+      {transform:pose(0,0,-15,1)},
+      {transform:pose(dx*.2-32,dy*.17-18,34,1.08),offset:.23},
+      {transform:pose(dx*.5+32,dy*.55,112,.95),offset:.57},
+      {transform:pose(dx*.83-16,dy*.84,185,.86),offset:.8},
+      {transform:pose(dx,dy,350,.82)}
+     ],{duration:1300,easing:"cubic-bezier(.24,.7,.4,1)",fill:"forwards"});
+     a.onfinish=finish;a.oncancel=finish;
+   }catch{finish();}
+ }
+ leaves.forEach(leaf=>leaf.addEventListener("click",()=>choose(leaf)));
+ button.dataset.treeReady="true";
+ window.addEventListener("journal:fortune-request",()=>choose(leaves[Math.floor(Math.random()*leaves.length)]));
+ window.addEventListener("journal:fortune-revealed",sync);
+ sync();
+})();

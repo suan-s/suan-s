@@ -75,3 +75,43 @@
 }
 @media(max-width:365px){.wish-writing{inset:27% 9% 6%}.wish-write-kicker{font-size:11px;margin-bottom:4px}.ginkgo-edition .wish-plaque-form label{font-size:10px}.ginkgo-edition .wish-plaque-form input:not(.guest-website),.ginkgo-edition .wish-plaque-form textarea{padding:1px 0;margin-bottom:3px}.ginkgo-edition .wish-submit{padding:5px 10px}}
 @media(prefers-reduced-motion:reduce){.wish-tag,.wish-tag.is-landing{animation:none!important;transition:none!important}}
+
+/* One ginkgo tree, two quiet rituals: picking a leaf and leaving a plaque. */
+.ginkgo-edition .journal-interlude{display:block;padding:60px 0}
+.ginkgo-edition .journal-interlude .interlude-copy{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(30px,7vw,105px);align-items:center}
+.ginkgo-edition .journal-interlude .interlude-copy .ginkgo-kicker{grid-column:1;grid-row:2;align-self:end}
+.ginkgo-edition .journal-interlude .interlude-copy h2{grid-column:1;grid-row:3;margin:8px 0}
+.ginkgo-edition .journal-interlude .interlude-copy>p:not(.ginkgo-kicker){grid-column:1;grid-row:4;align-self:start;margin:5px 0}
+.ginkgo-edition .journal-interlude .journal-photo{grid-column:2;grid-row:1/5;margin:0}
+.wish-tree-fortune-leaves{position:absolute;inset:0;z-index:3;pointer-events:none}
+.wish-fortune-leaf{position:absolute;left:var(--leaf-x);top:var(--leaf-y);width:clamp(41px,7.2%,70px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;background:radial-gradient(ellipse,rgba(255,253,240,.74) 0%,rgba(255,250,224,.28) 53%,transparent 71%);border:0;padding:4px;cursor:pointer;pointer-events:auto;outline:none;border-radius:50%;touch-action:manipulation;transition:opacity .2s,filter .2s}
+.wish-fortune-leaf img{display:block;width:85%;height:85%;object-fit:contain;transform:rotate(var(--leaf-turn));filter:drop-shadow(1px 2px 1px #95712e70);transition:transform .3s}
+.wish-fortune-leaf::after{content:"";inset:5px;position:absolute;border:1px dashed rgba(138,101,47,.66);border-radius:49% 53% 46% 52%;transform:rotate(-9deg);pointer-events:none}
+.wish-fortune-leaf:not(:disabled):hover img,.wish-fortune-leaf:not(:disabled):focus-visible img{transform:rotate(calc(var(--leaf-turn) + 13deg)) scale(1.17)}
+.wish-fortune-leaf:focus-visible{outline:2px solid #795525;outline-offset:3px}
+.wish-fortune-leaf:disabled{cursor:default}
+.wish-fortune-leaf.is-plucked,.wish-tree-fortune-leaves.has-drawn .wish-fortune-leaf{opacity:0;pointer-events:none}
+.wish-fortune-flying-leaf{position:fixed;z-index:1010;pointer-events:none;width:65px;height:65px;object-fit:contain;filter:drop-shadow(2px 3px 2px #614b3040);will-change:transform}
+.ginkgo-edition .tree-fortune{position:relative;margin:14px auto 20px;padding:17px 21px 15px;display:flex;align-items:center;gap:17px;max-width:650px;width:calc(100% - 34px);border:1px solid #e6d7b3;border-radius:2px 6px 3px 5px;background:#fdf9ec;box-shadow:1px 3px 0 #eadfc7;transform:none;isolation:isolate;text-align:left}
+.fortune-leaf-receiver{flex:0 0 64px;display:grid;place-items:center;aspect-ratio:1;opacity:.52;transition:opacity .3s,transform .35s}
+.fortune-leaf-receiver img{width:100%;height:100%;object-fit:contain;transform:rotate(-10deg)}
+.tree-fortune.has-fortune .fortune-leaf-receiver{opacity:1;transform:rotate(6deg)}
+.fortune-slip-copy{flex:1 1 auto;min-width:0}
+.ginkgo-edition .tree-fortune .fortune-top{font:10px/1.5 var(--sans);color:#a0804f;gap:8px;letter-spacing:.04em;margin:0 0 6px}
+.ginkgo-edition .tree-fortune .fortune-result{color:#53422e;font-size:15px;line-height:1.75;letter-spacing:.045em;min-height:0;padding:0;margin:0 0 7px}
+.tree-fortune .fortune-title{display:block;color:#9f7634;font:10px/1.5 var(--sans);letter-spacing:.08em;margin:0 0 3px}
+.ginkgo-edition .tree-fortune .fortune-button{border:none;border-bottom:1px dashed #ae854b;color:#8b6531;background:transparent!important;border-radius:0;box-shadow:none;padding:3px 0;font:12px var(--serif);transform:none}
+.ginkgo-edition .tree-fortune .fortune-button:disabled{color:#968676;cursor:default;border:0}
+.ginkgo-edition .tree-fortune .fortune-foot{font:10px/1.7 var(--sans);letter-spacing:.02em;margin:5px 0 0;color:#998d74}
+@media(max-width:760px){
+ .ginkgo-edition .journal-interlude{padding:36px 0}
+ .ginkgo-edition .journal-interlude .interlude-copy{display:block}
+ .ginkgo-edition .journal-interlude .journal-photo{margin-top:23px}
+ .ginkgo-edition .tree-fortune{width:100%;padding:14px 12px;gap:11px;margin:13px auto 14px}
+ .fortune-leaf-receiver{flex:0 0 44px}
+ .ginkgo-edition .tree-fortune .fortune-result{font-size:14px}
+ .ginkgo-edition .tree-fortune .fortune-top{font-size:9px}
+ .ginkgo-edition .tree-fortune .fortune-button{font-size:11px}
+ .wish-fortune-leaf{width:44px}
+}
+@media(prefers-reduced-motion:reduce){.wish-fortune-leaf,.wish-fortune-leaf img,.fortune-leaf-receiver{transition:none!important}}

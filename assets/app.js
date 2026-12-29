@@ -74,17 +74,26 @@ const fortuneButton=document.getElementById("drawFortune");
 const fortuneFoot=document.getElementById("fortuneFoot");
 function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function dayHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function readFortune(){try{return localStorage.getItem("liuShuangFortune");}catch{return null;}}
 function drawDailyFortune(){
- const day=localDayKey();const saved=localStorage.getItem("liuShuangFortune");
- let pick=saved&&saved.startsWith(day+"|")?Number(saved.split("|")[1]):dayHash(day+"-liushuang")%fortuneTexts.length;
- if(!saved||!saved.startsWith(day+"|"))localStorage.setItem("liuShuangFortune",day+"|"+pick);
+ const day=localDayKey(),saved=readFortune(),sameDay=saved?.startsWith(day+"|");
+ let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang")%fortuneTexts.length;
+ if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang")%fortuneTexts.length;
+ try{if(!sameDay)localStorage.setItem("liuShuangFortune",day+"|"+pick);}catch{}
  const [title,words]=fortuneTexts[pick];fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
- fortuneResult.innerHTML='<span style="color:#8b9685;font-size:10px;letter-spacing:.12em;display:block;margin-bottom:4px">今日签 · '+title+'</span>'+words;
- fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent="今日已抽取 · 明日再会";fortuneButton.disabled=true;fortuneFoot.textContent="这支签会陪你到今天结束，愿你自有答案。";
+ const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语 · "+title;
+ fortuneResult.replaceChildren(label,document.createTextNode(words));
+ fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent="今天的叶子已摘下 · 明日再会";fortuneButton.disabled=true;fortuneFoot.textContent="愿这一片叶语，陪你度过今天。";
+ document.getElementById("dailyFortune")?.classList.add("has-fortune");
+ window.dispatchEvent(new CustomEvent("journal:fortune-revealed"));
 }
 fortuneDate.textContent=localDayKey().replaceAll("-",".");
-fortuneButton.addEventListener("click",drawDailyFortune);
-if(localStorage.getItem("liuShuangFortune")?.startsWith(localDayKey()+"|"))drawDailyFortune();
+fortuneButton.addEventListener("click",()=>{
+ if(fortuneButton.dataset.treeReady==="true")window.dispatchEvent(new CustomEvent("journal:fortune-request"));
+ else drawDailyFortune();
+});
+window.addEventListener("journal:fortune-picked",drawDailyFortune);
+if(readFortune()?.startsWith(localDayKey()+"|"))drawDailyFortune();
 
 // Guestbook powered by Supabase. Configure the public project URL and anon key below.
 const SUPABASE_URL="https://vbkbquybbnzkrlyyodjt.supabase.co";
