@@ -1,0 +1,131 @@
+/* 一片银杏叶的旅行 — a coherent, hand-drawn scrapbook journey. */
+.leaf-journey-edition{--journey-ink:#423a32;--journey-muted:#827766;--journey-gold:#c4923e;--journey-blue:#91a9b0;--journey-paper:#fcfaf3}
+.leaf-journey-edition .main-nav .nav-contact{color:#9d783c}
+.journey-chapter{display:inline-flex;align-items:center;gap:8px;color:#947a4d;font:12px/1.5 var(--serif);letter-spacing:.06em;margin:0 0 8px}
+.journey-chapter img{width:22px;height:22px;object-fit:contain;transform:rotate(-17deg);filter:drop-shadow(0 1px 0 #9c7b4140)}
+.journey-title{font-family:"Ma Shan Zheng","Noto Serif SC",serif!important;font-size:clamp(35px,4vw,52px)!important;line-height:1.35!important;letter-spacing:.06em!important;color:var(--journey-ink)!important;font-weight:400!important;margin:0 0 10px!important}
+.journey-title>span{color:#bb8c3f;font-size:.72em}
+.journey-subtitle{font:10px/1.6 var(--sans);letter-spacing:.13em;color:#a08e70;margin:0 0 25px}
+.journey-next{display:inline-grid;grid-template-columns:31px auto 14px;grid-template-rows:auto auto;align-items:center;gap:3px 8px;width:max-content;max-width:100%;text-decoration:none;text-align:left;color:#886a3c;position:relative;margin:23px 0 0;padding:4px 0;touch-action:manipulation}
+.journey-next>img{grid-column:1;grid-row:1/3;width:29px;height:29px;object-fit:contain;transform:rotate(-20deg);transition:transform .32s}
+.journey-next>span:not(.journey-arrow){grid-column:2;grid-row:1;font:13px/1.45 var(--serif);padding-bottom:2px;border-bottom:1px dashed #b89a67}
+.journey-arrow{grid-column:3;grid-row:1;font:12px var(--sans);color:#b78e47}
+.journey-next>small{grid-column:2/4;grid-row:2;font:9px/1.4 var(--sans);color:#9c917b;letter-spacing:.04em}
+.journey-next:hover>img,.journey-next:focus-visible>img{transform:rotate(12deg) translate(2px,-3px) scale(1.12)}
+.journey-next:focus-visible{outline:1px dashed #ad884e;outline-offset:5px}
+.ginkgo-caption .journey-next{margin-top:10px}
+.journey-flying-leaf{position:fixed;z-index:1200;width:48px;height:48px;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 3px 1px #b6985840)}
+.journey-arrival .journey-chapter img{animation:journey-land .75s ease-out both}
+@keyframes journey-land{0%{transform:rotate(-90deg) translateY(-14px) scale(1.5);opacity:.6}100%{transform:rotate(-17deg) translateY(0) scale(1);opacity:1}}
+/* Stop 01 — a photograph gently placed into a notebook. */
+.leaf-journey-edition .journey-life{max-width:1120px;width:calc(100% - 90px);padding:85px 0 78px;border-top:1px solid #eae2d3;border-bottom:1px solid #eae2d3}
+.journey-spread{display:grid;align-items:center;min-width:0}
+.life-spread{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(45px,7.5vw,94px)}
+.life-story{min-width:0;padding-left:8px}
+.life-story>p:not(.journey-chapter,.journey-subtitle){font:14px/2.15 var(--serif);color:#706351;margin:0 0 18px}
+.life-story .life-sidenote{color:#a58650!important;font-family:"Ma Shan Zheng",var(--serif)!important;font-size:19px!important;letter-spacing:.05em;margin:13px 0 0!important}
+.journey-photo{margin:0;min-width:0;position:relative;padding:18px 14px 0 0}
+.journal-photo-frame{width:100%;position:relative;background:#fffdf4;border:1px solid #e2d8c0;border-radius:2px 5px 3px 4px;padding:13px 13px 25px;box-shadow:4px 6px 0 #e8dfcc;transform:rotate(1.4deg);isolation:isolate;transform-origin:50% 55%}
+.leaf-journey-edition .journey-photo .hero-photo{width:100%;height:clamp(212px,26vw,342px);min-height:0;border:0;outline:0;background-size:cover;background-position:center;box-shadow:none;border-radius:2px;filter:none;transform:none;overflow:hidden;position:relative}
+.leaf-journey-edition .journey-photo .hero-photo::before,.leaf-journey-edition .journey-photo .hero-photo::after{display:none!important;content:none!important}
+.photo-tape{position:absolute;top:-8px;left:12%;width:80px;height:23px;opacity:.67;background:repeating-linear-gradient(65deg,rgba(145,173,181,.5) 0 3px,rgba(204,218,214,.48) 3px 6px);clip-path:polygon(1% 12%,98% 4%,95% 89%,4% 97%);transform:rotate(-9deg);pointer-events:none;z-index:3}
+.placing-hand{position:absolute;top:-35px;right:-29px;width:clamp(110px,16vw,190px);height:auto;z-index:3;pointer-events:none;transform:rotate(-4deg);filter:drop-shadow(0 1px 0 #75685225);transform-origin:70% 20%}
+.photo-place-trigger{position:absolute;inset:0;z-index:4;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.photo-place-trigger:focus-visible{outline:1px dashed #ae8b4b;outline-offset:5px}
+.journey-photo figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9a815b;margin:16px 3px 0;transform:rotate(-.6deg)}
+.journey-photo figcaption>span{font:18px/1.5 "Ma Shan Zheng",var(--serif)}
+.journey-photo figcaption small{font:10px/1.5 var(--sans);color:#9b907c}
+.journey-photo.is-placing .journal-photo-frame{animation:place-photo 1.08s cubic-bezier(.2,.72,.3,1) both}
+.journey-photo.is-placing .placing-hand{animation:place-hand 1.08s cubic-bezier(.2,.72,.3,1) both}
+@keyframes place-photo{0%{transform:translate(9px,-14px) rotate(-3deg)}50%{transform:translate(0,2px) rotate(1.8deg)}100%{transform:translate(0,0) rotate(1.4deg)}}
+@keyframes place-hand{0%{transform:translate(24px,-24px) rotate(5deg)}42%{transform:translate(-3px,9px) rotate(-5deg)}75%{transform:translate(0,0) rotate(-4deg)}100%{transform:translate(0,0) rotate(-4deg)}}
+/* Stop 02 — each article is a separate scrapbook page with a leaf bookmark. */
+.leaf-journey-edition .journey-collection{padding-top:86px;padding-bottom:85px}
+.journey-section-heading{align-items:flex-end!important}
+.journey-section-heading .heading-aside{color:#8e7c62;line-height:1.9;font-size:12px}
+.leaf-journey-edition .journey-collection .section-heading .journey-chapter{margin-top:0}
+.leaf-journey-edition .journey-collection .collection-toolbar{border-bottom:1px dashed #d8c9ae;margin-top:27px}
+.leaf-journey-edition .journey-collection .filter.active{color:#9d7539;border-bottom-color:#bd984f}
+.leaf-journey-edition .journey-collection .article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 47px;align-items:start;padding:12px 0}
+.leaf-journey-edition .journey-collection .article-card{--page-tilt:-.85deg;border:1px solid #e4dbc8!important;border-radius:3px 8px 4px 7px!important;background:#fffdf6!important;box-shadow:4px 5px 0 #ede5d6!important;position:relative;min-width:0;margin:0!important;padding:14px 14px 23px!important;transform:rotate(var(--page-tilt));overflow:visible}
+.leaf-journey-edition .journey-collection .article-card:nth-child(even){--page-tilt:.85deg;margin-top:32px!important}
+.leaf-journey-edition .journey-collection .article-card.reveal-on-scroll:not(.is-visible){transform:translateY(16px) rotate(var(--page-tilt))}
+.leaf-journey-edition .journey-collection .article-card:hover,.leaf-journey-edition .journey-collection .article-card:focus-visible{transform:translateY(-4px) rotate(0);box-shadow:4px 8px 3px #e8ded0!important;outline:none}
+.leaf-journey-edition .journey-collection .article-card:focus-visible{outline:1px dashed #a88246;outline-offset:5px}
+.leaf-journey-edition .journey-collection .article-cover{height:clamp(205px,25vw,300px)!important;border-radius:1px 3px 2px 3px!important;box-shadow:none;filter:none}
+.leaf-journey-edition .journey-collection .article-cover:after{display:none}
+.leaf-journey-edition .journey-collection .article-cover img{filter:saturate(.9) contrast(.97)}
+.leaf-journey-edition .journey-collection .cover-label{left:10px;bottom:11px;color:#6c5b40;background:#fff8e8dd;padding:4px 7px;letter-spacing:.08em;font:10px var(--sans);transform:rotate(-2deg);border-radius:1px 3px}
+.leaf-journey-edition .journey-collection .article-meta{margin:17px 5px 0;color:#99886e;font:10px var(--sans);letter-spacing:.06em}
+.leaf-journey-edition .journey-collection .article-meta>span:first-child{color:#8a6c38;background:#f3ead2;padding:4px 8px;border-radius:2px 6px 3px 2px;transform:rotate(-1deg);font:12px "Ma Shan Zheng",var(--serif)}
+.leaf-journey-edition .journey-collection .article-card h3{font-size:20px;margin:10px 5px 8px;line-height:1.7;color:#493e34}
+.leaf-journey-edition .journey-collection .article-card>p{font-size:13px;margin:0 5px;line-height:1.95;color:#746551}
+.leaf-journey-edition .journey-collection .read-more{margin:18px 5px 0;color:#a27b39;font:12px var(--serif);letter-spacing:.05em}
+.article-leaf-bookmark{position:absolute;top:-11px;right:17px;width:54px;height:78px;z-index:4;display:flex;align-items:center;flex-direction:column;gap:1px;pointer-events:none;transform:rotate(8deg);transition:transform .35s;filter:drop-shadow(1px 3px 0 #a8824640)}
+.article-leaf-bookmark>img{width:50px;height:50px;object-fit:contain}
+.article-leaf-bookmark>span{background:#f9f0da;color:#8b713e;font:10px "Ma Shan Zheng",var(--serif);padding:3px 7px;border-radius:1px 3px;transform:rotate(-5deg)}
+.article-card:hover .article-leaf-bookmark,.article-card:focus-visible .article-leaf-bookmark{transform:translateY(-6px) rotate(-7deg)}
+.journey-section-next{text-align:right;margin-top:11px}
+.leaf-journey-edition .collection-foot{border-color:#e1d6bc;margin-top:33px}
+/* Stop 03 — the author's notebook and a little writing hand. */
+.leaf-journey-edition .journey-about{background:#faf7ee!important;background-image:none!important;display:block;min-height:0;padding:75px max(35px,calc((100% - 1120px)/2)) 80px}
+.about-spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(35px,6.5vw,82px)}
+.about-illustration{position:relative;min-width:0;text-align:center;padding:15px 0 0}
+.leaf-journey-edition .journey-about .about-photo{width:100%;height:clamp(205px,32vw,390px);min-height:0;background-color:transparent!important;background-image:url("./journey-notebook.webp");background-size:contain!important;background-position:center;background-repeat:no-repeat;border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;transform:none!important;margin:0}
+.leaf-journey-edition .journey-about .about-photo::before,.leaf-journey-edition .journey-about .about-photo::after{display:none!important;content:none!important}
+.about-illustration>small{font:18px "Ma Shan Zheng",var(--serif);color:#a68955;display:inline-block;margin:7px 0 0;transform:rotate(-2deg)}
+.leaf-journey-edition .journey-about-copy{padding:0!important;max-width:none!important;min-width:0;position:relative;background:transparent;box-shadow:none;transform:none}
+.leaf-journey-edition .journey-about-copy>p:not(.journey-chapter,.journey-subtitle){font-size:14px;line-height:2.3;color:#71624f;max-width:480px;margin:16px 0}
+.author-signature{position:relative;min-height:115px;padding:17px 105px 26px 0;max-width:480px}
+.leaf-journey-edition .author-signature .about-sign{font:21px/1.6 "Ma Shan Zheng",var(--serif);color:#ab7853!important;letter-spacing:.07em;margin:0 0 6px}
+.writing-hand-trigger{position:absolute;right:-12px;bottom:21px;width:clamp(92px,13vw,156px);padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;transform:rotate(-2deg);z-index:2}
+.writing-hand-trigger img{width:100%;height:auto;display:block}
+.writing-hand-trigger:focus-visible{outline:1px dashed #b68d50;outline-offset:3px}
+.signature-hint{position:absolute;right:0;bottom:0;color:#a18d70;font:9px/1.4 var(--sans)}
+.journey-about-copy.is-writing .about-sign{animation:signature-writing 1.4s ease-in-out both}
+.journey-about-copy.is-writing .writing-hand-trigger{animation:writing-pencil 1.4s ease-in-out both}
+@keyframes signature-writing{0%{clip-path:inset(0 100% 0 0);opacity:.6}100%{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes writing-pencil{0%{transform:translate(-65px,0) rotate(-2deg)}25%{transform:translate(-45px,-3px) rotate(1deg)}50%{transform:translate(-27px,3px) rotate(-3deg)}75%{transform:translate(-12px,-2px) rotate(1deg)}100%{transform:translate(0,0) rotate(-2deg)}}
+.leaf-journey-edition .wish-tree-heading .journey-chapter{margin-bottom:6px}
+.leaf-journey-edition .contact .journey-next{margin-top:19px}
+@media(max-width:900px){
+ .leaf-journey-edition .journey-life{width:calc(100% - 48px);padding:59px 0 61px}
+ .life-spread{gap:34px}
+ .placing-hand{width:123px;right:-18px;top:-25px}
+ .leaf-journey-edition .journey-about{padding:58px 30px}
+ .about-spread{gap:30px}
+ .leaf-journey-edition .journey-collection .article-grid{gap:22px 28px}
+}
+@media(max-width:760px){
+ .leaf-journey-edition .journey-life{width:calc(100% - 44px);padding:52px 0 53px}
+ .life-spread,.about-spread{grid-template-columns:1fr;gap:28px}
+ .life-story{padding:0}
+ .journey-title{font-size:39px!important}
+ .journey-photo{padding:13px 8px 0 0}
+ .leaf-journey-edition .journey-photo .hero-photo{height:clamp(190px,56vw,300px)}
+ .journal-photo-frame{padding:10px 10px 21px}
+ .placing-hand{width:119px;right:-17px;top:-24px}
+ .journey-photo figcaption{align-items:flex-start}
+ .journey-photo figcaption>span{font-size:16px}
+ .journey-photo figcaption small{font-size:9px;max-width:135px}
+ .leaf-journey-edition .journey-collection{padding-top:55px;padding-bottom:55px}
+ .leaf-journey-edition .journey-collection .article-grid{grid-template-columns:1fr;gap:30px}
+ .leaf-journey-edition .journey-collection .article-card:nth-child(even){margin-top:0!important}
+ .leaf-journey-edition .journey-collection .article-cover{height:clamp(188px,55vw,270px)!important}
+ .journey-section-next{text-align:left}
+ .leaf-journey-edition .journey-about{padding:51px 23px 58px}
+ .leaf-journey-edition .journey-about .about-photo{height:clamp(210px,65vw,320px)}
+ .about-illustration{padding:0}
+ .author-signature{padding-right:83px}
+ .writing-hand-trigger{width:108px;right:-7px}
+}
+@media(prefers-reduced-motion:reduce){.journey-photo.is-placing .journal-photo-frame,.journey-photo.is-placing .placing-hand,.journey-about-copy.is-writing .about-sign,.journey-about-copy.is-writing .writing-hand-trigger,.journey-arrival .journey-chapter img{animation:none!important}.journey-next>img,.article-leaf-bookmark{transition:none!important}}
+
+.journey-next.leaf-invitation>img{animation:leaf-invitation .8s cubic-bezier(.22,.7,.3,1) both}
+@keyframes leaf-invitation{0%{transform:rotate(-40deg) scale(1.3)}45%{transform:rotate(10deg) translateY(-5px)}100%{transform:rotate(-20deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.journey-next.leaf-invitation>img{animation:none!important}}
+
+/* Position pinching fingers on the photograph's edge rather than over its subject. */
+.placing-hand{top:calc(-1 * clamp(59px,8vw,103px));right:-27px}
+@media(max-width:900px){.placing-hand{top:-62px;right:-18px}}
+@media(max-width:760px){.placing-hand{top:-59px;right:-17px}}

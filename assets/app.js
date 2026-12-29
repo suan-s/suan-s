@@ -23,9 +23,9 @@ function renderArticles(){
   const image=a.cover||coverImages[a._index%coverImages.length];
   const date=a.date||"JOURNAL";
   return `<a class="article-card" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="阅读：${escapeHTML(a.title)}">
-   <div class="article-cover"><img src="${escapeHTML(image)}" alt="" loading="lazy"><span class="cover-label">LIU SHUANG JOURNAL&nbsp; / &nbsp;0${a._index+1}</span></div>
+   <div class="article-cover"><img src="${escapeHTML(image)}" alt="" loading="lazy"><span class="cover-label">NO. ${String(a._index+1).padStart(2,"0")}</span></div>
    <div class="article-meta"><span>${escapeHTML(a.category||"随笔")}</span><span>${escapeHTML(date)}</span></div>
-   <h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.summary)}</p><span class="read-more">继续阅读 <span>↗</span></span>
+   <h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.summary)}</p><span class="read-more">翻开这一页 <span>↗</span></span><span class="article-leaf-bookmark" aria-hidden="true"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""><span>书签</span></span>
   </a>`;
  }).join("");
 }

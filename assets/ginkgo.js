@@ -54,6 +54,7 @@
     const [ax,ay]=anchors[index];
     const x=art.left-box.left+art.width*ax, y=art.top-box.top+art.height*ay;
     const kid=children[index];
+    if(manual)window.dispatchEvent(new CustomEvent('journal:leaf-released',{detail:{x:box.left+x,y:box.top+y}}));
     if(!motion.matches){
       kid.classList.remove('is-throwing');
       void kid.offsetWidth;
