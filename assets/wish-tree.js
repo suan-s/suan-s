@@ -138,7 +138,7 @@
      if(rect.top<16||rect.bottom>window.innerHeight-14)panel.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"nearest"});
    };
    if(reduced.matches){finish();return;}
-   leaf=document.createElement("img");leaf.src="/suan-s/assets/wish-leaf-watercolor.webp";leaf.alt="";leaf.className="wish-fortune-flying-leaf";leaf.setAttribute("aria-hidden","true");
+   leaf=document.createElement("img");leaf.src="/suan-s/assets/ginkgo-leaf.webp";leaf.alt="";leaf.className="wish-fortune-flying-leaf";leaf.setAttribute("aria-hidden","true");
    const size=54;leaf.style.width=size+"px";leaf.style.height=size+"px";
    const fromX=clamp(x-size/2,0,window.innerWidth-size),fromY=clamp(y-size/2,8,window.innerHeight-size-8);
    const endX=clamp(to.left+to.width/2-size/2,0,window.innerWidth-size),endY=clamp(to.top+to.height*.34-size/2,8,window.innerHeight-size-8);
@@ -190,7 +190,7 @@
    const endX=clamp(x+random(-.21,.21)*w,5,w-size-5),endY=h-random(15,45)-size*.4;
    const dx=endX-x,dy=endY-y,spin=random(180,420)*(Math.random()<.5?-1:1);
    const r=random(-75,75),sway=random(13,33)*(Math.random()<.5?-1:1);
-   const el=document.createElement("img");el.className="wish-drifting-leaf";el.alt="";el.src="/suan-s/assets/wish-leaf-watercolor.webp";el.style.width=size+"px";el.style.height=size+"px";el.style.left=x+"px";el.style.top=y+"px";el.style.opacity="0";
+   const el=document.createElement("img");el.className="wish-drifting-leaf";el.alt="";el.src="/suan-s/assets/ginkgo-leaf.webp";el.style.width=size+"px";el.style.height=size+"px";el.style.left=x+"px";el.style.top=y+"px";el.style.opacity="0";
    el.style.filter="hue-rotate("+random(-13,12)+"deg) saturate("+random(.78,1.14)+") drop-shadow(0 1px 1px #a7772f30)";
    layer.append(el);particles.add(el);
    const pose=(x,y,r,s)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";

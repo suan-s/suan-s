@@ -7,10 +7,9 @@ const count=document.getElementById("articleCount");
 let articles=[];
 let activeCategory="全部";
 const coverImages=[
- "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85"
+ "/suan-s/assets/crayon-year.webp",
+ "/suan-s/assets/crayon-travel.webp",
+ "/suan-s/assets/crayon-life.webp"
 ];
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function renderFilters(){const cats=["全部",...new Set(articles.map(a=>a.category).filter(Boolean))];filters.innerHTML=cats.map(c=>`<button class="filter ${c===activeCategory?"active":""}" data-category="${escapeHTML(c)}">${c==="全部"?"全部篇章":escapeHTML(c)}</button>`).join("");}
@@ -20,7 +19,7 @@ function renderArticles(){
  count.textContent=String(shown.length).padStart(2,"0");
  if(!shown.length){grid.innerHTML=`<div class="empty-state"><h3>${articles.length?"没有找到这段文字":"故事正在整理中"}</h3><p>${articles.length?"试试其他关键词，或切换一个分类。":"很快，这里就会有新的篇章。"}</p></div>`;return;}
  grid.innerHTML=shown.map((a,i)=>{
-  const image=a.cover||coverImages[a._index%coverImages.length];
+  const image=a.cover||(a.category==="旅行记录"?coverImages[1]:a.category==="年度总结"?coverImages[0]:coverImages[a._index%coverImages.length]);
   const date=a.date||"JOURNAL";
   return `<a class="article-card" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="阅读：${escapeHTML(a.title)}">
    <div class="article-cover"><img src="${escapeHTML(image)}" alt="" loading="lazy"><span class="cover-label">NO. ${String(a._index+1).padStart(2,"0")}</span></div>
@@ -175,3 +174,4 @@ loadGuestNotes(true);
  const articleGrid=document.getElementById("articleGrid");
  if(articleGrid)articleObserver.observe(articleGrid,{childList:true});
 })();
+

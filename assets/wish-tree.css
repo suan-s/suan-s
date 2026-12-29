@@ -9,7 +9,7 @@
 .wish-tree-stage{position:relative;width:100%;isolation:isolate}
 .wish-tree-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .wish-tree-tags{position:absolute;inset:0;pointer-events:none;z-index:2}
-.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-paper.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
+.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./crayon-wish-paper.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
 .wish-tag:hover,.wish-tag:focus-visible{filter:drop-shadow(1px 4px 2px rgba(90,53,17,.22));outline:1px dashed #aa7930;outline-offset:2px}
 .wish-tag-content{position:absolute;inset:32% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;gap:3px;line-height:1.25}
 .wish-tag-summary{font:500 clamp(9px,.85vw,13px)/1.45 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;max-width:100%}
