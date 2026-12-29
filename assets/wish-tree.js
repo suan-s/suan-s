@@ -7,8 +7,12 @@
   if(!stage||!layer||!form||!messages)return;
   /* The coordinates follow actual illustrated branch forks, not arbitrary points. */
   const anchors=[
-    [65,61,-5],[28,61,7],[29,47,-6],[54,43,4],[76,33,-4],[79,62,6]
+    [69,58,-3,7.8],[22,60,7,7.8],[26,37,-6,7.4],[39,19,4,6.9],
+    [75,21,-5,7.1],[10,26,-8,6.7],[35,57,4,7.4],[83,64.5,5,7.7],
+    [78,41,-4,7.4],[55,28,-4,6.9]
   ];
+  // These are decorative wishes, NOT submitted visitor messages.
+  const blessings=['平安','自在','喜乐','愿你勇敢','慢慢来','好好生活','常有微光','岁岁安然','万事从容','拾叶'];
   let transient=null, flying=false, queuedRefresh=false, activeFlight=null, motionToken=0;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const excerpt=(s,len)=>Array.from(String(s||'').replace(/\s+/g,' ')).slice(0,len).join('')+(Array.from(String(s||'').replace(/\s+/g,' ')).length>len?'…':'');
@@ -25,16 +29,19 @@
     reader.hidden=false;clear.hidden=note.mode!=='preview';
   }
   function makeTag(note,position){
-    const [x,y,tilt]=anchors[position];
-    const tag=document.createElement('button');tag.type='button';tag.className='wish-tag wish-tag-'+note.mode;
-    tag.style.setProperty('--x',x+'%');tag.style.setProperty('--y',y+'%');tag.style.setProperty('--tilt',tilt+'deg');
-    tag.setAttribute('aria-label',note.mode==='invite'?'写一张纸笺':note.mode==='preview'?'查看未发布的试挂纸笺':'阅读'+note.name+'的留言');
+    const [x,y,tilt,width]=anchors[position];
+    const decorative=note.mode==='decoration';
+    const tag=document.createElement(decorative?'span':'button');if(!decorative)tag.type='button';tag.className='wish-tag wish-tag-'+note.mode;
+    tag.style.setProperty('--x',x+'%');tag.style.setProperty('--y',y+'%');tag.style.setProperty('--tilt',tilt+'deg');tag.style.setProperty('--tag-width',width+'%');
+    tag.style.setProperty('--sway-delay',(-position*.61)+'s');tag.style.setProperty('--sway-duration',(4.5+(position%4)*.53)+'s');
+    if(decorative)tag.setAttribute('aria-hidden','true');else tag.setAttribute('aria-label',note.mode==='invite'?'写一张纸笺':note.mode==='preview'?'查看未发布的试挂纸笺':'阅读'+note.name+'的留言');
     const body=document.createElement('span');body.className='wish-tag-content';
     const text=document.createElement('span');text.className='wish-tag-summary';
-    text.textContent=note.mode==='invite'?'写一张\n纸笺':excerpt(note.message,26);
+    text.textContent=note.mode==='invite'?'写纸笺':excerpt(note.message,10);
     const signer=document.createElement('span');signer.className='wish-tag-signer';
-    signer.textContent=note.mode==='preview'?'预览 · 未发布':note.mode==='invite'?'↗':excerpt(note.name,10);
-    body.append(text,signer);tag.append(body);tag.addEventListener('click',()=>showNote(note));
+    signer.textContent=note.mode==='preview'?'未发布':note.mode==='invite'?'↗':decorative?'':excerpt(note.name,5);
+    body.append(text,signer);tag.append(body);if(!decorative)tag.addEventListener('click',()=>showNote(note));
+    tag.addEventListener('animationend',event=>{if(event.animationName==='wish-tag-swing')tag.classList.remove('is-landing');});
     return tag;
   }
   function render(){
@@ -48,7 +55,10 @@
       notes.unshift(transient);
     }
     if(!notes.length)notes=[{name:'',message:'',mode:'invite'}];
-    layer.replaceChildren(...notes.slice(0,anchors.length).map(makeTag));
+    const visible=notes.slice(0,anchors.length);
+    if(visible.length<anchors.length&&!visible.some(n=>n.mode==='invite'))visible.push({name:'',message:'',mode:'invite'});
+    while(visible.length<anchors.length){const i=visible.length;visible.push({name:'',message:blessings[i],mode:'decoration'});}
+    layer.replaceChildren(...visible.map(makeTag));
     return layer.firstElementChild;
   }
   function finishFlight(target,token){

@@ -171,3 +171,32 @@
  .ginkgo-edition .watercolor-fortune .fortune-result{font-size:15px}
 }
 @media(max-width:365px){.wish-writing{inset:28% 9% 6%}.ginkgo-edition .watercolor-fortune .fortune-result{font-size:13px}}
+
+/* Tiered crayon wishing tree. Each red cord begins exactly at an illustrated branch. */
+.wish-tree-stage{max-width:670px;margin-inline:auto}
+.wish-tree-art{aspect-ratio:4/5;height:auto;object-fit:contain}
+.wish-tree-layout{gap:clamp(20px,4vw,58px);align-items:start}
+.wish-write-area{margin-top:clamp(55px,11vw,165px)}
+.wish-tag{width:var(--tag-width,8%);aspect-ratio:1/2.25;background-image:url("./crayon-red-wish-tag.webp");background-size:100% 100%;transform-origin:50% 2%;color:#703626;animation:wish-tag-breeze var(--sway-duration,5s) ease-in-out var(--sway-delay,0s) infinite}
+.wish-tag-content{inset:27% 18% 35%;gap:1px}
+.wish-tag .wish-tag-summary{color:#713621;font-family:var(--serif);font-size:clamp(8px,.8vw,11px);-webkit-line-clamp:2;line-height:1.15;font-weight:600}
+.wish-tag-signer{color:#753b29;font-size:clamp(6px,.6vw,8px)}
+.wish-tag-preview .wish-tag-signer{color:#713621;font-weight:bold}
+.wish-tag-decoration{pointer-events:none;cursor:default;color:#754131;opacity:.9}
+.wish-tag-decoration .wish-tag-summary{font-family:"Ma Shan Zheng",var(--serif);font-size:clamp(9px,1.15vw,15px);font-weight:400;line-height:1.25;writing-mode:vertical-rl;white-space:nowrap}
+.wish-tag-decoration .wish-tag-signer{display:none}
+.wish-tag:not(.wish-tag-decoration)::after{content:"";position:absolute;inset:14% -9px 23%;min-width:44px;min-height:44px;left:50%;transform:translateX(-50%);width:max(100%,44px)}
+.wish-tag:hover:not(.wish-tag-decoration),.wish-tag:focus-visible{outline:1px dashed #805137;outline-offset:2px;animation-play-state:paused;filter:brightness(1.06)}
+.wish-tag-flight{animation:none!important}
+.wish-tag.is-landing{animation:wish-tag-swing .88s cubic-bezier(.18,.67,.25,1) both}
+@keyframes wish-tag-breeze{0%,100%{transform:translateX(-50%) rotate(calc(var(--tilt) - 2.5deg))}50%{transform:translateX(-50%) rotate(calc(var(--tilt) + 2.5deg))}}
+@media(max-width:900px){
+ .wish-tree-stage{max-width:550px}
+ .wish-write-area{margin-top:0}
+ .wish-tag{width:var(--tag-width,8%)}
+ .wish-tag .wish-tag-summary{font-size:clamp(7px,1.7vw,11px)}
+ .wish-tag-decoration .wish-tag-summary{font-size:clamp(8px,2vw,13px)}
+ .wish-tag-signer{display:none}
+ .wish-tag-content{inset:26% 17% 34%}
+}
+@media(prefers-reduced-motion:reduce){.wish-tag,.wish-tag.is-landing{animation:none!important}.wish-tag-flight{animation:none!important}}
