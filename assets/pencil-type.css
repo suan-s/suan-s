@@ -1,0 +1,74 @@
+/* Pencil typography: the original drawn central wordmark, rounded notebook lettering. */
+.picturebook-edition{
+ --notebook-font:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi","PingFang SC",serif;
+ --serif:var(--notebook-font);
+ --sans:var(--notebook-font);
+ --hand:var(--notebook-font);
+ --ink:#3c3832;
+ font-family:var(--notebook-font);font-weight:400;
+}
+.picturebook-edition .site-header{justify-content:flex-end;height:58px}
+.picturebook-edition .main-nav{gap:clamp(20px,3vw,40px)}
+.picturebook-edition .main-nav a{font:16px/1.5 var(--notebook-font);letter-spacing:.025em;color:#544b3e}
+.picturebook-edition .main-nav .nav-contact{color:#6f5534}
+.picturebook-edition .main-nav a:hover,.picturebook-edition .main-nav a:focus-visible{color:#9d6d29}
+.picturebook-edition .ginkgo-hero{min-height:calc(100svh - 58px)}
+.picturebook-edition .ginkgo-intro>p:last-child{font-size:18px;color:#655c50;letter-spacing:.04em}
+.picturebook-edition .journey-title{
+ font-family:var(--notebook-font)!important;font-size:clamp(36px,4.1vw,53px)!important;
+ font-weight:400!important;line-height:1.45!important;letter-spacing:.035em!important;color:#3f3b34!important
+}
+.picturebook-edition .journey-title>.pencil-letter{
+ display:inline-block;color:inherit;font-size:1em;transform:rotate(-2deg) translateY(1px);
+ text-shadow:.17px .13px #51493e70;
+}
+.picturebook-edition .journey-title>.pencil-letter:nth-child(2n){transform:rotate(2deg) translateY(-1px);font-size:.96em}
+.picturebook-edition .journey-title>.pencil-letter:nth-child(3n){transform:rotate(-1deg) translateY(2px);font-size:1.025em}
+.picturebook-edition .journey-title>.pencil-dot{color:#b1843d;font-size:.7em;margin-left:.1em}
+.picturebook-edition .journey-section-heading .heading-aside,
+.picturebook-edition .mail-heading>p:last-child{font:16px/1.75 var(--notebook-font);letter-spacing:.015em;color:#706253}
+.picturebook-edition .ginkgo-caption .ginkgo-play,
+.picturebook-edition .journey-next>span:not(.journey-arrow){font:16px/1.5 var(--notebook-font);color:#776044}
+.picturebook-edition .collection-toolbar .filter{font:14px/1.55 var(--notebook-font);letter-spacing:0;color:#726452}
+.picturebook-edition .collection-toolbar .filter.active{color:#976d30}
+.picturebook-edition .search-box input{font:14px/1.5 var(--notebook-font);width:158px}
+.picturebook-edition .journey-collection .article-meta,
+.picturebook-edition .journey-collection .article-meta>span:first-child{font:13px/1.5 var(--notebook-font);letter-spacing:0;color:#846e50}
+.picturebook-edition .journey-collection .article-card h3{font:22px/1.55 var(--notebook-font);letter-spacing:.015em;color:#453b32}
+.picturebook-edition .journey-collection .article-card>p{font:16px/1.8 var(--notebook-font);color:#6b5e4e}
+.picturebook-edition .journey-collection .read-more{font:15px/1.5 var(--notebook-font);letter-spacing:0}
+.picturebook-edition .exchange-read{font:19px/1.5 var(--notebook-font);color:#6f583a}
+.picturebook-edition .mail-notes summary{font:15px/1.5 var(--notebook-font)}
+.picturebook-edition .mail-notes summary>span:last-child{font:12px/1.5 var(--notebook-font)}
+.picturebook-edition .mail-fortune .fortune-result{font:16px/1.5 var(--notebook-font);color:#493623}
+.picturebook-edition .mail-fortune .fortune-title{font:13px/1.25 var(--notebook-font)}
+.picturebook-edition .mail-fortune .fortune-button,
+.picturebook-edition .mail-fortune .fortune-foot,
+.picturebook-edition .mail-fortune .fortune-top{font:14px/1.5 var(--notebook-font)}
+.picturebook-edition .postal-salutation{font:26px/1.4 var(--notebook-font);color:#4b3f33}
+.picturebook-edition .postal-letter label{font:15px/1.45 var(--notebook-font)}
+.picturebook-edition .postal-letter input:not(.guest-website),
+.picturebook-edition .postal-letter textarea{font:16px/1.6 var(--notebook-font)}
+.picturebook-edition .mail-submit{font:15px/1.35 var(--notebook-font);letter-spacing:0}
+.picturebook-edition .mail-character-count{font:12px/1.4 var(--notebook-font)}
+.picturebook-edition .mail-form-foot #guestStatus,.picturebook-edition .mail-preview-button{font:14px/1.6 var(--notebook-font)}
+.picturebook-edition .mail-form-foot .guestbook-privacy{font:12px/1.7 var(--notebook-font)}
+.picturebook-edition .contact h2,.picturebook-edition .contact h2 em{font:clamp(25px,3vw,36px)/1.5 var(--notebook-font);letter-spacing:.02em}
+.picturebook-edition .contact>p:not(.eyebrow){font:15px/1.8 var(--notebook-font);color:#776958}
+.picturebook-edition .site-footer{font:12px/1.5 var(--notebook-font);letter-spacing:.02em}
+@media(max-width:760px){
+ .picturebook-edition .site-header{height:54px;padding:0 19px}
+ .picturebook-edition .main-nav{top:54px}
+ .picturebook-edition .menu-toggle{min-width:44px;min-height:44px}
+ .picturebook-edition .ginkgo-hero{min-height:0}
+ .picturebook-edition .ginkgo-intro>p:last-child{font-size:16px}
+ .picturebook-edition .journey-title{font-size:39px!important}
+ .picturebook-edition .journey-section-heading .heading-aside,
+ .picturebook-edition .mail-heading>p:last-child{font-size:15px}
+ .picturebook-edition .journey-collection .article-card h3{font-size:21px}
+ .picturebook-edition .journey-collection .article-card>p{font-size:15px}
+ .picturebook-edition .exchange-read{font-size:17px}
+ .picturebook-edition .mail-fortune .fortune-result{font-size:15px}
+ .picturebook-edition .postal-salutation{font-size:24px}
+ .picturebook-edition .site-footer span:nth-child(2){display:block}
+}
