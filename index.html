@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f0e8">
+  <meta name="theme-color" content="#fdfcf9">
   <meta name="description" content="鎏霜集｜把寻常日子，写成温柔的回声。关于生活、远方与成长的私人记录。">
   <title>鎏霜集 — 把寻常日子，写成温柔的回声</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/suan-s/assets/style.css?v=12">
+  <link rel="stylesheet" href="/suan-s/assets/ginkgo.css?v=1">
 </head>
-<body>
+<body class="ginkgo-edition">
   <div class="grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home"><span class="brand-seal">鎏</span><span><b>鎏霜集</b><small>LIU SHUANG JOURNAL</small></span></a>
@@ -22,29 +23,39 @@
     </nav>
   </header>
   <main>
-    <section class="hero" id="home">
-      <div class="hero-photo" role="img" aria-label="远山与雾气笼罩的山野风景">
+    <section class="ginkgo-hero" id="home" aria-labelledby="journal-title">
+      <div class="ginkgo-intro">
+        <p class="ginkgo-kicker">LIU SHUANG JOURNAL <span>·</span> 一个人的手记</p>
+        <h1 id="journal-title">鎏霜集<span>。</span></h1>
+        <p>把寻常日子，写成温柔的回声。</p>
+      </div>
+      <div class="ginkgo-playground" id="leafPlayground">
+        <div class="ginkgo-leaf-layer" id="leafLayer" aria-hidden="true"></div>
+        <div class="ginkgo-scene" role="group" aria-label="三个孩子在撒银杏叶，点击任意孩子一起玩">
+          <button type="button" class="ginkgo-child child-one" data-child="0" aria-label="和左边穿黑衣的孩子一起撒银杏叶"></button>
+          <button type="button" class="ginkgo-child child-two" data-child="1" aria-label="和中间戴帽子的孩子一起撒银杏叶"></button>
+          <button type="button" class="ginkgo-child child-three" data-child="2" aria-label="和右边穿条纹衣的孩子一起撒银杏叶"></button>
+        </div>
+      </div>
+      <div class="ginkgo-caption">
+        <button id="throwLeaves" class="ginkgo-play" type="button">一起撒一把银杏叶 <span aria-hidden="true">↗</span></button>
+        <p>轻轻点一下孩子们，看看秋天散落的样子。</p>
+        <a class="ginkgo-read" href="#collection">翻开这本手记 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="journal-interlude section-wrap" aria-label="生活剪影与今日一签">
+      <div class="interlude-copy">
+        <p class="ginkgo-kicker">A LITTLE MOMENT · 生活剪影</p>
+        <h2>世界很大，日子很长。</h2>
+        <p>愿我们都记得，认真生活的每一个瞬间。</p>
+        <figure class="journal-photo"><div class="hero-photo" role="img" aria-label="远山与雾气笼罩的山野风景">
         <div class="photo-wash"></div>
         <div class="hero-index">VOL. 01 <span>·</span> NOTES ON LIVING</div>
         <div class="vertical-note">山川有信 · 岁月有声</div>
+      </div><figcaption>山川有信，岁月有声。</figcaption></figure>
       </div>
-      <div class="hero-content">
-        <p class="eyebrow"><span></span> A PERSONAL JOURNAL</p>
-        <h1>鎏霜集<span class="title-dot">。</span></h1>
-        <p class="hero-subtitle">把寻常日子，<br><em>写成温柔的回声。</em></p>
-        <p class="hero-desc">一些关于生活、远方、成长，<br>以及如何好好成为自己的记录。</p>
-        <a class="hero-link" href="#collection">翻开这本手记 <span>↓</span></a>
-        <div class="fortune-card" id="dailyFortune"><div class="fortune-top"><span>✳ TODAY’S OMikuji</span><span id="fortuneDate"></span></div><p class="fortune-label">今日一签 · 不问吉凶，只问本心</p><div class="fortune-result" id="fortuneResult" aria-live="polite">抽一支签，给今天一点不一样的注脚。</div><button class="fortune-button" id="drawFortune" type="button">抽取今日一签 <span>↗</span></button><p class="fortune-foot" id="fortuneFoot">一日一签 · 每天都有新的思考</p></div>
-      </div>
-      <div class="hero-bottom"><span>EST. MMXXVI</span><span>WORDS &amp; MOMENTS, KEPT WITH CARE</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <section class="manifesto">
-      <div class="manifesto-inner">
-        <span class="section-kicker">A SMALL THOUGHT</span>
-        <p>世界很大，日子很长。<br><em>愿我们都记得，认真生活的每一个瞬间。</em></p>
-        <span class="manifesto-mark">“</span>
-      </div>
+      <div class="fortune-card" id="dailyFortune"><div class="fortune-top"><span>✳ TODAY’S OMikuji</span><span id="fortuneDate"></span></div><p class="fortune-label">今日一签 · 不问吉凶，只问本心</p><div class="fortune-result" id="fortuneResult" aria-live="polite">抽一支签，给今天一点不一样的注脚。</div><button class="fortune-button" id="drawFortune" type="button">抽取今日一签 <span>↗</span></button><p class="fortune-foot" id="fortuneFoot">一日一签 · 每天都有新的思考</p></div>
     </section>
 
     <section class="collection section-wrap" id="collection">
@@ -69,5 +80,6 @@
   <footer class="site-footer"><a class="footer-brand" href="#home">鎏霜集</a><span>把日子写下来，把温柔留下来。</span><span>© 2026 · LIU SHUANG JOURNAL</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/suan-s/assets/app.js?v=8"></script>
+  <script src="/suan-s/assets/ginkgo.js?v=1" defer></script>
 </body>
 </html>
