@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/suan-s/assets/style.css?v=12">
   <link rel="stylesheet" href="/suan-s/assets/ginkgo.css?v=2">
   <link rel="icon" type="image/png" href="/suan-s/assets/ginkgo-icon.png?v=1">
-  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=6">
+  <link rel="stylesheet" href="/suan-s/assets/mailbox.css?v=1">
   <link rel="stylesheet" href="/suan-s/assets/leaf-journey.css?v=3">
 </head>
 <body class="ginkgo-edition leaf-journey-edition">
@@ -21,7 +21,7 @@
     <a class="brand journal-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"><small aria-hidden="true">LIU SHUANG JOURNAL</small></a>
     <button class="menu-toggle" id="menuToggle" aria-label="打开导航" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
-      <a href="#home">首页</a><a href="#collection">拾叶成集</a><a class="nav-contact" href="#guestbook">银杏树 ↗</a>
+      <a href="#home">首页</a><a href="#collection">拾叶成集</a><a class="nav-contact" href="#guestbook">秋日信箱 ↗</a>
     </nav>
   </header>
   <main>
@@ -55,64 +55,67 @@
       <div class="collection-toolbar"><div class="filter-tabs" id="categoryFilters"><button class="filter active" data-category="全部">全部篇章</button></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索一段记忆" aria-label="搜索文章"></label></div>
       <div class="article-grid" id="articleGrid"><div class="empty-state"><h3>故事正在整理中</h3><p>很快，这里就会有新的篇章。</p></div></div>
       <div class="collection-foot"><span>END OF THE PAGE, BEGINNING OF A STORY.</span><span>共 <b id="articleCount">02</b> 篇记录（持续更新）</span></div>
-      <div class="journey-section-next"><a class="journey-next" href="#guestbook" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>把叶子带回银杏树</span><span class="journey-arrow" aria-hidden="true">↘</span><small>最后一站 · 留下一点心情</small></a></div>
+      <div class="journey-section-next"><a class="journey-next" href="#guestbook" data-leaf-journey><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>把叶子带去秋日信箱</span><span class="journey-arrow" aria-hidden="true">↘</span><small>最后一站 · 寄一封信</small></a></div>
     </section>
 
 
-    <section class="guestbook section-wrap wish-tree-guestbook" id="guestbook" aria-labelledby="wishTreeHeading">
-      <header class="wish-tree-heading">
-        <p class="journey-chapter"><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>02 · 叶子回到银杏树</span></p><p class="ginkgo-kicker">THE GINKGO WISH TREE · 今日叶语与来访者手记</p>
-        <h2 id="wishTreeHeading">从树上摘走一句话，<span>留下一个故事。</span></h2>
-        <p>轻点银杏树上的任意一处，收下一句给自己的话；也可以写一张纸笺，用红绳把此刻的心情留在枝头。</p>
+    <section class="guestbook section-wrap autumn-post" id="guestbook" aria-labelledby="mailHeading">
+      <header class="mail-heading">
+        <p class="journey-chapter"><img src="/suan-s/assets/ginkgo-leaf.webp" alt="" aria-hidden="true"><span>02 · 叶子来到秋日信箱</span></p>
+        <h2 class="journey-title" id="mailHeading">秋日信箱<span>。</span></h2>
+        <p class="journey-subtitle">AUTUMN POST · 今日叶语与来信</p>
+        <p>带走一片叶子，留下一封信。<br>在秋天的最后一页，和陌生人的心意轻轻相遇。</p>
       </header>
-      <div class="wish-tree-layout">
-        <div class="wish-tree-view">
-          <div class="wish-tree-stage" id="wishTreeStage">
-            <img class="wish-tree-art" src="/suan-s/assets/crayon-branch-tree.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1000" height="1250">
-            <div class="wish-drifting-leaves" id="wishDriftingLeaves" aria-hidden="true"></div>
-            <button class="wish-pick-area" id="wishPickArea" type="button" aria-label="点击银杏树任意位置，摘下一片叶语" title="轻点树上的任何一处"></button>
-            <div class="wish-tree-tags" id="wishTreeTags" aria-label="树枝上挂着的留言纸笺和装饰祝愿"></div>
-          </div>
-          <section class="fortune-card tree-fortune watercolor-fortune" id="dailyFortune" aria-label="今日叶语">
-            <div class="fortune-top"><span>今日一片叶 · 不问吉凶，只问本心</span><span id="fortuneDate"></span></div>
-            <div class="fortune-leaf-note" id="fortuneLeafReceiver">
-              <img src="/suan-s/assets/crayon-fortune-leaf.webp" alt="">
-              <div class="fortune-result" id="fortuneResult" aria-live="polite">轻点树上的任意一处</div>
+      <div class="mail-layout">
+        <div class="mail-scene-column">
+          <figure class="mail-figure">
+            <div class="mail-stage" id="mailStage">
+              <img class="mail-art" src="/suan-s/assets/crayon-autumn-post.webp" alt="戴着米色帽子的小朋友伸手递来银杏叶，旁边有一只红色邮筒。" width="1200" height="800" loading="lazy">
+              <button class="mail-hit mail-child-hit" id="mailReceive" type="button" aria-label="接过小朋友手中的银杏叶" title="点击小朋友的手，接一片叶语"></button>
+              <button class="mail-hit mail-box-hit" id="mailInbox" type="button" aria-label="打开秋日信箱，翻看来信" title="点击红色邮筒，翻看来信"></button>
+              <span class="mail-post-mark" aria-hidden="true">信</span>
+              <span id="mailPalm" class="mail-anchor" aria-hidden="true"></span>
+              <span id="mailSlot" class="mail-anchor" aria-hidden="true"></span>
             </div>
-            <button class="fortune-button" id="drawFortune" type="button">摘一片银杏叶 <span>↗</span></button>
-            <p class="fortune-foot" id="fortuneFoot">一日一语 · 每次轻点，都会有一片叶子飘来。</p>
+            <figcaption class="mail-caption"><span>轻点小手 · 接一片叶</span><span>轻点邮筒 · 读一封信</span></figcaption>
+          </figure>
+          <div class="mail-receipt" id="mailReceipt" role="status" hidden><img src="/suan-s/assets/crayon-envelope.webp" alt=""><span id="mailReceiptText"></span></div>
+          <section class="fortune-card mail-fortune" id="dailyFortune" aria-label="今日叶语">
+            <div class="fortune-top"><span>今日一片叶 · 不问吉凶，只问本心</span><span id="fortuneDate"></span></div>
+            <div class="mail-fortune-leaf" id="fortuneLeafReceiver">
+              <img src="/suan-s/assets/crayon-fortune-leaf.webp" alt="">
+              <div class="fortune-result" id="fortuneResult" aria-live="polite">轻点小朋友的手</div>
+            </div>
+            <button class="fortune-button" id="drawFortune" type="button">接过一片银杏叶 <span>↗</span></button>
+            <p class="fortune-foot" id="fortuneFoot">一日一语 · 一片叶子，一句给自己的话。</p>
           </section>
-          <p class="wish-tree-status" id="wishTreeStatus" role="status">正在寻找树上的故事……</p>
-          <div class="wish-note-reader" id="wishNoteReader" hidden>
-            <button class="wish-note-close" id="wishNoteClose" type="button" aria-label="收起纸笺">×</button>
-            <p id="wishNoteText"></p><small id="wishNoteMeta"></small><button class="wish-preview-remove" id="wishClearPreview" type="button" hidden>取下这张试挂纸笺</button>
-          </div>
         </div>
-        <div class="wish-write-area">
-          <form class="guestbook-form wish-plaque-form" id="guestbookForm">
-            <img class="wish-plaque-art" src="/suan-s/assets/crayon-wish-paper.webp" alt="" loading="lazy" width="700" height="875">
-            <div class="wish-writing">
-              <p class="wish-write-kicker">一张留给你的纸笺</p>
-              <label for="guestName">你的昵称</label>
+        <div class="mail-write-area">
+          <form class="guestbook-form postal-letter" id="guestbookForm">
+            <img class="postal-paper" src="/suan-s/assets/crayon-letter-paper.webp" alt="" loading="lazy">
+            <div class="postal-writing">
+              <p class="postal-salutation">写一封信给秋天。</p>
+              <label for="guestName">落款 / 你的名字</label>
               <input id="guestName" name="name" maxlength="24" placeholder="如何称呼你？" required>
               <label for="guestMessage">想留给这里的话</label>
-              <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="写下一句话，或是一段小小的故事……" required></textarea>
-              <span class="wish-character-count" id="wishCharacterCount">0 / 500</span>
+              <textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="亲爱的陌生人，……" required></textarea>
+              <span class="mail-character-count" id="wishCharacterCount">0 / 500</span>
               <input class="guest-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button class="guestbook-submit wish-submit" type="submit">把纸笺系上树枝 ↗</button>
+              <button class="guestbook-submit mail-submit" type="submit"><img src="/suan-s/assets/crayon-envelope.webp" alt="">折好信，投入邮筒 ↗</button>
             </div>
           </form>
-          <div class="wish-form-foot">
-            <span id="guestStatus" role="status">每一份善意，都值得被认真收下。</span>
-            <button id="wishPreview" class="wish-preview-button" type="button">试挂一下（不发布）</button>
-            <p class="guestbook-privacy">留言公开展示，请勿填写电话、地址等个人隐私信息。</p>
+          <div class="mail-form-foot">
+            <span id="guestStatus" role="status">每一封信，都值得被认真收下。</span>
+            <button id="wishPreview" class="mail-preview-button" type="button">试投一封（不发布）</button>
+            <p class="guestbook-privacy">留言会公开展示，请勿填写个人隐私信息。</p>
           </div>
         </div>
       </div>
-      <details class="guestbook-notes wish-all-notes" id="wishAllNotes">
-        <summary><span>翻看树上的故事</span><span id="guestCount">— 条留言</span></summary>
+      <details class="guestbook-notes mail-notes" id="wishAllNotes">
+        <summary><span><img src="/suan-s/assets/crayon-envelope.webp" alt="">翻看信箱里的来信</span><span id="guestCount">— 封来信</span></summary>
+        <p class="mail-status" id="mailStatus" role="status">正在打开信箱……</p>
         <div id="guestMessages" class="guest-messages" aria-live="polite"><p class="guest-empty">正在翻开来访者的手记……</p></div>
-        <button class="guestbook-more" id="loadMoreGuests" type="button" hidden>查看更多留言 ↓</button>
+        <button class="guestbook-more" id="loadMoreGuests" type="button" hidden>查看更多来信 ↓</button>
       </details>
     </section>
 
@@ -120,9 +123,9 @@
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>把日子写下来，把温柔留下来。</span><span>© 2026 · LIU SHUANG JOURNAL</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/suan-s/assets/app.js?v=14"></script>
+  <script src="/suan-s/assets/app.js?v=15"></script>
   <script src="/suan-s/assets/ginkgo.js?v=2" defer></script>
-  <script src="/suan-s/assets/wish-tree.js?v=6" defer></script>
+  <script src="/suan-s/assets/mailbox.js?v=1" defer></script>
   <script src="/suan-s/assets/leaf-journey.js?v=2" defer></script>
 </body>
 </html>

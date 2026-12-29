@@ -1,0 +1,83 @@
+/* 秋日信箱: the original child's crayon, paper, and a little red postbox. */
+.ginkgo-edition .autumn-post{width:min(1120px,calc(100% - 80px));background:transparent;border-top:1px dashed #ded3c2;padding:65px 0 47px;margin:auto;position:relative}
+.mail-heading{text-align:center;max-width:640px;margin:0 auto 16px;padding:0 12px}
+.mail-heading .journey-chapter{margin-bottom:5px}
+.mail-heading .journey-title{margin-bottom:4px!important}
+.mail-heading .journey-subtitle{margin:0 0 13px}
+.mail-heading>p:last-child{font:13px/1.95 var(--serif);color:#827461;margin:0 auto}
+.mail-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(285px,.85fr);gap:clamp(25px,5vw,75px);align-items:start}
+.mail-scene-column{min-width:0;width:100%}
+.mail-figure{margin:0 0 6px;text-align:center}
+.mail-stage{position:relative;max-width:665px;margin:0 auto;isolation:isolate}
+.mail-art{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain;pointer-events:none}
+.mail-hit{position:absolute;z-index:2;border:0;background:none;margin:0;padding:0;cursor:pointer;touch-action:manipulation;border-radius:20%;transition:background .2s}
+.mail-hit:focus-visible{outline:1px dashed #aa7930;outline-offset:3px}
+.mail-child-hit{left:16%;top:8%;width:40%;height:84%}
+.mail-box-hit{left:57%;top:16%;width:25%;height:76%}
+.mail-anchor{position:absolute;display:block;width:0;height:0;pointer-events:none}
+#mailPalm{left:49.5%;top:35.5%}
+#mailSlot{left:69%;top:40%}
+.mail-stage.is-receiving .mail-art{animation:mail-art-hop .55s ease-in-out both}
+@keyframes mail-art-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+.mail-stage.is-delivered::after{content:"";position:absolute;left:var(--slot-x,76%);top:var(--slot-y,38%);width:21px;height:21px;pointer-events:none;border:2px solid #ce9750;border-radius:50%;transform:translate(-50%,-50%);animation:mail-ring .7s ease-out both}
+@keyframes mail-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+.mail-caption{display:flex;justify-content:space-around;gap:11px;margin:2px 12px 14px;color:#92723e;font:12px/1.5 var(--serif)}
+.mail-caption span{border-bottom:1px dashed #d3b67c;padding:0 2px 3px}
+.ginkgo-edition .mail-fortune{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;max-width:385px;padding:0 10px;margin:13px auto 10px;background:transparent!important;box-shadow:none;border:0;transform:none;text-align:center;backdrop-filter:none}
+.ginkgo-edition .mail-fortune .fortune-top{width:100%;justify-content:center;gap:10px;margin:0 0 3px;color:#a0855d;font-size:10px;letter-spacing:.02em}
+.mail-fortune-leaf{position:relative;width:min(300px,74vw);aspect-ratio:4/3;isolation:isolate;display:grid;place-items:center}
+.mail-fortune-leaf>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-1;pointer-events:none}
+.ginkgo-edition .mail-fortune .fortune-result{position:absolute;inset:17% 18% 39%;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0;padding:0;color:#513b25;font:500 clamp(13px,1.25vw,17px)/1.45 var(--serif);letter-spacing:.015em}
+.mail-fortune .fortune-title{display:block;font:10px/1.5 var(--sans);color:#8b642e;margin-bottom:5px}
+.ginkgo-edition .mail-fortune .fortune-button{border:0;border-bottom:1px dashed #bb9a64;background:none!important;padding:4px 0;color:#886634;font:13px var(--serif);border-radius:0;box-shadow:none;transform:none}
+.mail-fortune .fortune-foot{color:#91806a;font:10px/1.7 var(--sans);margin:6px 0 0;letter-spacing:.02em}
+.mail-write-area{width:100%;max-width:400px;justify-self:center;min-width:0;margin:30px auto 0}
+.ginkgo-edition .postal-letter{position:relative;display:block;isolation:isolate;aspect-ratio:4/5;min-height:425px;width:100%;margin:0;padding:0;background:transparent!important;border:none;box-shadow:none;transform:none;opacity:1}
+.postal-paper{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:-1}
+.postal-writing{position:absolute;inset:12% 12% 9%;display:flex;flex-direction:column;text-align:left}
+.postal-salutation{font:clamp(22px,2.2vw,28px)/1.4 "Ma Shan Zheng",var(--serif);text-align:left;color:#4b3d32;margin:0 0 11px;letter-spacing:.035em}
+.ginkgo-edition .postal-letter label{font:12px/1.45 var(--serif);color:#806347;margin:0 0 3px}
+.ginkgo-edition .postal-letter input:not(.guest-website),.ginkgo-edition .postal-letter textarea{border:0;border-bottom:1px dashed #bba07c;background:none!important;box-shadow:none;border-radius:0;padding:5px 0;margin:0 0 10px;color:#513b2e;font:14px/1.7 var(--serif);width:100%;min-height:0;resize:none}
+.ginkgo-edition .postal-letter textarea{flex:1;min-height:80px;margin-bottom:3px}
+.ginkgo-edition .postal-letter input::placeholder,.ginkgo-edition .postal-letter textarea::placeholder{color:#a6947b}
+.ginkgo-edition .postal-letter input:focus,.ginkgo-edition .postal-letter textarea:focus{border-bottom-color:#a65b3a;outline:none}
+.mail-character-count{font:9px/1.4 var(--sans);align-self:flex-end;color:#9a805e;margin:0 0 7px}
+.ginkgo-edition .mail-submit{display:flex;justify-content:center;align-items:center;gap:8px;align-self:center;background:#ac5d3e;color:#fff8ed;font:12px/1.45 var(--serif);padding:6px 12px;border:1px solid #944a31;border-radius:2px 5px 3px 7px;cursor:pointer;box-shadow:none}
+.ginkgo-edition .mail-submit:hover{background:#8f462e}
+.mail-submit>img{width:27px;height:21px;object-fit:contain}
+.mail-submit:disabled{opacity:.6;cursor:wait}
+.mail-form-foot{text-align:center;margin:13px 4px 0}
+.mail-form-foot #guestStatus{display:block;color:#89744f;font:12px/1.75 var(--serif);margin:0 0 9px}
+.mail-preview-button{padding:4px 2px;border:0;border-bottom:1px dashed #b59b6d;background:none;color:#856539;font:13px/1.4 var(--serif);cursor:pointer}
+.mail-form-foot .guestbook-privacy{font-size:10px;line-height:1.75;color:#a19078;margin:12px 0 0}
+.mail-flight{position:fixed;z-index:1100;pointer-events:none;object-fit:contain;will-change:transform,opacity}
+.mail-receipt[hidden]{display:none}
+.mail-receipt{display:flex;align-items:center;justify-content:center;gap:9px;color:#86693e;font:12px/1.55 var(--serif);margin:14px auto 0;text-align:center}
+.mail-receipt img{width:42px;height:32px;object-fit:contain}
+.mail-notes{max-width:920px;margin:32px auto 0;border-top:1px dashed #d5c6ab;box-shadow:none}
+.mail-notes summary{display:flex;align-items:center;justify-content:space-between;gap:9px;cursor:pointer;padding:14px 3px;border-bottom:1px solid #e5dcc9;color:#795c37;font-size:13px;list-style:none}
+.mail-notes summary::-webkit-details-marker{display:none}
+.mail-notes summary>span:first-child{display:flex;align-items:center;gap:9px}
+.mail-notes summary>span:first-child::before{content:"▸";font-size:11px;color:#b08050}
+.mail-notes[open] summary>span:first-child::before{content:"▾"}
+.mail-notes summary img{width:35px;height:26px;object-fit:contain}
+.mail-notes summary>span:last-child{font:10px var(--sans);color:#a49273}
+.mail-status{font-size:12px;color:#8b775d;margin:15px 2px}
+.ginkgo-edition .mail-notes .guest-note,.ginkgo-edition .mail-notes .guest-note:nth-child(3n){background:#fffdf5;border:1px solid #e4d8bf;border-radius:2px 5px 3px 8px;box-shadow:2px 3px 0 #eee4d2;color:#5d4836}
+.ginkgo-edition .mail-notes .guest-note p{color:#5d4836;font-size:13px}
+.mail-notes .guestbook-more{color:#926534;border-bottom-color:#bba078}
+@media(max-width:850px){
+ .ginkgo-edition .autumn-post{width:calc(100% - 42px);padding:46px 0 37px}
+ .mail-layout{grid-template-columns:1fr;gap:23px}
+ .mail-figure{max-width:540px;margin:auto}
+ .mail-write-area{width:min(100%,380px);margin-top:0}
+ .mail-caption{font-size:11px}
+ .mail-heading>p:last-child{font-size:12px}
+ .ginkgo-edition .postal-letter input:not(.guest-website),.ginkgo-edition .postal-letter textarea{font-size:16px}
+ .ginkgo-edition .mail-fortune .fortune-result{font-size:15px}
+ .mail-notes .guest-messages{grid-template-columns:1fr}
+}
+@media(max-width:365px){.ginkgo-edition .postal-letter{min-height:390px}.postal-writing{inset:12% 10% 8%}.ginkgo-edition .mail-fortune .fortune-result{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mail-stage.is-receiving .mail-art,.mail-stage.is-delivered::after{animation:none!important}}
+.mail-post-mark{position:absolute;left:69%;top:51%;transform:translate(-50%,-50%) rotate(-2deg);font:clamp(14px,2vw,25px)/1 "Ma Shan Zheng",var(--serif);color:#5a4133;z-index:1;pointer-events:none}
+.mail-receipt{margin:4px auto 7px}
