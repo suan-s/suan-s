@@ -7,7 +7,7 @@
   if(!stage||!layer||!form||!messages)return;
   /* The coordinates follow actual illustrated branch forks, not arbitrary points. */
   const anchors=[
-    [77,64,-5],[20,57,7],[33,34,-6],[57,46,4],[74,24,-4],[89,57,6]
+    [72,66,-5],[20,59,7],[33,38,-6],[55,52,4],[72,38,-4],[88,64,6]
   ];
   let transient=null, flying=false, queuedRefresh=false, activeFlight=null, motionToken=0;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -174,4 +174,60 @@
  window.addEventListener("journal:fortune-request",()=>choose(leaves[Math.floor(Math.random()*leaves.length)]));
  window.addEventListener("journal:fortune-revealed",sync);
  sync();
+})();
+
+/* A few individual crayon leaves fall naturally whenever the tree is in view. */
+(() => {
+ const stage=document.getElementById("wishTreeStage");
+ const layer=document.getElementById("wishDriftingLeaves");
+ if(!stage||!layer||!Element.prototype.animate)return;
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const particles=new Set();
+ let inView=false,ticker=null,resizeTimer;
+ const random=(a,b)=>a+Math.random()*(b-a);
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ function clearLeaf(el){
+   el.getAnimations?.().forEach(a=>a.cancel());el.remove();particles.delete(el);
+ }
+ function fall(delay=0){
+   if(!inView||reduce.matches||document.hidden||particles.size>=12)return;
+   const w=stage.clientWidth,h=stage.clientHeight;
+   if(w<100||h<80)return;
+   const size=random(21,43)*(w<450?.73:1),x=random(.09,.91)*w,y=random(.12,.42)*h;
+   const endX=clamp(x+random(-.21,.21)*w,5,w-size-5),endY=h-random(15,45)-size*.4;
+   const dx=endX-x,dy=endY-y,spin=random(180,420)*(Math.random()<.5?-1:1);
+   const r=random(-75,75),sway=random(13,33)*(Math.random()<.5?-1:1);
+   const el=document.createElement("img");el.className="wish-drifting-leaf";el.alt="";el.src="/suan-s/assets/wish-leaf-v2.webp";el.style.width=size+"px";el.style.height=size+"px";el.style.left=x+"px";el.style.top=y+"px";el.style.opacity="0";
+   el.style.filter="hue-rotate("+random(-13,12)+"deg) saturate("+random(.78,1.14)+") drop-shadow(0 1px 1px #a7772f30)";
+   layer.append(el);particles.add(el);
+   const pose=(x,y,r,s)=>"translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";
+   const finalPose=pose(dx,dy,r+spin,.82);
+   const animation=el.animate([
+    {transform:pose(0,0,r,.88),opacity:0},
+    {transform:pose(dx*.14+sway,dy*.12,r+spin*.12,1),opacity:.93,offset:.14},
+    {transform:pose(dx*.34-sway,dy*.33,r+spin*.32,1.02),opacity:1,offset:.35},
+    {transform:pose(dx*.58+sway,dy*.59,r+spin*.58,.94),opacity:.96,offset:.60},
+    {transform:pose(dx*.82-sway*.6,dy*.84,r+spin*.84,.87),opacity:.90,offset:.85},
+    {transform:finalPose,opacity:.86}
+   ],{duration:random(5000,7800),delay,easing:"linear",fill:"forwards"});
+   animation.onfinish=()=>{
+     if(!particles.has(el))return;
+     el.style.transform=finalPose;el.style.opacity=".86";
+     const fade=el.animate([{opacity:.86},{opacity:.75,offset:.7},{opacity:0}],{duration:random(2200,4500),fill:"forwards"});
+     fade.onfinish=()=>clearLeaf(el);
+   };
+ }
+ function stop(){clearInterval(ticker);ticker=null;Array.from(particles).forEach(clearLeaf);}
+ function start(){
+   if(ticker||!inView||reduce.matches||document.hidden)return;
+   fall();fall(800);fall(1800);
+   ticker=setInterval(()=>fall(),1900);
+ }
+ function update(){if(inView&&!reduce.matches&&!document.hidden)start();else stop();}
+ if("IntersectionObserver" in window){
+  new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;update();},{threshold:.12}).observe(stage);
+ }else{inView=true;update();}
+ document.addEventListener("visibilitychange",update);
+ reduce.addEventListener?.("change",update);
+ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{stop();update();},200)},{passive:true});
 })();

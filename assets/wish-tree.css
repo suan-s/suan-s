@@ -9,7 +9,7 @@
 .wish-tree-stage{position:relative;width:100%;isolation:isolate}
 .wish-tree-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .wish-tree-tags{position:absolute;inset:0;pointer-events:none;z-index:2}
-.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-plaque.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
+.wish-tag{display:block;position:absolute;left:var(--x);top:var(--y);width:var(--tag-width,13.4%);aspect-ratio:4/5;background:transparent url("./wish-plaque-v2.webp") center/100% 100% no-repeat;border:0;box-shadow:none;margin:0;padding:0;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% 2%;cursor:pointer;pointer-events:auto;color:#4f3826;filter:drop-shadow(1px 3px 1px rgba(90,53,17,.10));transition:filter .2s}
 .wish-tag:hover,.wish-tag:focus-visible{filter:drop-shadow(1px 4px 2px rgba(90,53,17,.22));outline:1px dashed #aa7930;outline-offset:2px}
 .wish-tag-content{position:absolute;inset:32% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;gap:3px;line-height:1.25}
 .wish-tag-summary{font:500 clamp(9px,.85vw,13px)/1.45 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all;max-width:100%}
@@ -115,3 +115,22 @@
  .wish-fortune-leaf{width:44px}
 }
 @media(prefers-reduced-motion:reduce){.wish-fortune-leaf,.wish-fortune-leaf img,.fortune-leaf-receiver{transition:none!important}}
+
+/* Re-drawn, wobbly handmade wooden tags, and separate drifting ginkgo leaves. */
+.wish-drifting-leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.wish-drifting-leaf{position:absolute;display:block;pointer-events:none;object-fit:contain;will-change:transform;filter:drop-shadow(0 1px 1px rgba(119,83,30,.15))}
+.wish-tag{filter:drop-shadow(1px 2px 1px rgba(100,63,20,.12))}
+.wish-tag:hover,.wish-tag:focus-visible{filter:drop-shadow(1px 3px 2px rgba(100,63,20,.2))}
+.wish-fortune-leaf{background:radial-gradient(ellipse,rgba(255,253,241,.82),rgba(255,250,224,.3) 55%,transparent 72%)}
+@media(prefers-reduced-motion:reduce){.wish-drifting-leaves{display:none}}
+
+/* The new plaque has a taller hand-tied red cord and softer rounded corners. */
+.wish-writing{inset:36% 10% 8%}
+.wish-tag-content{inset:40% 12% 8%}
+.wish-fortune-leaf::after{opacity:.46}
+.wish-fortune-leaf:hover::after,.wish-fortune-leaf:focus-visible::after{opacity:1}
+@media(max-width:900px){
+ .wish-writing{inset:35.5% 10% 7%}
+ .wish-tag-content{inset:39% 11% 8%}
+}
+@media(max-width:365px){.wish-writing{inset:35% 9% 6%}.wish-tag-content{inset:39% 9% 7%}}

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/suan-s/assets/style.css?v=12">
   <link rel="stylesheet" href="/suan-s/assets/ginkgo.css?v=2">
   <link rel="icon" type="image/png" href="/suan-s/assets/ginkgo-icon.png?v=1">
-  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=2">
+  <link rel="stylesheet" href="/suan-s/assets/wish-tree.css?v=3">
 </head>
 <body class="ginkgo-edition">
   <div class="grain" aria-hidden="true"></div>
@@ -83,16 +83,17 @@
       <div class="wish-tree-layout">
         <div class="wish-tree-view">
           <div class="wish-tree-stage" id="wishTreeStage">
-            <img class="wish-tree-art" src="/suan-s/assets/wish-tree.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1250" height="938">
+            <img class="wish-tree-art" src="/suan-s/assets/wish-tree-v2.webp" alt="一棵枝叶繁茂的金黄色手绘银杏树" loading="lazy" width="1250" height="938">
+            <div class="wish-drifting-leaves" id="wishDriftingLeaves" aria-hidden="true"></div>
             <div class="wish-tree-fortune-leaves" aria-label="今天可以摘取的银杏叶">
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:22%;--leaf-y:29%;--leaf-turn:-21deg" aria-label="摘取左侧银杏叶"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""></button>
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:54%;--leaf-y:13%;--leaf-turn:9deg" aria-label="摘取树冠上的银杏叶"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""></button>
-              <button class="wish-fortune-leaf" type="button" style="--leaf-x:85%;--leaf-y:37%;--leaf-turn:32deg" aria-label="摘取右侧银杏叶"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""></button>
+              <button class="wish-fortune-leaf" type="button" style="--leaf-x:21%;--leaf-y:24%;--leaf-turn:-21deg" aria-label="摘取左侧银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
+              <button class="wish-fortune-leaf" type="button" style="--leaf-x:52%;--leaf-y:15%;--leaf-turn:9deg" aria-label="摘取树冠上的银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
+              <button class="wish-fortune-leaf" type="button" style="--leaf-x:85%;--leaf-y:37%;--leaf-turn:32deg" aria-label="摘取右侧银杏叶"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></button>
             </div>
             <div class="wish-tree-tags" id="wishTreeTags" aria-label="树枝上挂着的留言木牌"></div>
           </div>
           <section class="fortune-card tree-fortune" id="dailyFortune" aria-label="今日一片叶">
-            <div class="fortune-leaf-receiver" id="fortuneLeafReceiver" aria-hidden="true"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""></div>
+            <div class="fortune-leaf-receiver" id="fortuneLeafReceiver" aria-hidden="true"><img src="/suan-s/assets/wish-leaf-v2.webp" alt=""></div>
             <div class="fortune-slip-copy">
               <div class="fortune-top"><span>今日一片叶 · 不问吉凶，只问本心</span><span id="fortuneDate"></span></div>
               <div class="fortune-result" id="fortuneResult" aria-live="polite">在树上轻轻摘一片金色银杏叶，它会送你一句话。</div>
@@ -108,7 +109,7 @@
         </div>
         <div class="wish-write-area">
           <form class="guestbook-form wish-plaque-form" id="guestbookForm">
-            <img class="wish-plaque-art" src="/suan-s/assets/wish-plaque.webp" alt="" loading="lazy" width="700" height="875">
+            <img class="wish-plaque-art" src="/suan-s/assets/wish-plaque-v2.webp" alt="" loading="lazy" width="700" height="875">
             <div class="wish-writing">
               <p class="wish-write-kicker">一块留给你的木牌</p>
               <label for="guestName">你的昵称</label>
@@ -140,6 +141,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/suan-s/assets/app.js?v=10"></script>
   <script src="/suan-s/assets/ginkgo.js?v=1" defer></script>
-  <script src="/suan-s/assets/wish-tree.js?v=2" defer></script>
+  <script src="/suan-s/assets/wish-tree.js?v=3" defer></script>
 </body>
 </html>
