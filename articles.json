@@ -56,75 +56,67 @@
     "seriesIndex": 1
   },
   {
-    "title": "金陵故梦 · 02",
+    "title": "金陵故梦（二）｜学生会是一场盛大而徒劳的燃烧",
     "summary": "",
     "category": "金陵故梦",
     "url": "https://mp.weixin.qq.com/s/nMSDyLSRDpIAkhGiZTj19g",
     "cover": "/suan-s/assets/crayon-series-08.webp",
-    "seriesIndex": 2,
-    "titlePending": true
+    "seriesIndex": 2
   },
   {
-    "title": "金陵故梦 · 03",
+    "title": "金陵故梦（三）｜心理中心是一盏向内点亮的灯",
     "summary": "",
     "category": "金陵故梦",
     "url": "https://mp.weixin.qq.com/s/9-u6vI5FzflJ_Pi7bwo06Q",
     "cover": "/suan-s/assets/crayon-series-09.webp",
-    "seriesIndex": 3,
-    "titlePending": true
+    "seriesIndex": 3
   },
   {
-    "title": "金陵故梦 · 04",
+    "title": "金陵故梦（四）｜我的三年法学朝圣路",
     "summary": "",
     "category": "金陵故梦",
     "url": "https://mp.weixin.qq.com/s/3mQWyXIZi70FlliVztKLmQ",
     "cover": "/suan-s/assets/crayon-series-10.webp",
-    "seriesIndex": 4,
-    "titlePending": true
+    "seriesIndex": 4
   },
   {
-    "title": "金陵故梦 · 05",
+    "title": "金陵故梦（五）——银杏落时，我的考研季",
     "summary": "",
     "category": "金陵故梦",
     "url": "https://mp.weixin.qq.com/s/il8ywdRAP9GyCK9CqRGC7A",
     "cover": "/suan-s/assets/crayon-series-11.webp",
-    "seriesIndex": 5,
-    "titlePending": true
+    "seriesIndex": 5
   },
   {
-    "title": "金陵故梦 · 06",
+    "title": "金陵故梦（六）｜致谢",
     "summary": "",
     "category": "金陵故梦",
     "url": "https://mp.weixin.qq.com/s/jmuPPIuEypLaL3VTdtUMbg",
     "cover": "/suan-s/assets/crayon-series-12.webp",
-    "seriesIndex": 6,
-    "titlePending": true
+    "seriesIndex": 6
   },
   {
-    "title": "旅行日记 · 01",
+    "title": "旅行日记｜木棉花开满城红，我在潮州做了一场千年旧梦",
     "summary": "",
     "category": "旅行日记",
     "url": "https://mp.weixin.qq.com/s/mnSQ1f9DFdyvdgoNpzL_6A",
     "cover": "/suan-s/assets/crayon-series-13.webp",
-    "seriesIndex": 1,
-    "titlePending": true
+    "seriesIndex": 1
   },
   {
-    "title": "旅行日记 · 02",
+    "title": "旅行日记｜潮汐漫过诗意的纹路，来自东山岛的治愈手记",
     "summary": "",
     "category": "旅行日记",
     "url": "https://mp.weixin.qq.com/s/TDTYVGckTEzO8vFZS83kew",
     "cover": "/suan-s/assets/crayon-series-14.webp",
-    "seriesIndex": 2,
-    "titlePending": true
+    "seriesIndex": 2
   },
   {
-    "title": "旅行日记 · 03",
+    "title": "旅行日记｜在福清，看见山海，也看见沉浮",
     "summary": "",
     "category": "旅行日记",
     "url": "https://mp.weixin.qq.com/s/FSj4wOCoSFhQeFZbH51sNA",
     "cover": "/suan-s/assets/crayon-series-15.webp",
-    "seriesIndex": 3,
-    "titlePending": true
+    "seriesIndex": 3
   }
 ]
