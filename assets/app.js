@@ -38,38 +38,170 @@ menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("op
 mainNav.addEventListener("click",e=>{if(e.target.closest("a")){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";}});
 fetch("./articles.json?v=24").then(r=>{if(!r.ok)throw Error("data");return r.json();}).then(data=>{articles=Array.isArray(data)?data:[];renderFilters();renderArticles();}).catch(()=>{renderFilters();renderArticles();});
 
-// Daily philosophical fortune: one stable draw per local calendar day.
+// Daily song fragment: short attributed selections, stable for each local calendar day.
 const fortuneTexts=[
-["留白","有些空白，不必急着用别人的期待填满。"],
-["长大","长大以后，我开始学着替自己说话。"],
-["归途","走远才知道，故乡也会被偷偷带在身上。"],
-["取舍","为自己选择一次，也要容得下有人不理解。"],
-["自洽","比起处处周全，我更想活得心里踏实。"],
-["此刻","买菜路上吹过的风，也值得写进日记。"],
-["回声","写下今日的困惑，也是给未来的自己留封信。"],
-["慢一点","赶路的人，也有停下来发呆的权利。"],
-["变化","曾经保护自己的习惯，未必适合现在的我。"],
-["边界","拒绝不属于自己的事，不是辜负责任。"],
-["相遇","偶然同行过的几步，未必比长久的约定轻。"],
-["耐心","路上的树很久才绿一次，人又何必匆忙。"],
-["勇气","若体面要靠沉默换来，那就不必太体面。"],
-["专注","想写的时候就写，不必等日子足够值得写。"],
-["告别","后来想起一段旧事，也许只剩那天的风。"],
-["平常","最想记住的，常常是没什么特别的一天。"],
-["选择","到了某个年纪，不等于有了某种义务。"],
-["家乡","听见熟悉的口音，才发觉自己已经走了很远。"],
-["完整","人可以有许多缺点，依旧值得被认真对待。"],
-["时间","小时候盼着长大，如今想慢慢认识自己。"],
-["远方","新疆的风很大，吹开了我对远方的想象。"],
-["答案","我不是一道选择题，也不必只有一个答案。"],
-["丰盛","一顿热饭、一条旧路，也是日子的丰盛。"],
-["松弛","今天没有完成什么，也值得好好吃顿饭。"],
-["同行","并肩走不等于走成一个人，各自有路也好。"],
-["方向","别让别人的时间表，替自己决定下一站。"],
-["遗憾","没走过的路，不一定比脚下这条更好。"],
-["诚实","先承认我不愿意，才能知道自己想要什么。"],
-["等待","想念可以留在原地，人还是要继续赶路。"],
-["秋日","银杏落下的下午，我只想把秋天记下来。"]
+ {
+  "artist": "张悬",
+  "song": "关于我爱你",
+  "lines": [
+   "我失去的",
+   "都是人生"
+  ],
+  "source": "https://music-tw.line.me/track/1000142001"
+ },
+ {
+  "artist": "陈绮贞",
+  "song": "鱼",
+  "lines": [
+   "我摘下",
+   "一片叶子"
+  ],
+  "source": "https://music-tw.line.me/track/1047253020"
+ },
+ {
+  "artist": "卢广仲",
+  "song": "鱼仔",
+  "lines": [
+   "花在风中",
+   "摇来摇去"
+  ],
+  "source": "https://www.youtube.com/watch?v=ybfWYpYhTQQ"
+ },
+ {
+  "artist": "方大同",
+  "song": "特别的人",
+  "lines": [
+   "不求计分的",
+   "平等"
+  ],
+  "source": "https://music.douyin.com/qishui/share/track?auto_play_bgm=1&track_id=6918195036836349953"
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "任我行",
+  "lines": [
+   "山野",
+   "都有雾灯"
+  ],
+  "source": "https://music-tw.line.me/track/1049073004"
+ },
+ {
+  "artist": "陈粒",
+  "song": "当我在这里",
+  "lines": [
+   "以手编织着",
+   "时光"
+  ],
+  "source": "https://music-tw.line.me/track/1304372001"
+ },
+ {
+  "artist": "王菲",
+  "song": "红豆",
+  "lines": [
+   "相聚离开",
+   "都有时候"
+  ],
+  "source": "https://www.youtube.com/watch?v=5wmfXve11rM"
+ },
+ {
+  "artist": "赵雷",
+  "song": "我记得",
+  "lines": [
+   "时空是个",
+   "圆圈"
+  ],
+  "source": "https://music-tw.line.me/track/7578951012"
+ },
+ {
+  "artist": "Gareth.T / Jessica",
+  "song": "雪不完的浪漫",
+  "lines": [
+   "几片落叶",
+   "扮雪花"
+  ],
+  "source": "https://www.joox.com/hk/single/EZyLFgnkJRPAC6A5LAmr%2Bg%3D%3D"
+ },
+ {
+  "artist": "张悬",
+  "song": "喜欢",
+  "lines": [
+   "人事已非",
+   "的景色里"
+  ],
+  "source": "https://music-tw.line.me/track/1001084003"
+ },
+ {
+  "artist": "陈绮贞",
+  "song": "旅行的意义",
+  "lines": [
+   "每一道",
+   "短暂的光阴"
+  ],
+  "source": "https://music-tw.line.me/track/1047253022"
+ },
+ {
+  "artist": "卢广仲",
+  "song": "刻在我心底的名字",
+  "lines": [
+   "我住在",
+   "想你的城市"
+  ],
+  "source": "https://music-tw.line.me/track/2657252001"
+ },
+ {
+  "artist": "方大同",
+  "song": "三人游",
+  "lines": [
+   "这样",
+   "就已足够了"
+  ],
+  "source": "https://music-tw.line.me/track/1028450007"
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "沙龙",
+  "lines": [
+   "其实人生",
+   "并非虚耗"
+  ],
+  "source": "https://music-tw.line.me/track/1011864002"
+ },
+ {
+  "artist": "陈粒",
+  "song": "小半",
+  "lines": [
+   "我的心",
+   "借了你的光"
+  ],
+  "source": "https://www.youtube.com/watch?v=22PF83zIW0k"
+ },
+ {
+  "artist": "王菲",
+  "song": "爱与痛的边缘",
+  "lines": [
+   "我有",
+   "我的尊严"
+  ],
+  "source": "https://music-tw.line.me/track/1013020009"
+ },
+ {
+  "artist": "赵雷",
+  "song": "成都",
+  "lines": [
+   "分别总是",
+   "在九月"
+  ],
+  "source": "https://music-tw.line.me/track/7578951005"
+ },
+ {
+  "artist": "Gareth.T",
+  "song": "遇上你之前的我",
+  "lines": [
+   "何谓寂寞",
+   "漂泊"
+  ],
+  "source": "https://www.joox.com/mo/single/oCykrFaZr9uRjnBrAK4dMg%3D%3D"
+ }
 ];
 const exchangeMode=document.body.classList.contains("exchange-edition");
 const fortuneResult=document.getElementById("fortuneResult");
@@ -78,18 +210,22 @@ const fortuneButton=document.getElementById("drawFortune");
 const fortuneFoot=document.getElementById("fortuneFoot");
 function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function dayHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function readFortune(){try{return localStorage.getItem("liuShuangFortune");}catch{return null;}}
+function readFortune(){try{return localStorage.getItem("liuShuangSongLeafV1");}catch{return null;}}
 function drawDailyFortune(){
  const day=localDayKey(),saved=readFortune(),sameDay=saved?.startsWith(day+"|");fortuneDate.textContent=day.replaceAll("-",".");
- let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang")%fortuneTexts.length;
- if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang")%fortuneTexts.length;
- try{if(!sameDay)localStorage.setItem("liuShuangFortune",day+"|"+pick);}catch{}
- const [title,words]=fortuneTexts[pick];fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
- const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语 · "+title;
+ let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang-song-leaf-v1")%fortuneTexts.length;
+ if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang-song-leaf-v1")%fortuneTexts.length;
+ try{if(saved!==day+"|"+pick)localStorage.setItem("liuShuangSongLeafV1",day+"|"+pick);}catch{}
+ const song=fortuneTexts[pick],words=song.lines.join("");fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
+ const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语";
  const outsideTheme=document.getElementById("fortuneTheme");
- if(outsideTheme){outsideTheme.textContent="今日叶语 · "+title;fortuneResult.replaceChildren(document.createTextNode(words));}
- else fortuneResult.replaceChildren(label,document.createTextNode(words));
- fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent=exchangeMode?"再拾一片叶子":"再接一片叶子";fortuneButton.disabled=false;fortuneFoot.textContent=outsideTheme?"今天，只拾这一片。":"今天的叶语不会改变，愿它陪你度过今天。";
+ if(outsideTheme){
+  outsideTheme.textContent="今日叶语";fortuneResult.replaceChildren();fortuneResult.classList.add("song-leaf-result");
+  const spoken=document.createElement("span");spoken.className="leaf-song-sr";spoken.textContent=words;fortuneResult.append(spoken);
+  song.lines.forEach((line,i)=>{const row=document.createElement("span");row.className="leaf-song-line";row.setAttribute("aria-hidden","true");for(const char of Array.from(line)){const glyph=document.createElement("span");glyph.className="leaf-song-char";glyph.textContent=char;row.append(glyph);}fortuneResult.append(row);});
+ }else fortuneResult.replaceChildren(label,document.createTextNode(words));
+ fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent=exchangeMode?"再拾一片叶子":"再接一片叶子";fortuneButton.disabled=false;
+ const source=document.createElement("a");source.className="leaf-song-credit";source.href=song.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="— "+song.artist+"《"+song.song+"》";source.setAttribute("aria-label",song.artist+"《"+song.song+"》摘句来源（新窗口）");fortuneFoot.replaceChildren(source);
  document.getElementById("dailyFortune")?.classList.add("has-fortune");
  window.dispatchEvent(new CustomEvent("journal:fortune-revealed"));
 }

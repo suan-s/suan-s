@@ -51,3 +51,22 @@
  .picturebook-edition .leaf-reading .mail-fortune-leaf{width:min(100%,max(238px,66svh))}
 }
 @media(prefers-reduced-motion:reduce){.picturebook-edition .leaf-reading .fortune-reveal{animation:none}}
+
+/* A short song fragment, hand-lettered instead of typeset. The generous leaf-safe area stays unchanged. */
+@font-face{font-family:'Leaf Long Cang';src:url('/suan-s/assets/fonts/leaf-longcang.woff') format('woff');font-display:swap;font-style:normal;font-weight:400}
+.picturebook-edition .leaf-reading .song-leaf-result{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;
+ font-family:'Leaf Long Cang',var(--notebook-font);font-weight:400;font-size:clamp(21px,7.7cqw,30px);line-height:1.19;
+ color:#493522;letter-spacing:-.025em;text-shadow:.16px .16px 0 #62472880;overflow:visible;
+}
+.leaf-song-line{display:flex;align-items:baseline;justify-content:center;max-width:100%;white-space:nowrap;transform:rotate(-1.9deg) translateX(-.13em)}
+.leaf-song-line+ .leaf-song-line{transform:rotate(1deg) translateX(.18em);font-size:1.035em}
+.leaf-song-char{display:inline-block;transform:translateY(-.035em) rotate(-1.2deg)}
+.leaf-song-char:nth-child(3n+2){transform:translateY(.045em) rotate(1.7deg);font-size:.96em}
+.leaf-song-char:nth-child(3n){transform:translateY(-.045em) rotate(-.8deg);font-size:1.035em}
+.leaf-song-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.picturebook-edition .leaf-reading .fortune-foot{font-size:13px;line-height:1.6;margin:4px auto 7px;max-width:95%;text-wrap:balance}
+.leaf-song-credit{color:#8b7353;text-decoration:none;font-weight:400;overflow-wrap:anywhere}
+.leaf-song-credit:hover,.leaf-song-credit:focus-visible{color:#775c3c;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+@media(max-width:370px){.picturebook-edition .leaf-reading .song-leaf-result{font-size:clamp(19px,7.6cqw,28px)}}
+@media(max-height:540px){.picturebook-edition .leaf-reading .song-leaf-result{font-size:clamp(17px,7.5cqw,26px)}}
