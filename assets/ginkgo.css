@@ -83,3 +83,8 @@
 .ginkgo-intro h1 .journal-wordmark{width:clamp(210px,19vw,275px);margin:auto}
 .ginkgo-edition .journal-footer-brand .journal-wordmark{width:90px}
 @media(max-width:760px){.ginkgo-edition .journal-brand .journal-wordmark{width:114px}.ginkgo-edition .journal-brand small{font-size:6.5px}.ginkgo-intro h1 .journal-wordmark{width:210px}}
+
+/* A softly staggered crayon masthead, with the name's poetic origin. */
+.ginkgo-intro .journal-motto span{display:inline-block;white-space:nowrap}
+.ginkgo-intro h1 .journal-wordmark{width:clamp(220px,21vw,295px)}
+@media(max-width:760px){.ginkgo-intro h1 .journal-wordmark{width:min(230px,82vw)}}
