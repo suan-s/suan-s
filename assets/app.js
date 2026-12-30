@@ -41,166 +41,576 @@ fetch("./articles.json?v=24").then(r=>{if(!r.ok)throw Error("data");return r.jso
 // Daily song fragment: short attributed selections, stable for each local calendar day.
 const fortuneTexts=[
  {
-  "artist": "张悬",
-  "song": "关于我爱你",
+  "artist": "陈绮贞",
+  "song": "旅行的意义",
+  "text": "你离开我，就是旅行的意义。",
   "lines": [
-   "我失去的",
-   "都是人生"
-  ],
-  "source": "https://music-tw.line.me/track/1000142001"
+   "你离开我，",
+   "就是旅行的意义。"
+  ]
+ },
+ {
+  "artist": "陈绮贞",
+  "song": "",
+  "text": "那些下午你决定要走，一无所有，只能留给你雨水一盒。",
+  "lines": [
+   "那些下午你决定要走，",
+   "一无所有，",
+   "只能留给你雨水一盒。"
+  ]
  },
  {
   "artist": "陈绮贞",
   "song": "鱼",
+  "text": "带不走的丢不掉的，让大雨侵蚀吧。",
   "lines": [
-   "我摘下",
-   "一片叶子"
-  ],
-  "source": "https://music-tw.line.me/track/1047253020"
- },
- {
-  "artist": "卢广仲",
-  "song": "鱼仔",
-  "lines": [
-   "花在风中",
-   "摇来摇去"
-  ],
-  "source": "https://www.youtube.com/watch?v=ybfWYpYhTQQ"
- },
- {
-  "artist": "方大同",
-  "song": "特别的人",
-  "lines": [
-   "不求计分的",
-   "平等"
-  ],
-  "source": "https://music.douyin.com/qishui/share/track?auto_play_bgm=1&track_id=6918195036836349953"
- },
- {
-  "artist": "陈奕迅",
-  "song": "任我行",
-  "lines": [
-   "山野",
-   "都有雾灯"
-  ],
-  "source": "https://music-tw.line.me/track/1049073004"
- },
- {
-  "artist": "陈粒",
-  "song": "当我在这里",
-  "lines": [
-   "以手编织着",
-   "时光"
-  ],
-  "source": "https://music-tw.line.me/track/1304372001"
- },
- {
-  "artist": "王菲",
-  "song": "红豆",
-  "lines": [
-   "相聚离开",
-   "都有时候"
-  ],
-  "source": "https://www.youtube.com/watch?v=5wmfXve11rM"
- },
- {
-  "artist": "赵雷",
-  "song": "我记得",
-  "lines": [
-   "时空是个",
-   "圆圈"
-  ],
-  "source": "https://music-tw.line.me/track/7578951012"
- },
- {
-  "artist": "Gareth.T / Jessica",
-  "song": "雪不完的浪漫",
-  "lines": [
-   "几片落叶",
-   "扮雪花"
-  ],
-  "source": "https://www.joox.com/hk/single/EZyLFgnkJRPAC6A5LAmr%2Bg%3D%3D"
- },
- {
-  "artist": "张悬",
-  "song": "喜欢",
-  "lines": [
-   "人事已非",
-   "的景色里"
-  ],
-  "source": "https://music-tw.line.me/track/1001084003"
+   "带不走的丢不掉的，",
+   "让大雨侵蚀吧。"
+  ]
  },
  {
   "artist": "陈绮贞",
-  "song": "旅行的意义",
+  "song": "鱼",
+  "text": "如果有一个世界浑浊得不像话，我会疯狂的爱上。",
   "lines": [
-   "每一道",
-   "短暂的光阴"
-  ],
-  "source": "https://music-tw.line.me/track/1047253022"
+   "如果有一个世界",
+   "浑浊得不像话，",
+   "我会疯狂的爱上。"
+  ]
  },
  {
-  "artist": "卢广仲",
-  "song": "刻在我心底的名字",
+  "artist": "郑宜农",
+  "song": "",
+  "text": "你的伤是金黄色的，如果有光透进窗里就能看见，像飞舞的棉絮，我想和这样的你跳舞好吗，我们能短暂的笑得像个奇迹。",
   "lines": [
-   "我住在",
-   "想你的城市"
-  ],
-  "source": "https://music-tw.line.me/track/2657252001"
+   "你的伤是金黄色的，",
+   "如果有光透进窗里",
+   "就能看见，像飞舞的棉絮，",
+   "我想和这样的你",
+   "跳舞好吗，我们能",
+   "短暂的笑得像个奇迹。"
+  ]
  },
  {
-  "artist": "方大同",
-  "song": "三人游",
+  "artist": "郑宜农",
+  "song": "",
+  "text": "不必再去想怎么进去这世界，因为你就是，你就是我生命的庆典。",
   "lines": [
-   "这样",
-   "就已足够了"
-  ],
-  "source": "https://music-tw.line.me/track/1028450007"
+   "不必再去想",
+   "怎么进去这世界，",
+   "因为你就是，",
+   "你就是我生命的庆典。"
+  ]
+ },
+ {
+  "artist": "郑宜农",
+  "song": "",
+  "text": "人以及万物存活的初衷，都是深深的深深的深深的冀盼。",
+  "lines": [
+   "人以及万物存活的初衷，",
+   "都是深深的深深的",
+   "深深的冀盼。"
+  ]
+ },
+ {
+  "artist": "郑宜农",
+  "song": "",
+  "text": "或许我从来没有变成一个大人，但我想牵你的手。",
+  "lines": [
+   "或许我从来没有",
+   "变成一个大人，",
+   "但我想牵你的手。"
+  ]
+ },
+ {
+  "artist": "郑宜农",
+  "song": "",
+  "text": "眼泪是一颗将死去的星星，它的诞生只为变碎片。",
+  "lines": [
+   "眼泪是一颗",
+   "将死去的星星，",
+   "它的诞生只为变碎片。"
+  ]
+ },
+ {
+  "artist": "张悬（安溥）",
+  "song": "关于我爱你",
+  "text": "我拥有的都是侥幸啊，我失去的都是人生。",
+  "lines": [
+   "我拥有的",
+   "都是侥幸啊，",
+   "我失去的都是人生。"
+  ]
+ },
+ {
+  "artist": "张悬（安溥）",
+  "song": "",
+  "text": "深深的话要浅浅地说，长长的路要挥霍地走，大大的世界要率真地感受，会痛的伤口要轻轻地揉。",
+  "lines": [
+   "深深的话要浅浅地说，",
+   "长长的路要挥霍地走，",
+   "大大的世界要率真地感受，",
+   "会痛的伤口要轻轻地揉。"
+  ]
+ },
+ {
+  "artist": "张悬（安溥）",
+  "song": "",
+  "text": "你经过了我吧，就带我走吧，你懂不懂你懂不懂。",
+  "lines": [
+   "你经过了我吧，",
+   "就带我走吧，",
+   "你懂不懂你懂不懂。"
+  ]
  },
  {
   "artist": "陈奕迅",
   "song": "沙龙",
+  "text": "拍下过，记住过，好过拥有。",
+  "lines": [
+   "拍下过，记住过，",
+   "好过拥有。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "我们万岁",
+  "text": "常为碎事而庆祝。",
+  "lines": [
+   "常为碎事而庆祝。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "沙龙",
+  "text": "其实人生并非虚耗。",
   "lines": [
    "其实人生",
-   "并非虚耗"
-  ],
-  "source": "https://music-tw.line.me/track/1011864002"
+   "并非虚耗。"
+  ]
  },
  {
-  "artist": "陈粒",
-  "song": "小半",
+  "artist": "陈奕迅",
+  "song": "沙龙",
+  "text": "镜头里总有丰收。",
   "lines": [
-   "我的心",
-   "借了你的光"
-  ],
-  "source": "https://www.youtube.com/watch?v=22PF83zIW0k"
+   "镜头里总有丰收。"
+  ]
  },
  {
-  "artist": "王菲",
-  "song": "爱与痛的边缘",
+  "artist": "陈奕迅",
+  "song": "葡萄成熟时",
+  "text": "你要静候，再静候，就算失收，始终要守。",
   "lines": [
-   "我有",
-   "我的尊严"
-  ],
-  "source": "https://music-tw.line.me/track/1013020009"
+   "你要静候，再静候，",
+   "就算失收，始终要守。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "路…一直都在",
+  "text": "穿过人潮汹涌，灯火阑珊，我知道路一直都在。",
+  "lines": [
+   "穿过人潮汹涌，",
+   "灯火阑珊，",
+   "我知道路一直都在。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "人生马拉松",
+  "text": "时间只负责流动，不负责育你成长。",
+  "lines": [
+   "时间只负责流动，",
+   "不负责育你成长。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "苦瓜",
+  "text": "开始时捱一些苦，栽种绝处的花。",
+  "lines": [
+   "开始时捱一些苦，",
+   "栽种绝处的花。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "无条件",
+  "text": "幸得伴着你我，是窝心的自然。",
+  "lines": [
+   "幸得伴着你我，",
+   "是窝心的自然。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "陪你度过漫长岁月",
+  "text": "陪伴是最长情的告白。",
+  "lines": [
+   "陪伴是",
+   "最长情的告白。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "不要说话",
+  "text": "请用心听，不要说话。",
+  "lines": [
+   "请用心听，",
+   "不要说话。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "无条件",
+  "text": "因世上的至爱，是不计较条件。",
+  "lines": [
+   "因世上的至爱，",
+   "是不计较条件。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "孤独患者",
+  "text": "活像个孤独患者，自我拉扯。",
+  "lines": [
+   "活像个孤独患者，",
+   "自我拉扯。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "月球上的人",
+  "text": "从月球观看，地球没有悲喜。",
+  "lines": [
+   "从月球观看，",
+   "地球没有悲喜。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "你给我听好",
+  "text": "你给我听好，想哭就要笑。",
+  "lines": [
+   "你给我听好，",
+   "想哭就要笑。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "任我行",
+  "text": "不要紧，山野都有雾灯。",
+  "lines": [
+   "不要紧，",
+   "山野都有雾灯。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "富士山下",
+  "text": "谁能凭爱意要富士山私有。",
+  "lines": [
+   "谁能凭爱意",
+   "要富士山私有。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "不如不见",
+  "text": "即使再见面，成熟地表演，不如不见。",
+  "lines": [
+   "即使再见面，",
+   "成熟地表演，",
+   "不如不见。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "爱情转移",
+  "text": "回忆是抓不到的月光，握紧就变黑暗。",
+  "lines": [
+   "回忆是",
+   "抓不到的月光，",
+   "握紧就变黑暗。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "最佳损友",
+  "text": "来年陌生的，是昨日最亲的某某。",
+  "lines": [
+   "来年陌生的，",
+   "是昨日最亲的某某。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "K歌之王",
+  "text": "我非你杯茶，也可尽情地喝吧。",
+  "lines": [
+   "我非你杯茶，",
+   "也可尽情地喝吧。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "红玫瑰",
+  "text": "得不到的永远在骚动。",
+  "lines": [
+   "得不到的",
+   "永远在骚动。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "今日",
+  "text": "怀着乐观，总有转机。",
+  "lines": [
+   "怀着乐观，",
+   "总有转机。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "一丝不挂",
+  "text": "这趟旅行若算开心，亦是无负这一生。",
+  "lines": [
+   "这趟旅行若算开心，",
+   "亦是无负这一生。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "今天只做一件事",
+  "text": "慢慢地迈向听朝，静静地怀念昨日。",
+  "lines": [
+   "慢慢地迈向听朝，",
+   "静静地怀念昨日。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "明年今日",
+  "text": "人总需要勇敢生存，我还是重新许愿。",
+  "lines": [
+   "人总需要勇敢生存，",
+   "我还是重新许愿。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "夕阳无限好",
+  "text": "好风景多的是，夕阳平常事。",
+  "lines": [
+   "好风景多的是，",
+   "夕阳平常事。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "人生马拉松",
+  "text": "应不应该，精不精彩，总结在，我爱。",
+  "lines": [
+   "应不应该，",
+   "精不精彩，",
+   "总结在，我爱。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "我们万岁",
+  "text": "特别鸣谢你制造更快乐的我。",
+  "lines": [
+   "特别鸣谢你",
+   "制造更快乐的我。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "任我行",
+  "text": "世上有多少个缤纷乐园，任你行。",
+  "lines": [
+   "世上有多少个",
+   "缤纷乐园，任你行。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "给儿子的信",
+  "text": "不用太听我们的话，不要让任何人告诉你，你该怎样对待世界。",
+  "lines": [
+   "不用太听我们的话，",
+   "不要让任何人告诉你，",
+   "你该怎样对待世界。"
+  ]
+ },
+ {
+  "artist": "陈奕迅",
+  "song": "Baby Song",
+  "text": "小小的你，在你小小的梦里，把我所有大大的事情，都吹进风里。",
+  "lines": [
+   "小小的你，",
+   "在你小小的梦里，",
+   "把我所有大大的事情，",
+   "都吹进风里。"
+  ]
  },
  {
   "artist": "赵雷",
-  "song": "成都",
+  "song": "理想",
+  "text": "理想今年你几岁，你总是诱惑着年轻的朋友。",
   "lines": [
-   "分别总是",
-   "在九月"
-  ],
-  "source": "https://music-tw.line.me/track/7578951005"
+   "理想今年你几岁，",
+   "你总是诱惑着",
+   "年轻的朋友。"
+  ]
  },
  {
-  "artist": "Gareth.T",
-  "song": "遇上你之前的我",
+  "artist": "赵雷",
+  "song": "理想",
+  "text": "又一个四季在轮回，而我一无所获的坐在街头，只有理想在支撑着那些麻木的血肉。",
   "lines": [
-   "何谓寂寞",
-   "漂泊"
-  ],
-  "source": "https://www.joox.com/mo/single/oCykrFaZr9uRjnBrAK4dMg%3D%3D"
+   "又一个四季在轮回，",
+   "而我一无所获的",
+   "坐在街头，",
+   "只有理想在支撑着",
+   "那些麻木的血肉。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "",
+  "text": "时间是带走青春的电车。",
+  "lines": [
+   "时间是",
+   "带走青春的电车。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "",
+  "text": "做个小孩做个小孩，永远不被伤害。",
+  "lines": [
+   "做个小孩做个小孩，",
+   "永远不被伤害。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "我记得",
+  "text": "时空是个圆圈，直行或是转弯，我们最终都会相见。",
+  "lines": [
+   "时空是个圆圈，",
+   "直行或是转弯，",
+   "我们最终都会相见。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "我记得",
+  "text": "我们总这样重复分离，却要重新开始，相互送别对方，说着来世再见。",
+  "lines": [
+   "我们总这样重复分离，",
+   "却要重新开始，",
+   "相互送别对方，",
+   "说着来世再见。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "程艾影",
+  "text": "拨开面纱回望故乡，只见潮湿的月亮。",
+  "lines": [
+   "拨开面纱回望故乡，",
+   "只见潮湿的月亮。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "",
+  "text": "明天在哪里，谁会在意你。",
+  "lines": [
+   "明天在哪里，",
+   "谁会在意你。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "鼓楼",
+  "text": "我是个沉默不语的靠着墙壁晒太阳的过客。",
+  "lines": [
+   "我是个沉默不语的",
+   "靠着墙壁晒太阳的",
+   "过客。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "少年锦时",
+  "text": "钟声敲响了日落，柏油路越过山坡。",
+  "lines": [
+   "钟声敲响了日落，",
+   "柏油路越过山坡。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "",
+  "text": "雨后的阳光散落，人们都出来了。",
+  "lines": [
+   "雨后的阳光散落，",
+   "人们都出来了。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "程艾影",
+  "text": "路海长青夜旷，越过群山追斜阳。",
+  "lines": [
+   "路海长青夜旷，",
+   "越过群山追斜阳。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "八十年代的歌",
+  "text": "你一定要像晨曦一样活，不必在意我的哀与乐。",
+  "lines": [
+   "你一定要像晨曦",
+   "一样活，",
+   "不必在意我的哀与乐。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "程艾影",
+  "text": "永远都像初次见你那样，使我心荡漾。",
+  "lines": [
+   "永远都像初次",
+   "见你那样，",
+   "使我心荡漾。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "朵",
+  "text": "最美的是月亮，岁月无法改变她的模样。",
+  "lines": [
+   "最美的是月亮，",
+   "岁月无法改变她的模样。"
+  ]
+ },
+ {
+  "artist": "赵雷",
+  "song": "少女",
+  "text": "树影拂掠过末班车的眼睛，孤单的人坐在最后一排座椅。",
+  "lines": [
+   "树影拂掠过",
+   "末班车的眼睛，",
+   "孤单的人坐在",
+   "最后一排座椅。"
+  ]
  }
 ];
 const exchangeMode=document.body.classList.contains("exchange-edition");
@@ -210,22 +620,30 @@ const fortuneButton=document.getElementById("drawFortune");
 const fortuneFoot=document.getElementById("fortuneFoot");
 function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function dayHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function readFortune(){try{return localStorage.getItem("liuShuangSongLeafV1");}catch{return null;}}
+function readFortune(){try{return localStorage.getItem("liuShuangSongLeafV2");}catch{return null;}}
 function drawDailyFortune(){
  const day=localDayKey(),saved=readFortune(),sameDay=saved?.startsWith(day+"|");fortuneDate.textContent=day.replaceAll("-",".");
- let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang-song-leaf-v1")%fortuneTexts.length;
- if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang-song-leaf-v1")%fortuneTexts.length;
- try{if(saved!==day+"|"+pick)localStorage.setItem("liuShuangSongLeafV1",day+"|"+pick);}catch{}
- const song=fortuneTexts[pick],words=song.lines.join("");fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
+ let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
+ if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
+ try{if(saved!==day+"|"+pick)localStorage.setItem("liuShuangSongLeafV2",day+"|"+pick);}catch{}
+ const song=fortuneTexts[pick],words=song.text;fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
  const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语";
  const outsideTheme=document.getElementById("fortuneTheme");
  if(outsideTheme){
   outsideTheme.textContent="今日叶语";fortuneResult.replaceChildren();fortuneResult.classList.add("song-leaf-result");
   const spoken=document.createElement("span");spoken.className="leaf-song-sr";spoken.textContent=words;fortuneResult.append(spoken);
-  song.lines.forEach((line,i)=>{const row=document.createElement("span");row.className="leaf-song-line";row.setAttribute("aria-hidden","true");for(const char of Array.from(line)){const glyph=document.createElement("span");glyph.className="leaf-song-char";glyph.textContent=char;row.append(glyph);}fortuneResult.append(row);});
+  const lines=song.lines,rowCount=lines.length;
+  const longest=Math.max(...lines.map(line=>Array.from(line).length));
+  // Longer handwritten passages use the same leaf, with a deeper fan.
+  const expanded=rowCount>=4 || longest>=12;
+  fortuneResult.closest(".mail-fortune-leaf")?.classList.toggle("long-reading-leaf",expanded);
+  const pct=Math.min(7.4,(expanded?63:54)*.92/longest,(expanded?47:26.1)*.91/(rowCount*1.18));
+  fortuneResult.style.setProperty("--leaf-text-size",pct.toFixed(2)+"cqw");
+  lines.forEach((line,i)=>{const row=document.createElement("span");row.className="leaf-song-line";row.setAttribute("aria-hidden","true");for(const char of Array.from(line)){const glyph=document.createElement("span");glyph.className="leaf-song-char";glyph.textContent=char;row.append(glyph);}fortuneResult.append(row);});
  }else fortuneResult.replaceChildren(label,document.createTextNode(words));
  fortuneResult.classList.add("fortune-reveal");fortuneButton.textContent=exchangeMode?"再拾一片叶子":"再接一片叶子";fortuneButton.disabled=false;
- const source=document.createElement("a");source.className="leaf-song-credit";source.href=song.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="— "+song.artist+"《"+song.song+"》";source.setAttribute("aria-label",song.artist+"《"+song.song+"》摘句来源（新窗口）");fortuneFoot.replaceChildren(source);
+ const source=document.createElement("span");source.className="leaf-song-credit";source.textContent="— "+song.artist+(song.song?"《"+song.song+"》":"");
+ source.title="选句及出处按个人歌词笔记整理";fortuneFoot.replaceChildren(source);
  document.getElementById("dailyFortune")?.classList.add("has-fortune");
  window.dispatchEvent(new CustomEvent("journal:fortune-revealed"));
 }

@@ -53,7 +53,6 @@
 @media(prefers-reduced-motion:reduce){.picturebook-edition .leaf-reading .fortune-reveal{animation:none}}
 
 /* A short song fragment, hand-lettered instead of typeset. The generous leaf-safe area stays unchanged. */
-@font-face{font-family:'Leaf Long Cang';src:url('/suan-s/assets/fonts/leaf-longcang.woff') format('woff');font-display:swap;font-style:normal;font-weight:400}
 .picturebook-edition .leaf-reading .song-leaf-result{
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;
  font-family:'Leaf Long Cang',var(--notebook-font);font-weight:400;font-size:clamp(21px,7.7cqw,30px);line-height:1.19;
@@ -70,3 +69,19 @@
 .leaf-song-credit:hover,.leaf-song-credit:focus-visible{color:#775c3c;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
 @media(max-width:370px){.picturebook-edition .leaf-reading .song-leaf-result{font-size:clamp(19px,7.6cqw,28px)}}
 @media(max-height:540px){.picturebook-edition .leaf-reading .song-leaf-result{font-size:clamp(17px,7.5cqw,26px)}}
+
+/* Owner-selected passages: hand-lettered lines adapt independently of landscape/portrait. */
+@font-face{font-family:'Leaf Long Cang';src:url('/suan-s/assets/fonts/leaf-longcang.woff?v=2') format('woff');font-display:swap;font-style:normal;font-weight:400}
+.picturebook-edition .leaf-reading .song-leaf-result{
+ font-size:var(--leaf-text-size,6cqw);line-height:1.16;gap:.04em;
+}
+.picturebook-edition .leaf-reading .mail-fortune-leaf.long-reading-leaf{
+ width:min(100%,424px);aspect-ratio:507/685;
+}
+.picturebook-edition .leaf-reading .long-reading-leaf .song-leaf-result{
+ inset:17% 18.5% 51%;
+}
+.leaf-song-line:nth-of-type(3n+1){transform:rotate(-1.25deg) translateX(-.10em)}
+.leaf-song-line:nth-of-type(3n+2){transform:rotate(.8deg) translateX(.12em)}
+.leaf-song-line:nth-of-type(3n){transform:rotate(-.6deg) translateX(-.04em)}
+.picturebook-edition .leaf-reading-dialog{max-height:96svh;overflow:auto}
