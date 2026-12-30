@@ -1,0 +1,19 @@
+/* Three handwritten travel series: calm index, one continuous reading sheet. */
+.leaf-journey-edition .journey-collection .article-grid{display:block;padding:10px 0 0}
+.article-series{margin:0 0 44px;min-width:0}
+.article-series:last-child{margin-bottom:0}
+.article-series-heading{display:flex;align-items:baseline;gap:14px;border-bottom:1px dashed #dfd3bd;margin:0 0 22px;padding:9px 2px 12px;color:#6e5636}
+.article-series-heading h3{font:25px/1.4 var(--notebook-font,var(--serif));letter-spacing:.05em;font-weight:500;margin:0}
+.article-series-heading>span{font:14px/1.4 var(--notebook-font,var(--serif));color:#9d875f}
+.article-series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 27px;align-items:start}
+.leaf-journey-edition .journey-collection .article-series-grid .article-card,.leaf-journey-edition .journey-collection .article-series-grid .article-card:nth-child(even){margin-top:0!important;padding:4px 6px 13px!important;transform:none;border:0!important;box-shadow:none!important;background:none!important;min-width:0;overflow:visible}
+.leaf-journey-edition .journey-collection .article-series-grid .article-cover{height:auto!important;aspect-ratio:4/3;overflow:hidden;border:0!important;background:#fdfbf5!important}
+.leaf-journey-edition .journey-collection .article-series-grid .article-cover img{width:100%;height:100%;object-fit:contain;filter:none;padding:0}
+.leaf-journey-edition .journey-collection .article-series-grid .article-card h3{font-size:20px;line-height:1.55;margin:5px 1px 3px;overflow-wrap:anywhere}
+.leaf-journey-edition .journey-collection .article-series-grid .article-card>p{font-size:14px;margin:4px 1px;line-height:1.65}
+.leaf-journey-edition .journey-collection .article-series-grid .article-meta{margin:10px 1px 0}
+.leaf-journey-edition .journey-collection .article-series-grid .read-more{margin:9px 1px 0;font-size:13px}
+.article-series-grid .article-leaf-bookmark{width:29px;height:29px;right:4px;top:-3px;opacity:.88}
+.article-series-grid .article-leaf-bookmark>img{width:29px;height:29px}
+@media(max-width:760px){.article-series{margin-bottom:31px}.article-series-heading{margin-bottom:14px}.article-series-heading h3{font-size:23px}.article-series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 14px}.leaf-journey-edition .journey-collection .article-series-grid .article-card h3{font-size:18px}.leaf-journey-edition .journey-collection .article-series-grid .article-card>p{font-size:13px}.article-series-grid .article-leaf-bookmark{width:24px;height:24px}.article-series-grid .article-leaf-bookmark>img{width:24px;height:24px}}
+@media(max-width:360px){.article-series-grid{grid-template-columns:1fr}}

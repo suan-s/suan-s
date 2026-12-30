@@ -18,21 +18,25 @@ function renderArticles(){
  const shown=articles.map((a,i)=>({...a,_index:i})).filter(a=>(activeCategory==="全部"||a.category===activeCategory)&&[a.title,a.summary,a.category,a.date].join(" ").toLowerCase().includes(query));
  count.textContent=String(shown.length).padStart(2,"0");
  if(!shown.length){grid.innerHTML=`<div class="empty-state"><h3>${articles.length?"没有找到这段文字":"故事正在整理中"}</h3><p>${articles.length?"试试其他关键词，或切换一个分类。":"很快，这里就会有新的篇章。"}</p></div>`;return;}
- grid.innerHTML=shown.map((a,i)=>{
+ const groups=new Map();
+ for(const article of shown){const category=article.category||"随笔";if(!groups.has(category))groups.set(category,[]);groups.get(category).push(article);}
+ const card=a=>{
   const image=a.cover||(a.category==="旅行记录"?coverImages[1]:a.category==="年度总结"?coverImages[0]:coverImages[a._index%coverImages.length]);
-  const date=a.date||"JOURNAL";
+  const date=a.date||"";
+  const index=String(a.seriesIndex||a._index+1).padStart(2,"0");
   return `<a class="article-card" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="阅读：${escapeHTML(a.title)}">
-   <div class="article-cover"><img src="${escapeHTML(image)}" alt="" loading="lazy"><span class="cover-label">NO. ${String(a._index+1).padStart(2,"0")}</span></div>
-   <div class="article-meta"><span>${escapeHTML(a.category||"随笔")}</span><span>${escapeHTML(date)}</span></div>
-   <h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.summary)}</p><span class="read-more">翻开这一页 <span>↗</span></span><span class="article-leaf-bookmark" aria-hidden="true"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""><span>书签</span></span>
+   <div class="article-cover"><img src="${escapeHTML(image)}" alt="" loading="lazy"></div>
+   <div class="article-meta"><span>${a.seriesIndex?"第 "+index+" 篇":escapeHTML(a.category||"随笔")}</span>${date?`<span>${escapeHTML(date)}</span>`:""}</div>
+   <h3>${escapeHTML(a.title)}</h3>${a.summary?`<p>${escapeHTML(a.summary)}</p>`:""}<span class="read-more">翻开这一页 <span>↗</span></span><span class="article-leaf-bookmark" aria-hidden="true"><img src="/suan-s/assets/ginkgo-leaf.webp" alt=""></span>
   </a>`;
- }).join("");
+ };
+ grid.innerHTML=[...groups.entries()].map(([category,items])=>`<section class="article-series" aria-label="${escapeHTML(category)}"><header class="article-series-heading"><h3>${escapeHTML(category)}</h3><span>${items.length} 篇</span></header><div class="article-series-grid">${items.map(card).join("")}</div></section>`).join("");
 }
 filters.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;renderFilters();renderArticles();});
 searchInput.addEventListener("input",renderArticles);
 menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"×":"☰";});
 mainNav.addEventListener("click",e=>{if(e.target.closest("a")){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";}});
-fetch("./articles.json").then(r=>{if(!r.ok)throw Error("data");return r.json();}).then(data=>{articles=Array.isArray(data)?data:[];renderFilters();renderArticles();}).catch(()=>{renderFilters();renderArticles();});
+fetch("./articles.json?v=19").then(r=>{if(!r.ok)throw Error("data");return r.json();}).then(data=>{articles=Array.isArray(data)?data:[];renderFilters();renderArticles();}).catch(()=>{renderFilters();renderArticles();});
 
 // Daily philosophical fortune: one stable draw per local calendar day.
 const fortuneTexts=[
