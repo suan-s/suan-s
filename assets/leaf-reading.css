@@ -85,3 +85,20 @@
 .leaf-song-line:nth-of-type(3n+2){transform:rotate(.8deg) translateX(.12em)}
 .leaf-song-line:nth-of-type(3n){transform:rotate(-.6deg) translateX(-.04em)}
 .picturebook-edition .leaf-reading-dialog{max-height:96svh;overflow:auto}
+
+/* Continue picking without leaving the reading leaf. */
+.picturebook-edition .leaf-reading-actions{
+ display:flex;justify-content:center;align-items:center;gap:clamp(12px,5vw,28px);flex-wrap:wrap;
+}
+.picturebook-edition .swap-leaf-reading{
+ min-height:44px;padding:9px 6px;background:none;border:0;color:#916231;
+ font:16px/1.4 var(--notebook-font);cursor:pointer;touch-action:manipulation;
+ text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px;
+}
+.picturebook-edition .swap-leaf-reading:hover,.picturebook-edition .swap-leaf-reading:focus-visible{color:#684522;text-decoration-style:solid}
+.picturebook-edition .swap-leaf-reading:focus-visible{outline:1px dashed #a3875c}
+.picturebook-edition .leaf-reading.is-picking .swap-leaf-reading{visibility:hidden}
+@media(max-width:340px){
+ .picturebook-edition .leaf-reading-actions{gap:10px}
+ .picturebook-edition .swap-leaf-reading,.picturebook-edition .close-leaf-reading{font-size:15px}
+}

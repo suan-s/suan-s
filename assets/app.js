@@ -621,11 +621,36 @@ const fortuneFoot=document.getElementById("fortuneFoot");
 function localDayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function dayHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function readFortune(){try{return localStorage.getItem("liuShuangSongLeafV2");}catch{return null;}}
-function drawDailyFortune(){
- const day=localDayKey(),saved=readFortune(),sameDay=saved?.startsWith(day+"|");fortuneDate.textContent=day.replaceAll("-",".");
- let pick=sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
- if(!Number.isInteger(pick)||pick<0||pick>=fortuneTexts.length)pick=dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
- try{if(saved!==day+"|"+pick)localStorage.setItem("liuShuangSongLeafV2",day+"|"+pick);}catch{}
+const leafSelection={day:null,pick:null,seen:new Set()};
+function isLeafIndex(i){return Number.isInteger(i)&&i>=0&&i<fortuneTexts.length;}
+function selectLeaf(day,swap=false){
+ if(leafSelection.day!==day){
+  leafSelection.day=day;leafSelection.pick=null;leafSelection.seen=new Set();
+  try{
+   const history=JSON.parse(localStorage.getItem("liuShuangLeafSeenV2")||"null");
+   if(history?.day===day&&Array.isArray(history.seen))leafSelection.seen=new Set(history.seen.filter(isLeafIndex));
+  }catch{}
+ }
+ const saved=readFortune(),sameDay=saved?.startsWith(day+"|");
+ let pick=isLeafIndex(leafSelection.pick)?leafSelection.pick:sameDay?Number(saved.split("|")[1]):dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
+ if(!isLeafIndex(pick))pick=dayHash(day+"-liushuang-song-leaf-v2")%fortuneTexts.length;
+ leafSelection.seen.add(pick);
+ if(swap&&fortuneTexts.length>1){
+  if(leafSelection.seen.size>=fortuneTexts.length){leafSelection.seen.clear();leafSelection.seen.add(pick);}
+  const available=fortuneTexts.map((_,i)=>i).filter(i=>!leafSelection.seen.has(i));
+  pick=available[Math.floor(Math.random()*available.length)];
+  leafSelection.seen.add(pick);
+ }
+ leafSelection.pick=pick;
+ try{
+  localStorage.setItem("liuShuangSongLeafV2",day+"|"+pick);
+  localStorage.setItem("liuShuangLeafSeenV2",JSON.stringify({day,seen:[...leafSelection.seen]}));
+ }catch{}
+ return pick;
+}
+function drawDailyFortune(swap=false){
+ const day=localDayKey();fortuneDate.textContent=day.replaceAll("-",".");
+ const pick=selectLeaf(day,swap===true);
  const song=fortuneTexts[pick],words=song.text;fortuneResult.classList.remove("fortune-reveal");void fortuneResult.offsetWidth;
  const label=document.createElement("span");label.className="fortune-title";label.textContent="今日叶语";
  const outsideTheme=document.getElementById("fortuneTheme");
@@ -652,7 +677,15 @@ fortuneButton.addEventListener("click",()=>{
  if(fortuneButton.dataset.mailReady==="true")window.dispatchEvent(new CustomEvent("journal:fortune-request"));
  else drawDailyFortune();
 });
-window.addEventListener("journal:fortune-picked",drawDailyFortune);
+window.addEventListener("journal:fortune-picked",()=>drawDailyFortune());
+document.getElementById("swapFortune")?.addEventListener("click",()=>{
+ drawDailyFortune(true);
+ const receiver=document.getElementById("fortuneLeafReceiver");
+ if(receiver?.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  receiver.getAnimations().forEach(animation=>animation.cancel());
+  receiver.animate([{opacity:.45,transform:"rotate(-2deg) scale(.98)"},{opacity:1,transform:"rotate(0) scale(1)"}],{duration:360,easing:"ease-out"});
+ }
+});
 if(readFortune()?.startsWith(localDayKey()+"|"))drawDailyFortune();
 
 // Guestbook powered by Supabase. Configure the public project URL and anon key below.

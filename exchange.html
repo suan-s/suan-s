@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/suan-s/assets/exchange.css?v=2">
   <link rel="stylesheet" href="/suan-s/assets/pencil-type.css?v=1">
   <link rel="stylesheet" href="/suan-s/assets/book-pages.css?v=1">
-  <link rel="stylesheet" href="/suan-s/assets/leaf-reading.css?v=3">
+  <link rel="stylesheet" href="/suan-s/assets/leaf-reading.css?v=4">
   <script>document.documentElement.dataset.bookPage=/^#(home|collection|guestbook|contact)$/.test(location.hash)?location.hash.slice(1):"home";</script>
   <link rel="stylesheet" href="/suan-s/assets/article-series.css?v=1">
 </head>
@@ -94,7 +94,10 @@
             </div>
             <button class="fortune-button" id="drawFortune" type="button" hidden>拾起一片银杏叶</button>
             <p class="fortune-foot" id="fortuneFoot"></p>
-            <button type="button" id="closeFortune" class="close-leaf-reading" autofocus>收起这片叶子 ×</button>
+            <div class="leaf-reading-actions">
+              <button type="button" id="swapFortune" class="swap-leaf-reading">换一片叶子 <span aria-hidden="true">↻</span></button>
+              <button type="button" id="closeFortune" class="close-leaf-reading" autofocus>收起这片叶子 ×</button>
+            </div>
           </section>
           </dialog>
         </div>
@@ -136,7 +139,7 @@
   </main>
   <footer class="site-footer"><a class="footer-brand journal-footer-brand" href="#home" aria-label="鎏霜集首页"><img class="journal-wordmark" src="/suan-s/assets/journal-wordmark.webp?v=1" width="1050" height="335" alt="鎏霜集"></a><span>© 2026 · 鎏霜集</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/suan-s/assets/app.js?v=27"></script>
+  <script src="/suan-s/assets/app.js?v=28"></script>
   <script src="/suan-s/assets/ginkgo.js?v=4" defer></script>
   <script src="/suan-s/assets/exchange.js?v=3" defer></script>
   <script src="/suan-s/assets/book-pages.js?v=1" defer></script>
