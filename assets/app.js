@@ -114,7 +114,7 @@ const mailStatus=document.getElementById("mailStatus");
 function setMailStatus(text){if(mailStatus)mailStatus.textContent=text;}
 let guestOffset=0;const guestPageSize=6;let guestTotal=0;let guestBusy=false;
 function supabaseReady(){return /^https:\/\//.test(SUPABASE_URL)&&SUPABASE_ANON_KEY.length>20;}
-function guestHeaders(extra={}){return {"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,...extra};}
+function guestHeaders(extra={}){return {"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Accept-Profile":"public","Content-Profile":"public",...extra};}
 function guestDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"刚刚":d.toLocaleDateString("zh-CN",{year:"numeric",month:"2-digit",day:"2-digit"});}
 function renderGuestNotes(rows,append=false){
  if(!append)guestMessages.innerHTML="";

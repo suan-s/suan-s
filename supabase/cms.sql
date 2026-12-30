@@ -82,6 +82,18 @@ create policy "Public can read visible guestbook" on public.guestbook for select
 drop policy if exists "Admins manage guestbook" on public.guestbook;
 create policy "Admins manage guestbook" on public.guestbook for all to authenticated using ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com') with check ((auth.jwt() ->> 'email') = 'rushuang3957@gmail.com');
 
+-- Allow anonymous public visitors to add only a valid, visible, unpinned note.
+-- Keep existing admin management and public read rules unchanged.
+drop policy if exists "Visitors can leave a note" on public.guestbook;
+create policy "Visitors can leave a note" on public.guestbook for insert to anon
+  with check (name is not null and message is not null
+    and char_length(trim(name)) between 1 and 24
+    and char_length(trim(message)) between 1 and 500
+    and is_visible = true and is_pinned = false);
+revoke insert on public.guestbook from anon;
+grant insert (name, message) on public.guestbook to anon;
+
+
 -- 图片桶：公开读取，只有管理员可以上传、覆盖和删除。
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('site-images', 'site-images', true, 52428800, array['image/jpeg','image/png','image/webp','image/gif'])
